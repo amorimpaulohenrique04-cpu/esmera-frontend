@@ -39,9 +39,9 @@ Branch `redesign/fase-0-base`, sobre `main` @ `62fe2bd`. Nada visível mudou.
 - **O CMS já tem os campos que o redesign precisa** (`esmeracms`, `src/collections/Products.ts`): `material`, `edition` ("Peça única"), `physicalSpecs` (altura, largura, profundidade em mm e peso em g) e `gallery.role` (capa, detalhe, contexto, escala). Na amostra da home, `material` está preenchido em 4 de 4 peças; `edition` e `physicalSpecs` em 0 de 4. A contagem completa entra na Fase 2.
 - **O servidor de dev do Fresh guarda o tamanho dos estáticos na partida** e serve CSS vazio depois de uma edição. O script de screenshots agora aborta nesse caso; é preciso reiniciar o servidor depois de editar CSS.
 
-## Para aprovar
+## Folhas-fonte removidas (aprovado em 06/12/2026)
 
-**Remover as 13 folhas-fonte já fundidas**, que continuam em `static/` sem uso:
+As 13 folhas já fundidas foram apagadas depois da aprovação. Testes e comparação visual repetidos sem diferença:
 
 ```
 static/esmera-master.css
@@ -59,10 +59,9 @@ static/esmera-motion-v2.css
 static/esmera-accessibility-p1-v1.css
 ```
 
-O conteúdo de todas está nos arquivos fundidos e no histórico do Git.
+O conteúdo de todas segue nos arquivos fundidos e no histórico do Git. `static/` agora só tem `tailwind.css` na raiz; todo o CSS próprio está em `static/css/`.
 
 ## Pendente
 
-- Remover as folhas acima (aguarda aprovação).
 - Classes possivelmente mortas (76 candidatas em `redesign/css-cores-e-mortas.txt`): conferir uma a uma antes de propor remoção.
 - 24 hexadecimais e 88 `rgba` funcionais ou que reprovam no contraste: tratados na Fase 1.
