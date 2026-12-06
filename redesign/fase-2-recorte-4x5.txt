@@ -1,0 +1,60 @@
+# Capas que o card 4:5 cortaria (59 de 139). Nº, slug, título, tamanho da capa.
+2	kit-lavabo-bege-bahia-completo-g	Kit Lavabo em Bege Bahia	1200x801
+8	bandeja-grande-bege-bahia	Bandeja Grande em Bege Bahia	1200x886
+10	conjunto-iluminar-bege-bahia	Conjunto Iluminar em Bege Bahia	1200x801
+13	navegar-em-bege-bahia	Navegar em Bege Bahia	1200x800
+14	kit-lavabo-bege-bahia-completo	Kit Lavabo em Bege Bahia	1200x800
+17	bandejinha-para-lavabo-bege-bahia	Bandejinha para Lavabo em Bege Bahia	1200x800
+19	trio-de-mini-velas-bege-bahia	Trio de Mini Velas em Bege Bahia	1200x800
+29	bandejinha-para-lavabo-esmeralda-modelo-72	Bandejinha para Lavabo em Louça de Esmeralda	1200x800
+30	conjunto-de-vasos-esmeralda	Trio de Vasos em Rocha de Esmeralda	1200x800
+31	navegar-esmeralda	Navegar em Rocha de Esmeralda	1200x800
+32	gelato	Gelato	1200x800
+34	bandeja-retangular-em-rocha-de-esmeralda	Bandeja Retangular em Rocha de Esmeralda	1200x800
+35	kit-escritorio-esmera	Kit Escritório Esméra	1200x800
+36	porta-joias-max-em-rocha-de-esmeralda	Porta-Joias Max em Rocha de Esmeralda	1200x800
+38	bandeja-em-lepidolita-rosa-com-abelhao	Bandeja em Lepidolita Rosa com Abelhão	1200x800
+44	colecao-fe-quadro-15-x-15-cm	Caixa-quadro em Acrílico	1200x800
+52	bandeja-reta-retangular-em-calcita-laranja	Bandeja Reta Retangular em Calcita Laranja	1200x800
+53	centro-de-mesa-em-calcita-laranja	Centro de Mesa em Calcita Laranja	1200x800
+54	bandeja-em-corindon-de-rubi	Bandeja em Coríndon de Rubi	1200x800
+59	bandejinha-de-lavabo-dolomita-amarela-a	Bandejinha para Lavabo em Dolomita Amarela	1200x800
+64	porta-joias-mini-em-dolomita-amarela	Porta-Joias Mini em Dolomita Amarela	1200x800
+67	pratinho-mini-em-dolomita-amarela	Pratinho Mini em Dolomita Amarela	1200x800
+73	bandejinha-para-lavabo-em-jadeita	Bandejinha para Lavabo em Jadeíta	1200x800
+77	porta-cristais-em-jadeita	Porta-cristais em Jadeíta	1200x800
+78	kit-completo-em-jadeita-7-pecas	Kit Completo em Jadeíta	1200x800
+79	kit-lavabo-em-serpentinita-10-pecas	Kit Lavabo em Serpentinita	1200x800
+86	bandeja-max-em-serpentinita	Bandeja Max em Serpentinita	1200x800
+89	bandeja-organica-em-fuschita	Bandeja Orgânica em Fuschita	1200x800
+91	kit-completo-em-fuschita-5-pecas	Kit Completo em Fuschita	1200x800
+92	kit-completo-em-serpentinita-4-pecas	Kit Completo em Serpentinita	1200x800
+95	pratinho-mini-esmeralda	Pratinho Mini Esmeralda	1200x801
+99	escultura-em-rosa-do-deserto-com-abelha	Escultura em Rosa do Deserto com Abelha	1536x1024
+101	escultura-em-pirita-com-rosas	Escultura em Pirita com Rosas	1600x1067
+103	escultura-em-albita-com-mica-e-jeguinho	Escultura em Albita com Mica e Jeguinho	6016x4016
+104	escultura-em-mica-com-albita-e-cavalo	Escultura em Mica com Albita e Cavalo	6016x4016
+106	cubo-em-rocha-de-esmeralda-com-passaro	Cubo em Rocha de Esmeralda com Pássaro	1536x1024
+107	escultura-em-selenita-com-borboletas	Escultura em Selenita com Borboletas	6016x4016
+108	escultura-em-quartzo-fume-com-albita-e-borboleta	Escultura em Quartzo Fumê com Albita e Borboleta	6016x4016
+109	escultura-em-turmalina-negra-com-feldspato-e-abelha	Escultura em Turmalina Negra com Feldspato e Abelha	6016x4016
+110	escultura-em-mica-estrela-com-abelha	Escultura em Mica Estrela com Abelha	1536x1024
+112	turmalina-negra-em-schorl-com-libelula	Escultura Turmalina Negra em Schorl com Libélula	6016x4016
+113	escultura-turmalina-negra-com-feldspato-e-libelula-2	Escultura Turmalina Negra com Feldspato e Libélula	6016x4016
+115	caixa-quadro-em-acrilico-rocha-esmeralda	Caixa-quadro em Acrílico	1600x1068
+117	porta-vela-em-amazonita	Porta-vela em Amazonita	1535x1024
+118	porta-cristais-em-amazonita	Porta-cristais em Amazonita	1535x1024
+121	jogo-da-velha-encontro-bege-bahia	Jogo da Velha	1600x1068
+122	bandeja-em-quartzo-tricolor-grande	Bandeja em Quartzo Tricolor Grande	1600x1068
+123	bandeja-em-quartzo-tricolor-pequena	Bandeja em Quartzo Tricolor Pequena	1600x1068
+124	bandeja-redonda-em-quartzo-tricolor	Bandeja Redonda em Quartzo Tricolor	1600x1068
+126	centro-de-mesa-em-jadeita	Centro de Mesa em Jadeíta	1600x1068
+127	centro-de-mesa-em-dolomita-cinza	Centro de Mesa em Dolomita Cinza	1600x1068
+128	bandeja-reta-redonda-em-calcita-cinza	Bandeja Reta Redonda em Calcita Cinza	1600x1068
+131	kit-completo-em-dolomita-cinza	Kit Completo em Dolomita Cinza	1600x1068
+132	cinzeiro-para-charuto-em-jadeita	Cinzeiro para charuto em Jadeíta	1600x1068
+133	escultura-em-drusa-de-ametista	Escultura em drusa de ametista	1600x1068
+135	luz-maior	Luz Maior	2000x1335
+136	brisa	Brisa	2000x1335
+137	palavra-de-luz-grande	Palavra de Luz | Grande	2000x1335
+138	palavra-de-luz-pequena	Palavra de Luz | Pequena	2000x1335
