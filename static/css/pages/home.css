@@ -283,28 +283,6 @@
   background: var(--color-bg);
 }
 
-.esv-selected .esv-card-title {
-  font-size: clamp(1rem, .95rem + .22vw, 1.16rem);
-  line-height: 1.18;
-}
-
-.esv-selected .esv-card-price {
-  font-size: .93rem;
-}
-
-.esv-selected .esv-card-action-slot {
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
-  padding-top: 3px;
-  border-top: 1px solid var(--line);
-}
-
-.esv-selected .esv-card-cta,
-.esv-selected .esv-product-actions.is-emphasized button {
-  color: var(--ink);
-}
-
 .esv-selected-collection-link .esv-text-link {
   min-height: 44px;
   font-size: 13px;
@@ -810,10 +788,6 @@
 .esv-selected .esv-product-card-copy {
   min-height: 154px;
   padding-top: 13px;
-}
-
-.esv-selected .esv-card-action-slot {
-  margin-top: 10px;
 }
 
 .esv-selected-collection-link {
@@ -1394,10 +1368,6 @@
 
   .esv-selected .esv-card-title {
     font-size: 18px;
-  }
-
-  .esv-selected .esv-card-action-slot {
-    margin-top: 9px;
   }
 
   .esv-selected-collection-link {

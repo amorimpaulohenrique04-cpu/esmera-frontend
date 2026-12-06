@@ -242,8 +242,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .esv-card-wishlist,
-  .esv-card-action-slot {
+  .esv-card-wishlist {
     transition:
       opacity var(--motion-fast) var(--ease-standard),
       transform var(--motion-fast) var(--ease-out),
@@ -416,7 +415,6 @@
   .esv-enquiry-list > div,
   .esv-product-card .esv-product-media img,
   .esv-card-wishlist,
-  .esv-card-action-slot,
   .esv-motion-ready .esv-reveal,
   .esv-motion-ready .esv-reveal-media {
     transition: none !important;

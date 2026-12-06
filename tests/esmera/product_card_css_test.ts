@@ -44,30 +44,38 @@ Deno.test("product card stylesheet is the only owner of card presentation", asyn
     ".esv-collection-v2-grid > .esv-product-card",
   );
   assertStringIncludes(card, ".esv-product-shelf > .esv-product-card");
-  assertStringIncludes(card, ".esv-collection-v2-grid .esv-card-cta");
-  assertStringIncludes(card, ".esv-product-shelf .esv-card-cta");
+  // O botão de compra saiu do card; .esv-card-cta segue para a linha de presentes.
+  assertStringIncludes(card, ".esv-card-cta {");
   assertStringIncludes(card, 'font-family: "Inter", sans-serif');
+  // Fase 2: foto horizontal 3:2 (formato das capas); foco ou foto inteira por peça.
   assertStringIncludes(card, "aspect-ratio: 3 / 2;");
   assertFalse(card.includes("aspect-ratio: 3 / 4;"));
   assertFalse(card.includes("aspect-ratio: 3 / 2 !important"));
   assertStringIncludes(card, ".esv-product-card .esv-product-media > img");
-  assertStringIncludes(card, "object-fit: contain");
-  assertStringIncludes(card, "object-position: center");
-  assertFalse(card.includes("object-fit: cover"));
+  assertStringIncludes(card, "object-fit: cover");
+  assertStringIncludes(card, "object-position: var(--card-focus, 50% 50%)");
+  assertStringIncludes(card, ".esv-product-card.is-fit-contain");
   assertFalse(card.includes("scale(1.025)"));
   assertStringIncludes(
     card,
     "grid-template-columns: repeat(3, minmax(0, 1fr))",
   );
-  assertStringIncludes(card, ".esv-card-value-row");
-  assertStringIncludes(card, ".esv-card-installment");
-  assertStringIncludes(card, ".esv-card-action-slot");
+  assertStringIncludes(
+    card,
+    "grid-template-columns: repeat(2, minmax(0, 1fr))",
+  );
+  // Card: matéria, nome e preço; sem parcelas nem botão de compra.
+  assertStringIncludes(card, ".esv-card-material");
+  assertStringIncludes(card, ".esv-card-title");
+  assertStringIncludes(card, ".esv-card-price");
+  assertFalse(card.includes(".esv-card-installment"));
+  assertFalse(card.includes(".esv-card-action-slot"));
   assertStringIncludes(card, ".esv-product-card-copy");
   assertStringIncludes(card, "z-index: 3;");
+  // Favorito: só no hover em telas com mouse; ícone sem círculo no toque.
   assertStringIncludes(card, ".esv-product-card:hover .esv-card-wishlist");
+  assertStringIncludes(card, "@media (hover: hover) and (pointer: fine)");
   assertStringIncludes(card, "@media (max-width: 639px)");
-  assertStringIncludes(card, "height: 2.34em");
-  assertStringIncludes(card, ".esv-product-actions.is-emphasized");
   assertStringIncludes(card, "background: transparent");
   assertFalse(card.includes("border-top: 1px solid var(--product-card-line)"));
 
@@ -88,27 +96,23 @@ Deno.test("product card stylesheet is the only owner of card presentation", asyn
     homeArt.includes(".esv-selected .esv-product-card .esv-product-media img"),
   );
   assertStringIncludes(card, "@media (prefers-reduced-motion: reduce)");
-  assertStringIncludes(card, ".esv-product-card .esv-product-media > img");
 
-  assertStringIncludes(component, 'class="esv-card-installment"');
-  assertFalse(component.includes("containClass"));
-  assertFalse(component.includes("is-media-contain"));
+  assertFalse(component.includes("esv-card-installment"));
+  assertFalse(component.includes("esv-card-action-slot"));
+  assertFalse(component.includes("BuyButton"));
   assertFalse(component.includes("style={{ aspectRatio"));
   assertFalse(component.includes("compactCardStatus"));
   assertStringIncludes(component, 'vm.status.includes("SOB ENCOMENDA")');
+  assertStringIncludes(component, "cardFocus(vm.slug)");
+  assertStringIncludes(component, '" is-fit-contain"');
   assertStringIncludes(component, "width={1200}");
   assertStringIncludes(component, "height={800}");
-  assertStringIncludes(
-    component,
-    "text-[10px] font-light uppercase tracking-[0.15em] text-neutral-400",
-  );
+  assertStringIncludes(component, 'class="esv-card-material"');
+  assertStringIncludes(component, 'class="esv-card-title"');
+  assertStringIncludes(component, 'class="esv-card-price"');
   assertStringIncludes(component, "data-product-slug={vm.slug}");
-  assertStringIncludes(component, 'class="esv-card-value-row"');
-  assertStringIncludes(component, 'class="esv-card-action-slot"');
-  assertStringIncludes(
-    component,
-    'class={`esv-product-card${vm.hoverImage ? " has-detail" : ""}`}',
-  );
+  assertStringIncludes(component, 'presentation="media"');
+  assertStringIncludes(component, 'vm.hoverImage ? " has-detail" : ""');
   assertStringIncludes(component, '"esv-product-image-primary"');
   assertStringIncludes(component, 'class="esv-product-image-detail"');
   assertStringIncludes(component, "vm.hoverImage &&");
@@ -116,7 +120,6 @@ Deno.test("product card stylesheet is the only owner of card presentation", asyn
   assertFalse(component.includes("EsmeraImage"));
   assertStringIncludes(component, "payloadMediaSrcSet(vm.image, 1200)");
   assertEquals(component.split("<img").length - 1, 2);
-  assertStringIncludes(component, 'from "../../islands/BuyButton.tsx"');
   assertFalse(component.includes('class="esv-card-footer"'));
 
   assertStringIncludes(buyButton, 'new CustomEvent("esmera:add-to-enquiry"');
@@ -139,5 +142,4 @@ Deno.test("product card stylesheet is the only owner of card presentation", asyn
   assertStringIncludes(supervisor, "MutationObserver");
   assertStringIncludes(supervisor, '"/api/esmera-product-detail?slug="');
   assertStringIncludes(card, ".esv-product-card-media-placeholder");
-  assertFalse(card.includes("object-fit: cover"));
 });

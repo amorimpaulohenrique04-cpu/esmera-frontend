@@ -22,6 +22,8 @@ export interface ProductCardViewModel {
   id: string;
   slug: string;
   eyebrow: string;
+  /** Matéria como está no CMS; vazio quando não cadastrada (nada é inventado). */
+  material: string;
   title: string;
   status: string;
   specs: string | null;
@@ -233,6 +235,7 @@ export function esmeraObjectToCardViewModel(
       item.category ?? null,
       item.material ?? null,
     ),
+    material: (item.material ?? "").trim(),
     title: item.title,
     status: buildStatus(state, isUnique),
     specs: specsFromAttributes(item.attributes ?? []),
@@ -265,6 +268,7 @@ export function toProductCardViewModel(
     id: product.id,
     slug: product.slug,
     eyebrow: buildCardEyebrow(name, pieceType, material),
+    material: (material ?? "").trim(),
     title: name,
     status: buildStatus(product.state, product.isUnique),
     specs: buildSpecs(product),

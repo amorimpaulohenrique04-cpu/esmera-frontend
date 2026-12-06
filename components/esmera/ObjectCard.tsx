@@ -4,9 +4,9 @@ import {
 } from "../../lib/esmera/mediaVariant.ts";
 import ProductActions from "../../islands/ProductActions.tsx";
 import WishlistButton from "../../islands/WishlistButton.tsx";
-import BuyButton from "../../islands/BuyButton.tsx";
 import type { EsmeraObject } from "../../lib/payload/types.ts";
 import type { StorefrontProductV2 } from "../../lib/esmera/storefront.ts";
+import { cardFocus } from "../../lib/esmera/cardFocus.ts";
 import {
   esmeraObjectToCardViewModel,
   formatPriceCents,
@@ -62,9 +62,22 @@ export default function ObjectCard(
     seo: { title: "", description: "", noindex: false },
   };
 
+  const focus = cardFocus(vm.slug);
+  // Card horizontal 3:2, no formato das capas: 1 coluna no celular, 2 no
+  // tablet, 3 no desktop.
+  const imageSizes =
+    "(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw";
+
+  // O card inteiro abre o modal: o botão de mídia cobre o card todo (CSS);
+  // só o favorito fica por cima dele.
   return (
     <div
-      class={`esv-product-card${vm.hoverImage ? " has-detail" : ""}`}
+      class={`esv-product-card${vm.hoverImage ? " has-detail" : ""}${
+        focus.fit === "contain" ? " is-fit-contain" : ""
+      }`}
+      style={focus.position !== "50% 50%"
+        ? { "--card-focus": focus.position }
+        : undefined}
       role="listitem"
       data-product-id={vm.id}
       data-product-slug={vm.slug}
@@ -96,7 +109,7 @@ export default function ObjectCard(
             {...{ fetchPriority: priority ? "high" : "auto" }}
             width={1200}
             height={800}
-            sizes="(max-width: 639px) calc(100vw - 44px), (max-width: 1023px) 46vw, 31vw"
+            sizes={imageSizes}
           />
           {vm.hoverImage && (
             <img
@@ -110,7 +123,7 @@ export default function ObjectCard(
               {...{ fetchPriority: "low" }}
               width={1200}
               height={800}
-              sizes="(max-width: 639px) calc(100vw - 44px), (max-width: 1023px) 46vw, 31vw"
+              sizes={imageSizes}
             />
           )}
         </figure>
@@ -123,46 +136,9 @@ export default function ObjectCard(
       </div>
 
       <div class="esv-product-card-copy">
-        <span
-          class="esv-card-eyebrow block mb-1.5 truncate text-[10px] font-light uppercase tracking-[0.15em] text-neutral-400"
-          title={vm.eyebrow || undefined}
-        >
-          {vm.eyebrow || <span aria-hidden="true">&nbsp;</span>}
-        </span>
-
+        {vm.material && <p class="esv-card-material">{vm.material}</p>}
         <h3 class="esv-card-title">{vm.title}</h3>
-
-        <div class="esv-card-value-row">
-          {vm.price && <span class="esv-card-price">{vm.price}</span>}
-          {vm.installment && (
-            <span class="esv-card-installment">
-              {vm.installment.prefix}
-              <strong>{vm.installment.emphasis}</strong>
-              {vm.installment.suffix}
-            </span>
-          )}
-        </div>
-
-        <div class="esv-card-action-slot">
-          {vm.isPurchasable
-            ? (
-              <BuyButton
-                productId={vm.id}
-                productSlug={vm.slug}
-                productTitle={vm.title}
-                product={modalProduct}
-              />
-            )
-            : (
-              <ProductActions
-                productId={vm.id}
-                productTitle={vm.title}
-                product={modalProduct}
-                compact
-                emphasized
-              />
-            )}
-        </div>
+        {vm.price && <p class="esv-card-price">{vm.price}</p>}
       </div>
     </div>
   );
