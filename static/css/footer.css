@@ -221,6 +221,12 @@
   background: rgba(255, 255, 255, 0.24);
 }
 
+/* Anel de foco para quem navega pelo teclado (pendência da Fase 1). */
+.esv-footer-form-row input:focus-visible {
+  outline: 1px solid var(--footer-accent);
+  outline-offset: -3px;
+}
+
 .esv-footer-form-row button {
   min-width: 142px;
   min-height: 46px;
