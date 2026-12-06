@@ -6,8 +6,11 @@ import type {
 } from "../../lib/payload/catalog.ts";
 import type { StorefrontProductV2 } from "../../lib/esmera/storefront.ts";
 import type { MaterialFacet } from "../../loaders/Esmera/MaterialFacets.ts";
+import { categoryDisplayName } from "../../lib/esmera/displayName.ts";
+import type { SubcategoryNav } from "../../lib/esmera/subcategories.ts";
 
 export interface Props {
+  /** Mantido por compatibilidade; o cabeçalho não mostra mais sobretítulo. */
   eyebrow?: string;
   title?: string;
   /** @format textarea */
@@ -31,10 +34,13 @@ export interface Props {
     sort: CollectionSort;
   };
   pagination?: { page: number; totalPages: number; baseHref: string };
+  /** Foto de ambiente do cabeçalho (vem do CMS quando cadastrada). */
+  image?: { url: string; alt: string } | null;
+  /** Links de subcategoria sob o título. */
+  subnav?: SubcategoryNav | null;
 }
 
 export default function Collection({
-  eyebrow = "",
   title = "",
   text = "",
   products = [],
@@ -46,7 +52,10 @@ export default function Collection({
   emptyStateCopy = "",
   filters,
   pagination,
+  image = null,
+  subnav = null,
 }: Props) {
+  const displayTitle = title ? categoryDisplayName(title) : "";
   const collectionFilters = filters ?? {
     visible: [
       "category",
@@ -70,18 +79,53 @@ export default function Collection({
       aria-labelledby={title ? "esv-collection-title" : undefined}
       aria-label={title ? undefined : "Coleção"}
     >
-      <header class="esv-shell esv-collection-v2-hero">
-        <nav aria-label="Navegação estrutural">
-          <a href="/">Início</a>
-          <span aria-hidden="true">/</span>
-          <a href="/colecao">Coleções</a>
-          {title && <span aria-hidden="true">/</span>}
-          {title && <span aria-current="page">{title}</span>}
-        </nav>
-        {eyebrow && <p class="esv-kicker">{eyebrow}</p>}
-        {title && <h1 id="esv-collection-title">{title}</h1>}
-        {text && <p class="esv-collection-v2-intro">{text}</p>}
+      <header
+        class={`esv-collection-head${image ? " has-image" : ""}`}
+      >
+        {image && (
+          <figure class="esv-collection-head-media">
+            <img
+              src={image.url}
+              alt={image.alt}
+              width={1920}
+              height={800}
+              {...{ fetchPriority: "high" }}
+              decoding="async"
+            />
+          </figure>
+        )}
+        <div class="esv-shell esv-collection-head-copy">
+          <nav class="esv-collection-crumbs" aria-label="Navegação estrutural">
+            <a href="/">Início</a>
+            <span aria-hidden="true">/</span>
+            <a href="/colecao">Coleções</a>
+            {displayTitle && <span aria-hidden="true">/</span>}
+            {displayTitle && <span aria-current="page">{displayTitle}</span>}
+          </nav>
+          {displayTitle && <h1 id="esv-collection-title">{displayTitle}</h1>}
+          {text && <p class="esv-collection-head-line">{text}</p>}
+        </div>
       </header>
+
+      {subnav && (
+        <nav
+          class="esv-shell esv-collection-subnav"
+          aria-label={`Categorias de ${subnav.label}`}
+        >
+          <ul>
+            {subnav.links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  aria-current={link.current ? "page" : undefined}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <div class="esv-shell">
         <h2 class="esv-sr-only">Peças da coleção</h2>

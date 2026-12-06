@@ -29,6 +29,11 @@ import {
   type GiftLineViewModel,
 } from "../../lib/esmera/giftLine.ts";
 import { fetchStorefrontProduct } from "../../lib/esmera/storefront.ts";
+import { pageTitle } from "../../lib/esmera/displayName.ts";
+import {
+  subcategoryNav,
+  type SubcategoryNav,
+} from "../../lib/esmera/subcategories.ts";
 
 interface Data {
   category: {
@@ -50,7 +55,11 @@ interface Data {
   materials: MaterialFacet[];
   giftLine?: GiftLineViewModel | null;
   giftLineCover?: StorefrontMediaV2 | null;
+  subnav?: SubcategoryNav | null;
 }
+
+/** Coleções até este tamanho chegam inteiras na primeira carga. */
+const SHOW_ALL_UP_TO = 30;
 
 const COLLECTION_FILTERS: CatalogFilter[] = [
   "material",
@@ -73,10 +82,9 @@ export const handler: Handlers<Data> = {
     const query = buildCatalogQuery(url, COLLECTION_FILTERS, []);
 
     try {
-      const response = await fetchStorefrontCollection(
-        ctx.params.slug,
+      const collectionParams = (limit: number) =>
         storefrontParams({
-          limit: 24,
+          limit,
           page: query.page,
           sort: query.payloadSort,
           q: query.q.length >= 2 ? query.q : undefined,
@@ -84,12 +92,24 @@ export const handler: Handlers<Data> = {
             ? query.materials.join(",")
             : undefined,
           availability: query.availability || undefined,
-        }),
+        });
+      let response = await fetchStorefrontCollection(
+        ctx.params.slug,
+        collectionParams(24),
       );
+      if (
+        query.page === 1 && response.pagination.hasNextPage &&
+        response.pagination.totalDocs <= SHOW_ALL_UP_TO
+      ) {
+        response = await fetchStorefrontCollection(
+          ctx.params.slug,
+          collectionParams(SHOW_ALL_UP_TO),
+        );
+      }
 
       const rawSEO = response.category.seo as CollectionSEO | null | undefined;
       const categorySEO: SEOModel = {
-        title: rawSEO?.title || response.category.title,
+        title: rawSEO?.title || pageTitle(response.category.title),
         description: rawSEO?.description || response.category.description ||
           "",
         image: rawSEO?.socialImage?.url,
@@ -157,6 +177,7 @@ export const handler: Handlers<Data> = {
         baseHref: `${url.pathname}${url.search}`,
         slug: ctx.params.slug,
         materials,
+        subnav: subcategoryNav(chrome.catalogCategories ?? [], ctx.params.slug),
       });
     } catch (error) {
       const status = isPayloadAPIError(error) && error.status === 404 ? 404 : 502;
@@ -197,8 +218,14 @@ export default function CategoryRoute({ data }: PageProps<Data>) {
         : data.category
         ? (
           <Collection
-            eyebrow="Coleção"
             title={data.category.title}
+            image={data.giftLineCover?.url
+              ? {
+                url: data.giftLineCover.url,
+                alt: data.giftLineCover.alt ?? "",
+              }
+              : null}
+            subnav={data.subnav}
             text={data.category.description}
             products={data.products}
             totalDocs={data.totalDocs}
