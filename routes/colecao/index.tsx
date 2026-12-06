@@ -29,6 +29,7 @@ import {
   resolveMaterialFilterKeys,
 } from "../../loaders/Esmera/MaterialFacets.ts";
 import Collection from "../../sections/Esmera/Collection.tsx";
+import { pageTitle } from "../../lib/esmera/displayName.ts";
 
 interface Data {
   products: StorefrontProductV2[];
@@ -104,6 +105,8 @@ export const handler: Handlers<Data> = {
       12,
     );
     const seo = toSEO(page.seo, chrome.settings);
+    // Sem título de SEO no CMS, a aba dizia só "Esméra".
+    if (!page.seo?.title) seo.title = pageTitle(page.title || "Coleções");
 
     return ctx.render({
       products: response.items,

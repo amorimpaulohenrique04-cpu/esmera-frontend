@@ -1,5 +1,6 @@
 import { ImageWidget } from "apps/admin/widgets.ts";
 import { EsmeraImage } from "../../components/esmera/ResponsiveMedia.tsx";
+import { categoryDisplayName } from "../../lib/esmera/displayName.ts";
 import { mergeDefined } from "../../lib/esmera/editorialProps.ts";
 import {
   loadResolvedHome,
@@ -45,18 +46,6 @@ function normalizeCategoryKey(value: string): string {
     .replace(/[\u0300-\u036f]/g, "")
     .trim()
     .toLowerCase();
-}
-
-const LOWERCASE_WORDS = new Set(["e", "de", "da", "do", "das", "dos", "em"]);
-
-/** "MESA & SERVIR" → "Mesa & Servir": category names come uppercase from the CMS. */
-export function categoryDisplayName(value: string): string {
-  return value.trim().toLocaleLowerCase("pt-BR").split(/\s+/).map(
-    (word, index) =>
-      index > 0 && LOWERCASE_WORDS.has(word)
-        ? word
-        : word.charAt(0).toLocaleUpperCase("pt-BR") + word.slice(1),
-  ).join(" ");
 }
 
 /** The card title is the category's own name, so it matches the menu. */
