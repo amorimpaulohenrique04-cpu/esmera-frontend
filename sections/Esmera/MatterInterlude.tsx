@@ -42,7 +42,7 @@ export default function MatterInterlude(
     focalPoint = "center",
   } = source;
   if (!image) return null;
-  const meta = ["06 — Matéria", material, location].filter(Boolean).join(" · ");
+  const meta = ["Matéria", material, location].filter(Boolean).join(" · ");
 
   return (
     <section

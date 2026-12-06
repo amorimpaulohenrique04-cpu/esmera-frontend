@@ -34,7 +34,7 @@ function toDomToken(value: string): string {
 
 function SignatureObjectView({
   product,
-  eyebrow = "05 — Peça em destaque",
+  eyebrow = "Peça em destaque",
   editorialText =
     "Veja os detalhes de material, acabamento e dimensões desta peça.",
   dimensions = "",

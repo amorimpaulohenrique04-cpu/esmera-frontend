@@ -47,6 +47,25 @@ function normalizeCategoryKey(value: string): string {
     .toLowerCase();
 }
 
+const LOWERCASE_WORDS = new Set(["e", "de", "da", "do", "das", "dos", "em"]);
+
+/** "MESA & SERVIR" → "Mesa & Servir": category names come uppercase from the CMS. */
+export function categoryDisplayName(value: string): string {
+  return value.trim().toLocaleLowerCase("pt-BR").split(/\s+/).map(
+    (word, index) =>
+      index > 0 && LOWERCASE_WORDS.has(word)
+        ? word
+        : word.charAt(0).toLocaleUpperCase("pt-BR") + word.slice(1),
+  ).join(" ");
+}
+
+/** The card title is the category's own name, so it matches the menu. */
+function panelTitle(panel: TerritoryPanel): string {
+  return panel.category?.label
+    ? categoryDisplayName(panel.category.label)
+    : panel.title;
+}
+
 function getPanelDestination(
   panel: TerritoryPanel,
 ): NavigationLink | null {
@@ -80,8 +99,7 @@ function PanelContent(
       </figure>
       <div class="esv-territory-shade" aria-hidden="true" />
       <div class="esv-territory-copy">
-        <span class="esv-kicker esv-kicker-light">{panel.eyebrow}</span>
-        <h2>{panel.title}</h2>
+        <h2>{panelTitle(panel)}</h2>
         {panel.text && <p>{panel.text}</p>}
         {destination && (
           <span class="esv-territory-link" aria-hidden="true">
@@ -110,7 +128,8 @@ export default function Matter(
       <div class="esv-territory-track">
         {panels.slice(0, 3).map((panel, index) => {
           const destination = getPanelDestination(panel);
-          const key = `${panel.title}-${index}`;
+          const title = panelTitle(panel);
+          const key = `${title}-${index}`;
 
           return destination
             ? (
@@ -120,7 +139,7 @@ export default function Matter(
                 href={destination.href}
                 target={destination.external ? "_blank" : undefined}
                 rel={destination.external ? "noopener noreferrer" : undefined}
-                aria-label={`${destination.label}: ${panel.title}`}
+                aria-label={title}
                 data-motion="reveal"
                 data-motion-order={String(index)}
               >

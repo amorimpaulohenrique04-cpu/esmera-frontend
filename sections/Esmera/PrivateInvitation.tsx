@@ -24,7 +24,7 @@ export default function PrivateInvitation(
   if (props.resolvedHome?.privateInvitation === null) return null;
   const source = props.resolvedHome?.privateInvitation ?? props;
   const {
-    eyebrow = "08 — Atendimento Exclusivo",
+    eyebrow = "Atendimento Exclusivo",
     title = "Uma peça pode começar com uma ideia.",
     text =
       "Para projetos especiais, desenvolvemos peças sob encomenda a partir do espaço, das medidas, do uso e da pedra escolhida.\n\nDo desenho à definição do material, acompanhamos cada etapa para criar uma peça pensada para o seu ambiente.",

@@ -46,7 +46,7 @@ export default function SelectedObjects(
   if (props.resolvedHome?.selectedObjects === null) return null;
   const source = props.resolvedHome?.selectedObjects ?? props;
   const {
-    eyebrow = "03 — Seleção",
+    eyebrow = "Seleção",
     title = "Objetos de\npresença singular.",
     text =
       "Uma seleção de peças disponíveis em pedra natural, escolhidas pelo design, acabamento e presença no ambiente.",

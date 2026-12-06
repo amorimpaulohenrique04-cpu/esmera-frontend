@@ -71,7 +71,7 @@ export const defaultHome: HomeBaseline = {
     focalPoint: "center",
   },
   manifesto: {
-    eyebrow: "02 — A Maison",
+    eyebrow: "A Maison",
     title: "Rara por\nnatureza.\nEscolhida para\npermanecer.",
     text:
       "Criamos e selecionamos objetos em pedra natural que unem design, acabamento artesanal e características únicas de cada material.",
@@ -85,7 +85,7 @@ export const defaultHome: HomeBaseline = {
     secondaryImageAlt: "Fragmento de matéria mineral verde",
   },
   selectedObjects: {
-    eyebrow: "03 — Seleção",
+    eyebrow: "Seleção",
     title: "Objetos de\npresença singular.",
     text:
       "Uma seleção de peças disponíveis em pedra natural, escolhidas pelo design, acabamento e presença no ambiente.",
@@ -133,7 +133,7 @@ export const defaultHome: HomeBaseline = {
     focalPoint: "center",
   },
   provenance: {
-    eyebrow: "07 — Nosso processo",
+    eyebrow: "Nosso processo",
     title: "Da origem\nà finalização.",
     text:
       "Da escolha da pedra ao acabamento final, acompanhamos cada etapa para preservar as características naturais de cada material e apresentar cada peça com transparência.",
@@ -165,7 +165,7 @@ export const defaultHome: HomeBaseline = {
     ],
   },
   privateInvitation: {
-    eyebrow: "08 — Atendimento Exclusivo",
+    eyebrow: "Atendimento Exclusivo",
     title: "Uma peça pode começar com uma ideia.",
     text:
       "Para projetos especiais, desenvolvemos peças sob encomenda a partir do espaço, das medidas, do uso e da pedra escolhida.\n\nDo desenho à definição do material, acompanhamos cada etapa para criar uma peça pensada para o seu ambiente.",
