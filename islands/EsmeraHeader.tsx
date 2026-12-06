@@ -251,7 +251,9 @@ export default function EsmeraHeader({
     product: EsmeraObject,
     variant?: EsmeraVariant,
     personalization?: FramePersonalization,
+    quantity = 1,
   ) => {
+    const amount = Math.max(1, Math.min(99, Math.floor(quantity) || 1));
     const key = [
       product.id,
       variant?.sku ?? "base",
@@ -260,11 +262,14 @@ export default function EsmeraHeader({
     setCart((current) => {
       const existing = current.find((item) => cartItemKey(item) === key);
       if (!existing) {
-        return [...current, { product, variant, personalization, quantity: 1 }];
+        return [
+          ...current,
+          { product, variant, personalization, quantity: amount },
+        ];
       }
       return current.map((item) =>
         cartItemKey(item) === key
-          ? { ...item, quantity: item.quantity + 1 }
+          ? { ...item, quantity: item.quantity + amount }
           : item
       );
     });
@@ -510,6 +515,8 @@ export default function EsmeraHeader({
         personalization?: unknown;
         trigger?: HTMLElement;
         handoff?: boolean;
+        /** Quantidade escolhida no modal da peça; padrão 1. */
+        quantity?: number;
       }>).detail;
       const product = detail?.product;
       if (!product) return;
@@ -534,6 +541,7 @@ export default function EsmeraHeader({
         product,
         product.variants.find((variant) => !variant.disabled),
         personalization,
+        detail?.quantity,
       );
       overlayHandoffRef.current = Boolean(detail?.handoff);
       openOverlay("enquiry");
