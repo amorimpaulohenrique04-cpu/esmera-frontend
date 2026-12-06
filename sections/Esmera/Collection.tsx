@@ -8,6 +8,10 @@ import type { StorefrontProductV2 } from "../../lib/esmera/storefront.ts";
 import type { MaterialFacet } from "../../loaders/Esmera/MaterialFacets.ts";
 import { categoryDisplayName } from "../../lib/esmera/displayName.ts";
 import type { SubcategoryNav } from "../../lib/esmera/subcategories.ts";
+import type {
+  AmbientPhoto,
+  AmbientTile,
+} from "../../lib/esmera/collectionAmbient.ts";
 
 export interface Props {
   /** Mantido por compatibilidade; o cabeçalho não mostra mais sobretítulo. */
@@ -34,10 +38,16 @@ export interface Props {
     sort: CollectionSort;
   };
   pagination?: { page: number; totalPages: number; baseHref: string };
-  /** Foto de ambiente do cabeçalho (vem do CMS quando cadastrada). */
-  image?: { url: string; alt: string } | null;
-  /** Links de subcategoria sob o título. */
+  /** Foto de ambiente da abertura (CMS ou foto da home ligada à coleção). */
+  image?: AmbientPhoto | null;
+  /** Subcategorias, mostradas como opções na barra fixa. */
   subnav?: SubcategoryNav | null;
+  /** Foto de ambiente no meio da grade, com link para a coleção vizinha. */
+  tile?: AmbientTile | null;
+}
+
+function countLabel(total: number) {
+  return `${total} ${total === 1 ? "peça" : "peças"}`;
 }
 
 export default function Collection({
@@ -54,6 +64,7 @@ export default function Collection({
   pagination,
   image = null,
   subnav = null,
+  tile = null,
 }: Props) {
   const displayTitle = title ? categoryDisplayName(title) : "";
   const collectionFilters = filters ?? {
@@ -80,52 +91,32 @@ export default function Collection({
       aria-label={title ? undefined : "Coleção"}
     >
       <header
-        class={`esv-collection-head${image ? " has-image" : ""}`}
+        class={`esv-shell esv-collection-head${image ? " has-image" : ""}`}
       >
         {image && (
           <figure class="esv-collection-head-media">
             <img
               src={image.url}
               alt={image.alt}
-              width={1920}
+              width={1200}
               height={800}
+              style={{ objectPosition: image.position }}
               {...{ fetchPriority: "high" }}
               decoding="async"
             />
           </figure>
         )}
-        <div class="esv-shell esv-collection-head-copy">
+        <div class="esv-collection-head-copy">
           <nav class="esv-collection-crumbs" aria-label="Navegação estrutural">
             <a href="/">Início</a>
             <span aria-hidden="true">/</span>
             <a href="/colecao">Coleções</a>
-            {displayTitle && <span aria-hidden="true">/</span>}
-            {displayTitle && <span aria-current="page">{displayTitle}</span>}
           </nav>
           {displayTitle && <h1 id="esv-collection-title">{displayTitle}</h1>}
           {text && <p class="esv-collection-head-line">{text}</p>}
+          <p class="esv-collection-head-count">{countLabel(totalDocs)}</p>
         </div>
       </header>
-
-      {subnav && (
-        <nav
-          class="esv-shell esv-collection-subnav"
-          aria-label={`Categorias de ${subnav.label}`}
-        >
-          <ul>
-            {subnav.links.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  aria-current={link.current ? "page" : undefined}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
 
       <div class="esv-shell">
         <h2 class="esv-sr-only">Peças da coleção</h2>
@@ -148,6 +139,8 @@ export default function Collection({
           }}
           emptyStateTitle={emptyStateTitle}
           emptyStateCopy={emptyStateCopy}
+          subnav={subnav}
+          tile={tile}
         />
       </div>
 
@@ -158,8 +151,6 @@ export default function Collection({
           </a>
         </div>
       )}
-
-
     </section>
   );
 }

@@ -31,6 +31,10 @@ import {
 import { fetchStorefrontProduct } from "../../lib/esmera/storefront.ts";
 import { pageTitle } from "../../lib/esmera/displayName.ts";
 import {
+  ambientPhotoFor,
+  ambientTileFor,
+} from "../../lib/esmera/collectionAmbient.ts";
+import {
   subcategoryNav,
   type SubcategoryNav,
 } from "../../lib/esmera/subcategories.ts";
@@ -206,6 +210,17 @@ export const handler: Handlers<Data> = {
 };
 
 export default function CategoryRoute({ data }: PageProps<Data>) {
+  const categories = data.chrome.catalogCategories ?? [];
+  const ambient = ambientPhotoFor(categories, data.slug);
+  // A foto cadastrada na categoria do CMS vem antes da foto da home.
+  const opening = data.giftLineCover?.url
+    ? {
+      url: data.giftLineCover.url,
+      alt: data.giftLineCover.alt ?? "",
+      position: "50% 50%",
+    }
+    : ambient;
+  const tile = ambientTileFor(categories, data.slug, opening);
   return (
     <StorefrontLayout {...data.chrome} seo={data.seo}>
       {data.category && data.giftLine
@@ -219,12 +234,8 @@ export default function CategoryRoute({ data }: PageProps<Data>) {
         ? (
           <Collection
             title={data.category.title}
-            image={data.giftLineCover?.url
-              ? {
-                url: data.giftLineCover.url,
-                alt: data.giftLineCover.alt ?? "",
-              }
-              : null}
+            image={opening}
+            tile={tile}
             subnav={data.subnav}
             text={data.category.description}
             products={data.products}
