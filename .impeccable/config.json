@@ -8,6 +8,11 @@
         "value": "inter",
         "createdAt": "2026-12-06T02:46:19.178Z",
         "reason": "user confirmed: o brief da Esmera fixa a Inter como familia (sem fontes serifadas)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "albert sans",
+        "createdAt": "2026-12-06T04:51:26.242Z"
       }
     ]
   }
