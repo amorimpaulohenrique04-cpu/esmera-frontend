@@ -105,7 +105,7 @@ Captura: `fase-1-depois/popup-1440.png`.
 - Se o rótulo do bloco "Peças para permanecer" ficar vazio no CMS, ele some, em vez de voltar para "A Maison".
 - Testes: 193 passando. Console: 0 erros em 24 telas.
 
-**No CMS (depende do painel da home no Payload):**
+**No CMS (publicado em 06/12/2026, com autorização; cópia anterior em `redesign/cms-backup/home-antes-fase-1.json`).** Só estes 5 campos mudaram; conferido pela API e no site local:
 
 | Campo | Hoje | Trocar por |
 |---|---|---|
@@ -118,6 +118,8 @@ Captura: `fase-1-depois/popup-1440.png`.
 **Arquivos sem uso agora** (apagar só com aprovação): `islands/GiftCollectionPopup.tsx` e `static/css/components/gift-popup.css`. A foto `static/presenteaveis-popup.webp` continua em uso no bloco.
 
 **Observação:** o bloco Presenteáveis está fixo no código, fora do controle de seções do CMS. Ligá-lo ao CMS entra na Fase 5 (arquitetura).
+
+**Efeito no site no ar até o deploy desta branch:** o site publicado ainda roda o código antigo, então já mostra os textos novos do CMS misturados com os antigos do código. O rótulo vazio cai no padrão antigo e aparece "02 — A Maison" acima de "Design e matéria mineral". O botão do bloco segue "Descobrir a seleção". Isso se resolve com o deploy da Fase 1.
 
 ## Pendente para a Fase 2
 
