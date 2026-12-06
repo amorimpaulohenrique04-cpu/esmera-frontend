@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-06T02:46:19.178Z",
+        "reason": "user confirmed: o brief da Esmera fixa a Inter como familia (sem fontes serifadas)"
+      }
+    ]
+  }
+}
