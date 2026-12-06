@@ -4,12 +4,12 @@
  */
 
 .esv-footer.esv-footer-premium {
-  --footer-bg: #f3f0e8;
+  --footer-bg: var(--color-bg);
   --footer-text: #1b1c19;
   --footer-muted: #74756f;
   --footer-line: rgba(17, 18, 16, 0.14);
-  --footer-accent: #2d6a63;
-  --footer-dark: #111210;
+  --footer-accent: var(--accent);
+  --footer-dark: var(--black);
   width: 100%;
   padding: 0;
   overflow: hidden;
@@ -150,7 +150,7 @@
   min-height: 34px;
   display: flex;
   align-items: center;
-  color: #686963;
+  color: var(--muted);
   font-size: 11px;
   line-height: 1.35;
   text-decoration: none;
@@ -275,7 +275,7 @@
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 9px;
-  color: #62635d;
+  color: var(--muted);
   font-size: 10px;
   text-decoration: none;
   transition: color 160ms var(--ease-esmera);

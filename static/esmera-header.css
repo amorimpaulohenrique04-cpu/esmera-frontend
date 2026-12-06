@@ -865,7 +865,7 @@ html:root {
 }
 
 .esv-header[data-header-surface="hero"] .esv-wishlist-header-link sup {
-  background: #f3f0e8;
+  background: var(--color-bg);
   color: var(--ink);
 }
 
@@ -873,7 +873,7 @@ html:root {
 .esv-header[data-header-surface="mega"] .esv-wishlist-header-link sup,
 .esv-header.is-mega-open .esv-wishlist-header-link sup {
   background: var(--ink);
-  color: #f3f0e8;
+  color: var(--color-bg);
 }
 
 @media (hover: hover) and (pointer: fine) {

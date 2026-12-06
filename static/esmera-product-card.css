@@ -3,13 +3,13 @@
  * One shared 3:2 stage for Home/collections, no source crop and hover-only detail.
  */
 :root {
-  --product-card-ground: #e9e5dc;
-  --product-card-text: #24231f;
+  --product-card-ground: var(--color-bg-alt);
+  --product-card-text: var(--color-ink);
   --product-card-muted: #6f695e;
   --product-card-line: rgba(36, 35, 31, 0.18);
   --product-card-line-strong: rgba(36, 35, 31, 0.48);
-  --product-card-cta: #1f4438;
-  --product-card-bone: #f4f1ea;
+  --product-card-cta: var(--color-action);
+  --product-card-bone: var(--color-bg);
 }
 
 .esv-product-card,
@@ -511,7 +511,7 @@
   position: relative;
   padding: clamp(30px, 4vw, 46px);
   border: 1px solid rgba(17, 18, 16, 0.1);
-  background: #f3f0e8;
+  background: var(--color-bg);
   box-shadow: 0 22px 70px rgba(17, 18, 16, 0.16);
 }
 
@@ -562,7 +562,7 @@
 .esv-wishlist-dialog-card label > span {
   display: block;
   margin-bottom: 8px;
-  color: #62635e;
+  color: var(--muted);
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -578,7 +578,7 @@
   border-radius: 0;
   outline: 0;
   background: transparent;
-  color: #111210;
+  color: var(--black);
   font: inherit;
   font-size: 15px;
   transition: border-color 160ms ease;
@@ -589,7 +589,7 @@
 }
 
 .esv-wishlist-dialog-card input:focus {
-  border-bottom-color: #111210;
+  border-bottom-color: var(--black);
 }
 
 .esv-wishlist-dialog-feedback {
@@ -604,9 +604,9 @@
   min-height: 48px;
   margin-top: 26px;
   padding: 0 20px;
-  border: 1px solid #111210;
-  background: #111210;
-  color: #f3f0e8;
+  border: 1px solid var(--black);
+  background: var(--black);
+  color: var(--color-bg);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -621,11 +621,11 @@
 @media (hover: hover) and (pointer: fine) {
   .esv-wishlist-dialog-submit:hover {
     background: transparent;
-    color: #111210;
+    color: var(--black);
   }
 
   .esv-wishlist-dialog-close:hover {
-    color: #111210;
+    color: var(--black);
   }
 }
 

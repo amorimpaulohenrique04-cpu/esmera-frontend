@@ -82,7 +82,7 @@ components:
 
 # Design System: Esméra
 
-> **Rascunho para aprovação (Fase 0).** Descreve o sistema-alvo do redesign de refinamento. Os valores de cor `ink-2`, `action` e `action-hover` são propostas e estão marcados abaixo; o resto parte do que já existe no `:root` de `esmera-master.css`.
+> Sistema-alvo do redesign de refinamento, aprovado em 05/12/2026. Os tokens existem em `static/css/tokens.css` desde a Fase 0; `ink-2` e `action` passam a valer na tela a partir da Fase 1 (até lá, os componentes ainda usam os valores antigos pelos aliases).
 
 ## Overview
 
@@ -94,7 +94,7 @@ Oito tokens. Nada fora deles em texto, fundo, linha ou botão.
 
 ### Primary
 
-- **action `#1F4438`** — verde profundo da marca. Botão primário, link ativo, seção escura ("Atendimento exclusivo", Presenteáveis). Contraste 9,5:1 com a areia nos dois sentidos. *Proposta:* hoje o site usa dois verdes (`--accent #2D6A63`, 5,5:1, e `--product-card-cta #1F4438`); recomendo o mais profundo por estar mais perto do logo e dar folga no contraste. Alternativa: `#2D6A63`.
+- **action `#1F4438`** — verde profundo da marca. Botão primário, link ativo, seção escura ("Atendimento exclusivo", Presenteáveis). Contraste 9,5:1 com a areia nos dois sentidos. Escolhido entre os dois verdes que o site usava (`--accent #2D6A63`, 5,5:1, e `--product-card-cta #1F4438`) por ser o mais profundo, mais perto do logo e com folga no contraste.
 - **action-hover `#173A33`** — um passo mais escuro (já existe na linha Presenteáveis).
 
 ### Neutral
@@ -102,7 +102,7 @@ Oito tokens. Nada fora deles em texto, fundo, linha ou botão.
 - **bg `#F3F0E8`** — areia, fundo de tudo.
 - **bg-alt `#E9E5DC`** — areia escura, para alternar seções e áreas de foto.
 - **ink `#262724`** — texto principal (13,2:1).
-- **ink-2 `#565954`** — texto secundário: parcelamento, rodapé, rótulos. *Proposta:* um tom acima do `#62645F` atual; passa a 6,3:1 na areia e 5,7:1 na areia escura.
+- **ink-2 `#565954`** — texto secundário: parcelamento, rodapé, rótulos. Um tom acima do `#62645F` anterior; passa a 6,3:1 na areia e 5,7:1 na areia escura.
 - **line `rgba(38, 39, 36, .16)`** — fios de 1px.
 - **inverse `#F3F0E8`** — texto sobre o verde.
 

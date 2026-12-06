@@ -28,7 +28,7 @@
 }
 
 ::view-transition {
-  background: #f3f0e8;
+  background: var(--color-bg);
 }
 
 ::view-transition-group(root) {

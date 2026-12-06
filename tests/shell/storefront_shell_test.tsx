@@ -80,6 +80,7 @@ Deno.test("transparent is explicit and solid remains the SSR default", () => {
 
 Deno.test("unified header stylesheet owns shell layers without trapping fixed menu surfaces", async () => {
   const masterCss = await Deno.readTextFile("static/esmera-master.css");
+  const tokensCss = await Deno.readTextFile("static/css/tokens.css");
   const commerceCss = await Deno.readTextFile(
     "static/esmera-commerce-refine.css",
   );
@@ -126,9 +127,11 @@ Deno.test("unified header stylesheet owns shell layers without trapping fixed me
   assertStringIncludes(megaOpenHeader, "border-bottom: 0");
   assertStringIncludes(megaBase, "border-top: 0");
 
-  assertStringIncludes(masterCss, "--header-h: 72px");
-  assert(masterCss.match(/--header-h:/g)?.length === 1);
-  assertStringIncludes(masterCss, "--ease-esmera: cubic-bezier(.16, 1, .3, 1)");
+  // Shell tokens live once in static/css/tokens.css (not in master).
+  assertStringIncludes(tokensCss, "--header-h: 72px");
+  assert(tokensCss.match(/--header-h:/g)?.length === 1);
+  assertFalse(masterCss.includes("--header-h:"));
+  assertStringIncludes(tokensCss, "--ease-esmera: cubic-bezier(.16, 1, .3, 1)");
   assertFalse(masterCss.includes(".esv-header.is-scrolled"));
   assertFalse(masterCss.includes(".esv-header-nav"));
   assertFalse(masterCss.includes(".esv-header-menu"));

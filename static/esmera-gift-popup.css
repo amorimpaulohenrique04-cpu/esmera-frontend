@@ -1,11 +1,11 @@
 /* Popup da coleção Presenteáveis — todas as páginas. Tudo sob o prefixo egp-. */
 
 .egp-backdrop {
-  --egp-paper: #efe7da;
-  --egp-emerald: #173a33;
+  --egp-paper: var(--color-bg-alt);
+  --egp-emerald: var(--color-action-hover);
   --egp-emerald-deep: #0f2a25;
   --egp-bronze: #6d4b2f;
-  --egp-ink: #1f211e;
+  --egp-ink: var(--color-ink);
   --egp-rule: #c9b596;
 
   position: fixed;
@@ -168,7 +168,7 @@
   padding: 0 24px;
   border-radius: 6px;
   background: var(--egp-emerald);
-  color: #f7f1e7;
+  color: var(--color-inverse);
   font-size: 17px;
   font-weight: 400;
   letter-spacing: .08em;
@@ -178,7 +178,7 @@
 
 .egp-cta:hover {
   background: var(--egp-emerald-deep);
-  color: #f7f1e7;
+  color: var(--color-inverse);
 }
 
 .egp-cta svg {

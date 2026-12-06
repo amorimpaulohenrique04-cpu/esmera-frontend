@@ -12,14 +12,14 @@
 }
 
 .gl-page {
-  --gl-bg: #f4f0e9;
-  --gl-bar: #ebe4d9;
-  --gl-emerald: #173a33;
+  --gl-bg: var(--color-bg);
+  --gl-bar: var(--color-bg-alt);
+  --gl-emerald: var(--color-action-hover);
   --gl-emerald-deep: #0f2a25;
   --gl-champagne: #c7a77f;
-  --gl-paper: #f4f0e9;
-  --gl-ink: #1f211e;
-  --gl-muted: #5f615a;
+  --gl-paper: var(--color-bg);
+  --gl-ink: var(--color-ink);
+  --gl-muted: var(--muted);
   --gl-rule: rgba(199, 167, 127, .62);
   --gl-x: var(--page-x, clamp(20px, 5vw, 80px));
   --gl-edge: max(var(--gl-x), calc((100vw - 1600px) / 2 + var(--gl-x)));

@@ -38,14 +38,53 @@ const settle = async (page) => {
     scrollTo(0, 0);
   });
   await page.waitForLoadState("networkidle").catch(() => {});
+  // Espera as imagens; as que falharam (ex.: fotos servidas pelo Google
+  // Drive) são recarregadas até 3 vezes para a captura ser comparável.
+  await page.evaluate(async () => {
+    const done = (img) => img.complete;
+    const broken = () =>
+      [...document.images].filter((i) => i.complete && i.naturalWidth === 0 && i.src);
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const t0 = Date.now();
+      while ([...document.images].some((i) => !done(i)) && Date.now() - t0 < 15000) {
+        await new Promise((r) => setTimeout(r, 200));
+      }
+      const bad = broken();
+      if (!bad.length || attempt === 3) break;
+      for (const i of bad) {
+        const u = new URL(i.src);
+        u.searchParams.set("_retry", String(attempt + 1));
+        i.removeAttribute("srcset");
+        i.src = u.toString();
+      }
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+  });
   await page.waitForTimeout(900);
 };
+
+// Guarda contra o servidor de dev do Fresh servir CSS vazio depois de uma
+// edição (ele guarda o tamanho dos estáticos na partida): aborta a captura.
+{
+  const html = await (await fetch(base + "/")).text();
+  const hrefs = [...html.matchAll(/href="([^"]+\.css[^"]*)"/g)]
+    .map((m) => m[1].replaceAll("&amp;", "&"));
+  for (const h of hrefs) {
+    const body = await (await fetch(new URL(h, base))).text();
+    if (!body.length) {
+      throw new Error(`CSS vazio servido em ${h}: reinicie o servidor de dev`);
+    }
+  }
+}
 
 const log = [];
 const browser = await chromium.launch();
 for (const width of WIDTHS) {
   const height = width === 375 ? 812 : width === 768 ? 1024 : 900;
-  const context = await browser.newContext({ viewport: { width, height } });
+  const context = await browser.newContext({
+    viewport: { width, height },
+    reducedMotion: process.env.REDUCED ? "reduce" : "no-preference",
+  });
   // Pop-up de Presenteáveis suprimido nas capturas comuns.
   await context.addInitScript(() => {
     try { sessionStorage.setItem("esmera:gift-popup-seen", "1"); } catch {}

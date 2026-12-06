@@ -67,6 +67,7 @@ export default defineApp(async (_req, ctx) => {
           href="https://esmeracms-green.vercel.app"
           crossorigin=""
         />
+        <link rel="stylesheet" href={asset("/css/tokens.css")} />
         <link
           rel="stylesheet"
           href={asset(`/esmera-master.css?v=${storefrontStyleRevision}`)}

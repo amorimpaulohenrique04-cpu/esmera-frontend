@@ -1,0 +1,85 @@
+/* ESMÉRA — tokens
+ * Fonte única das variáveis do site. Carregada antes de qualquer outra folha.
+ * Sistema descrito em DESIGN.md. Cor: 8 tokens semânticos (--color-*).
+ *
+ * Fase 0 do redesign: os aliases antigos (--bg, --muted, --accent, --black…)
+ * continuam com os valores de antes para não mudar nada na tela. A Fase 1
+ * aponta --muted para --color-ink-2 e troca --accent e --black por
+ * --color-action.
+ */
+
+:root {
+  /* Cor */
+  --color-bg: #F3F0E8;
+  --color-bg-alt: #E9E5DC;
+  --color-ink: #262724;
+  --color-ink-2: #565954;
+  --color-line: rgba(38, 39, 36, .16);
+  --color-action: #1F4438;
+  --color-action-hover: #173A33;
+  --color-inverse: #F3F0E8;
+  --color-line-inverse: rgba(243, 240, 232, .18);
+
+  /* Tipo (escala-alvo; adotada a partir da Fase 1) */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text-display: clamp(40px, 5.5vw, 84px);
+  --text-title: clamp(28px, 2.4vw, 38px);
+  --text-subtitle: 18px;
+  --text-body: 15px;
+  --text-label: 12px;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --tracking-display: -0.025em;
+  --tracking-title: -0.015em;
+  --tracking-label: 0.14em;
+
+  /* Espaço */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --space-40: 160px;
+  --space-48: 192px;
+
+  --page-x: clamp(32px, 5vw, 80px);
+  --section-y: clamp(128px, 10vw, 192px);
+  --content-max: 1600px;
+  --grid-gap: clamp(20px, 1.8vw, 28px);
+  --header-h: 72px;
+
+  /* Forma, imagem e movimento */
+  --radius: 0;
+  --ratio-catalog: 4 / 5;
+  --ease-esmera: cubic-bezier(.16, 1, .3, 1);
+
+  /* Aliases antigos — mesmos valores de antes da Fase 0. */
+  --bg: var(--color-bg);
+  --bg-alt: var(--color-bg-alt);
+  --black: #111210;
+  --ink: var(--color-ink);
+  --ink-inverse: var(--color-inverse);
+  --muted: #62645F;
+  --muted-strong: var(--color-ink-2);
+  --accent: #2D6A63;
+  --line: var(--color-line);
+  --line-inverse: var(--color-line-inverse);
+
+  --esv-paper: var(--bg);
+  --esv-paper-soft: var(--bg);
+  --esv-ink: var(--ink);
+  --esv-muted: var(--muted);
+  --esv-line: var(--line);
+  --esv-page-x: var(--page-x);
+  --esv-section-y: var(--section-y);
+  --esv-grid-gap: var(--grid-gap);
+  --esv-max: var(--content-max);
+  --esv-header-h: var(--header-h);
+  --esv-ease: var(--ease-esmera);
+  --esv-ease-out: var(--ease-esmera);
+}
