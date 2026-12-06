@@ -1,0 +1,787 @@
+{
+ "report": [
+  {
+   "file": "styles.css",
+   "scope": "todas (gerado pelo Tailwind)",
+   "lines": 1,
+   "rules": 453,
+   "important": 33,
+   "hexDistinct": 31,
+   "defines": [
+    "--tw-content",
+    "--fallback-p",
+    "--fallback-pc",
+    "--fallback-s",
+    "--fallback-sc",
+    "--fallback-a",
+    "--fallback-ac",
+    "--fallback-n",
+    "--fallback-nc",
+    "--fallback-b1",
+    "--fallback-b2",
+    "--fallback-b3",
+    "--fallback-bc",
+    "--fallback-in",
+    "--fallback-inc",
+    "--fallback-su",
+    "--fallback-suc",
+    "--fallback-wa",
+    "--fallback-wac",
+    "--fallback-er",
+    "--fallback-erc",
+    "--tw-border-spacing-x",
+    "--tw-border-spacing-y",
+    "--tw-translate-x",
+    "--tw-translate-y",
+    "--tw-rotate",
+    "--tw-skew-x",
+    "--tw-skew-y",
+    "--tw-scale-x",
+    "--tw-scale-y",
+    "--tw-pan-x",
+    "--tw-pan-y",
+    "--tw-pinch-zoom",
+    "--tw-scroll-snap-strictness",
+    "--tw-gradient-from-position",
+    "--tw-gradient-via-position",
+    "--tw-gradient-to-position",
+    "--tw-ordinal",
+    "--tw-slashed-zero",
+    "--tw-numeric-figure",
+    "--tw-numeric-spacing",
+    "--tw-numeric-fraction",
+    "--tw-ring-inset",
+    "--tw-ring-offset-width",
+    "--tw-ring-offset-color",
+    "--tw-ring-color",
+    "--tw-ring-offset-shadow",
+    "--tw-ring-shadow",
+    "--tw-shadow",
+    "--tw-shadow-colored",
+    "--tw-blur",
+    "--tw-brightness",
+    "--tw-contrast",
+    "--tw-grayscale",
+    "--tw-hue-rotate",
+    "--tw-invert",
+    "--tw-saturate",
+    "--tw-sepia",
+    "--tw-drop-shadow",
+    "--tw-backdrop-blur",
+    "--tw-backdrop-brightness",
+    "--tw-backdrop-contrast",
+    "--tw-backdrop-grayscale",
+    "--tw-backdrop-hue-rotate",
+    "--tw-backdrop-invert",
+    "--tw-backdrop-opacity",
+    "--tw-backdrop-saturate",
+    "--tw-backdrop-sepia",
+    "--tw-border-opacity",
+    "--tw-text-opacity",
+    "--alert-bg",
+    "--alert-bg-mix",
+    "--tw-bg-opacity",
+    "--chkbg",
+    "--chkfg",
+    "--glass-opacity",
+    "--glass-border-opacity",
+    "--tglbg",
+    "--handleoffset",
+    "--handleoffsetcalculator",
+    "--togglehandleborder",
+    "--btn-color",
+    "--tw-placeholder-opacity",
+    "--btn-focus-scale",
+    "--animation-btn",
+    "--animation-input",
+    "--tab-border"
+   ],
+   "uses": 90,
+   "overridesEarlier": {}
+  },
+  {
+   "file": "esmera-master.css",
+   "scope": "todas",
+   "lines": 1795,
+   "rules": 263,
+   "important": 14,
+   "hexDistinct": 7,
+   "defines": [
+    "--bg",
+    "--bg-alt",
+    "--black",
+    "--ink",
+    "--ink-inverse",
+    "--muted",
+    "--muted-strong",
+    "--accent",
+    "--line",
+    "--line-inverse",
+    "--space-1",
+    "--space-2",
+    "--space-3",
+    "--space-4",
+    "--space-6",
+    "--space-8",
+    "--space-12",
+    "--space-16",
+    "--space-24",
+    "--space-32",
+    "--space-40",
+    "--space-48",
+    "--page-x",
+    "--section-y",
+    "--content-max",
+    "--grid-gap",
+    "--header-h",
+    "--ease-esmera",
+    "--esv-paper",
+    "--esv-paper-soft",
+    "--esv-ink",
+    "--esv-muted",
+    "--esv-line",
+    "--esv-page-x",
+    "--esv-section-y",
+    "--esv-grid-gap",
+    "--esv-max",
+    "--esv-header-h",
+    "--esv-ease",
+    "--esv-ease-out"
+   ],
+   "uses": 22,
+   "overridesEarlier": {
+    "styles.css": 1
+   }
+  },
+  {
+   "file": "esmera-finish.css",
+   "scope": "todas",
+   "lines": 714,
+   "rules": 122,
+   "important": 0,
+   "hexDistinct": 0,
+   "defines": [
+    "--page-x",
+    "--section-y",
+    "--grid-gap"
+   ],
+   "uses": 11,
+   "overridesEarlier": {
+    "esmera-master.css": 51
+   }
+  },
+  {
+   "file": "esmera-commerce-refine.css",
+   "scope": "todas",
+   "lines": 881,
+   "rules": 110,
+   "important": 0,
+   "hexDistinct": 0,
+   "defines": [],
+   "uses": 10,
+   "overridesEarlier": {
+    "esmera-master.css": 17,
+    "esmera-finish.css": 6
+   }
+  },
+  {
+   "file": "esmera-product-modal.css",
+   "scope": "sob demanda (modal)",
+   "lines": 1020,
+   "rules": 133,
+   "important": 0,
+   "hexDistinct": 0,
+   "defines": [
+    "--esv-modal-buybox-w",
+    "--esv-modal-w",
+    "--esv-stage-inset",
+    "--esv-gallery-pair-gap",
+    "--esv-related-card-ratio"
+   ],
+   "uses": 13,
+   "overridesEarlier": {}
+  },
+  {
+   "file": "esmera-matter-interaction.css",
+   "scope": "home",
+   "lines": 140,
+   "rules": 17,
+   "important": 1,
+   "hexDistinct": 0,
+   "defines": [],
+   "uses": 3,
+   "overridesEarlier": {
+    "esmera-master.css": 1,
+    "esmera-finish.css": 1
+   }
+  },
+  {
+   "file": "esmera-home-art-direction-v2.css",
+   "scope": "home",
+   "lines": 854,
+   "rules": 154,
+   "important": 7,
+   "hexDistinct": 1,
+   "defines": [
+    "--section-y"
+   ],
+   "uses": 8,
+   "overridesEarlier": {
+    "esmera-master.css": 43,
+    "esmera-finish.css": 43,
+    "esmera-matter-interaction.css": 3
+   }
+  },
+  {
+   "file": "esmera-home-length-refinement-v3.css",
+   "scope": "home",
+   "lines": 787,
+   "rules": 157,
+   "important": 8,
+   "hexDistinct": 0,
+   "defines": [
+    "--section-y",
+    "--page-x",
+    "--grid-gap"
+   ],
+   "uses": 1,
+   "overridesEarlier": {
+    "esmera-home-art-direction-v2.css": 83,
+    "esmera-master.css": 2,
+    "esmera-finish.css": 1
+   }
+  },
+  {
+   "file": "esmera-catalog-v2.css",
+   "scope": "coleção",
+   "lines": 29,
+   "rules": 134,
+   "important": 0,
+   "hexDistinct": 3,
+   "defines": [],
+   "uses": 11,
+   "overridesEarlier": {}
+  },
+  {
+   "file": "esmera-collection-filter-v3.css",
+   "scope": "coleção",
+   "lines": 697,
+   "rules": 92,
+   "important": 1,
+   "hexDistinct": 1,
+   "defines": [],
+   "uses": 7,
+   "overridesEarlier": {
+    "esmera-catalog-v2.css": 16
+   }
+  },
+  {
+   "file": "esmera-collection-pagination.css",
+   "scope": "coleção",
+   "lines": 145,
+   "rules": 26,
+   "important": 0,
+   "hexDistinct": 0,
+   "defines": [],
+   "uses": 6,
+   "overridesEarlier": {}
+  },
+  {
+   "file": "esmera-header.css",
+   "scope": "todas",
+   "lines": 900,
+   "rules": 125,
+   "important": 0,
+   "hexDistinct": 1,
+   "defines": [
+    "--ease-out",
+    "--ease-esmera",
+    "--esv-layer-content",
+    "--esv-layer-mega",
+    "--esv-layer-header",
+    "--esv-layer-overlay",
+    "--esv-layer-drawer",
+    "--esv-header-logo-h",
+    "--esv-header-group-gap"
+   ],
+   "uses": 15,
+   "overridesEarlier": {}
+  },
+  {
+   "file": "esmera-shell-cro-v1.css",
+   "scope": "todas",
+   "lines": 124,
+   "rules": 16,
+   "important": 1,
+   "hexDistinct": 0,
+   "defines": [],
+   "uses": 7,
+   "overridesEarlier": {
+    "esmera-commerce-refine.css": 3,
+    "esmera-header.css": 4
+   }
+  },
+  {
+   "file": "esmera-product-card.css",
+   "scope": "home, coleção, favoritos",
+   "lines": 1043,
+   "rules": 133,
+   "important": 0,
+   "hexDistinct": 14,
+   "defines": [
+    "--product-card-ground",
+    "--product-card-text",
+    "--product-card-muted",
+    "--product-card-line",
+    "--product-card-line-strong",
+    "--product-card-cta",
+    "--product-card-bone"
+   ],
+   "uses": 8,
+   "overridesEarlier": {
+    "esmera-collection-filter-v3.css": 1
+   }
+  },
+  {
+   "file": "esmera-frame-personalization.css",
+   "scope": "todas",
+   "lines": 347,
+   "rules": 46,
+   "important": 0,
+   "hexDistinct": 7,
+   "defines": [],
+   "uses": 3,
+   "overridesEarlier": {}
+  },
+  {
+   "file": "esmera-motion-v2.css",
+   "scope": "todas",
+   "lines": 439,
+   "rules": 76,
+   "important": 9,
+   "hexDistinct": 1,
+   "defines": [
+    "--motion-instant",
+    "--motion-fast",
+    "--motion-exit",
+    "--motion-ui",
+    "--motion-medium",
+    "--motion-reveal",
+    "--motion-editorial",
+    "--motion-hero",
+    "--motion-page-exit",
+    "--motion-page-enter",
+    "--ease-out",
+    "--ease-standard",
+    "--ease-inout"
+   ],
+   "uses": 13,
+   "overridesEarlier": {
+    "esmera-home-length-refinement-v3.css": 1
+   }
+  },
+  {
+   "file": "esmera-accessibility-p1-v1.css",
+   "scope": "todas",
+   "lines": 21,
+   "rules": 2,
+   "important": 0,
+   "hexDistinct": 0,
+   "defines": [],
+   "uses": 1,
+   "overridesEarlier": {
+    "esmera-collection-filter-v3.css": 1
+   }
+  },
+  {
+   "file": "esmera-about-page.css",
+   "scope": "sobre / a-esmera",
+   "lines": 836,
+   "rules": 140,
+   "important": 1,
+   "hexDistinct": 0,
+   "defines": [],
+   "uses": 21,
+   "overridesEarlier": {}
+  },
+  {
+   "file": "esmera-footer.css",
+   "scope": "todas",
+   "lines": 560,
+   "rules": 80,
+   "important": 1,
+   "hexDistinct": 10,
+   "defines": [
+    "--footer-bg",
+    "--footer-text",
+    "--footer-muted",
+    "--footer-line",
+    "--footer-accent",
+    "--footer-dark"
+   ],
+   "uses": 8,
+   "overridesEarlier": {}
+  },
+  {
+   "file": "esmera-mobile-recovery-v4.css",
+   "scope": "todas",
+   "lines": 302,
+   "rules": 53,
+   "important": 5,
+   "hexDistinct": 0,
+   "defines": [
+    "--section-y"
+   ],
+   "uses": 2,
+   "overridesEarlier": {
+    "esmera-home-length-refinement-v3.css": 41,
+    "esmera-home-art-direction-v2.css": 1,
+    "esmera-master.css": 1
+   }
+  },
+  {
+   "file": "esmera-gift-line.css",
+   "scope": "presenteáveis",
+   "lines": 675,
+   "rules": 99,
+   "important": 0,
+   "hexDistinct": 7,
+   "defines": [
+    "--gl-bg",
+    "--gl-bar",
+    "--gl-emerald",
+    "--gl-emerald-deep",
+    "--gl-champagne",
+    "--gl-paper",
+    "--gl-ink",
+    "--gl-muted",
+    "--gl-rule",
+    "--gl-x",
+    "--gl-edge"
+   ],
+   "uses": 14,
+   "overridesEarlier": {}
+  },
+  {
+   "file": "esmera-gift-popup.css",
+   "scope": "todas",
+   "lines": 356,
+   "rules": 45,
+   "important": 0,
+   "hexDistinct": 7,
+   "defines": [
+    "--egp-paper",
+    "--egp-emerald",
+    "--egp-emerald-deep",
+    "--egp-bronze",
+    "--egp-ink",
+    "--egp-rule"
+   ],
+   "uses": 6,
+   "overridesEarlier": {}
+  }
+ ],
+ "hexDistinctAll": 75,
+ "hexTop": [
+  [
+   "#000",
+   40
+  ],
+  [
+   "#0000",
+   26
+  ],
+  [
+   "#f3f0e8",
+   8
+  ],
+  [
+   "#111210",
+   8
+  ],
+  [
+   "#fff",
+   4
+  ],
+  [
+   "#2d6a63",
+   3
+  ],
+  [
+   "#74756f",
+   3
+  ],
+  [
+   "#9ca3af",
+   2
+  ],
+  [
+   "#e5e6e6",
+   2
+  ],
+  [
+   "#00b3f0",
+   2
+  ],
+  [
+   "#00ca92",
+   2
+  ],
+  [
+   "#ffc22d",
+   2
+  ],
+  [
+   "#ff6f70",
+   2
+  ],
+  [
+   "#a6adbb",
+   2
+  ],
+  [
+   "#e9e5dc",
+   2
+  ],
+  [
+   "#a9a49a",
+   2
+  ],
+  [
+   "#8a3f35",
+   2
+  ],
+  [
+   "#7a2f28",
+   2
+  ],
+  [
+   "#f4f0e9",
+   2
+  ],
+  [
+   "#173a33",
+   2
+  ],
+  [
+   "#0f2a25",
+   2
+  ],
+  [
+   "#1f211e",
+   2
+  ],
+  [
+   "#f7f1e7",
+   2
+  ],
+  [
+   "#e5e7eb",
+   1
+  ],
+  [
+   "#491eff",
+   1
+  ],
+  [
+   "#d4dbff",
+   1
+  ],
+  [
+   "#ff41c7",
+   1
+  ],
+  [
+   "#fff9fc",
+   1
+  ],
+  [
+   "#00cfbd",
+   1
+  ],
+  [
+   "#00100d",
+   1
+  ],
+  [
+   "#2b3440",
+   1
+  ],
+  [
+   "#d7dde4",
+   1
+  ],
+  [
+   "#1f2937",
+   1
+  ],
+  [
+   "#7582ff",
+   1
+  ],
+  [
+   "#050617",
+   1
+  ],
+  [
+   "#ff71cf",
+   1
+  ],
+  [
+   "#190211",
+   1
+  ],
+  [
+   "#00c7b5",
+   1
+  ],
+  [
+   "#000e0c",
+   1
+  ],
+  [
+   "#2a323c",
+   1
+  ],
+  [
+   "#1d232a",
+   1
+  ],
+  [
+   "#191e24",
+   1
+  ],
+  [
+   "#15191e",
+   1
+  ],
+  [
+   "#0006",
+   1
+  ],
+  [
+   "#262724",
+   1
+  ],
+  [
+   "#62645f",
+   1
+  ],
+  [
+   "#565954",
+   1
+  ],
+  [
+   "#f4f1e9",
+   1
+  ],
+  [
+   "#e1ddd4",
+   1
+  ],
+  [
+   "#24231f",
+   1
+  ],
+  [
+   "#6f695e",
+   1
+  ],
+  [
+   "#1f4438",
+   1
+  ],
+  [
+   "#f4f1ea",
+   1
+  ],
+  [
+   "#6f2a22",
+   1
+  ],
+  [
+   "#5a554e",
+   1
+  ],
+  [
+   "#62635e",
+   1
+  ],
+  [
+   "#9a9a94",
+   1
+  ],
+  [
+   "#f5f5f2",
+   1
+  ],
+  [
+   "#a4a6a5",
+   1
+  ],
+  [
+   "#ecece8",
+   1
+  ],
+  [
+   "#f1d993",
+   1
+  ],
+  [
+   "#a97d2b",
+   1
+  ],
+  [
+   "#e9c86f",
+   1
+  ],
+  [
+   "#1b1c19",
+   1
+  ],
+  [
+   "#686963",
+   1
+  ],
+  [
+   "#85867f",
+   1
+  ],
+  [
+   "#b3261e",
+   1
+  ],
+  [
+   "#62635d",
+   1
+  ],
+  [
+   "#8f908a",
+   1
+  ],
+  [
+   "#ebe4d9",
+   1
+  ],
+  [
+   "#c7a77f",
+   1
+  ],
+  [
+   "#5f615a",
+   1
+  ],
+  [
+   "#efe7da",
+   1
+  ],
+  [
+   "#6d4b2f",
+   1
+  ],
+  [
+   "#c9b596",
+   1
+  ]
+ ]
+}
