@@ -72,10 +72,16 @@ Deno.test("P1 secondary text token meets WCAG AA on Esmera light surfaces", asyn
     Deno.readTextFile("static/css/tokens.css"),
     Deno.readTextFile("static/css/motion.css"),
   ]);
+  // Resolve aliases (--muted: var(--color-ink-2)) down to the hex value.
+  const resolve = (token: string, depth = 0): string | undefined => {
+    const raw = tokensCss.match(new RegExp(`${token}:\\s*([^;]+);`))?.[1]
+      ?.trim();
+    const alias = raw?.match(/^var\((--[\w-]+)\)$/)?.[1];
+    if (alias && depth < 4) return resolve(alias, depth + 1);
+    return raw?.match(/^#[0-9A-Fa-f]{6}$/) ? raw : undefined;
+  };
   for (const token of ["--muted", "--color-ink-2"]) {
-    const value = tokensCss.match(
-      new RegExp(`${token}:\\s*(#[0-9A-Fa-f]{6})`),
-    )?.[1];
+    const value = resolve(token);
     if (!value) throw new Error(`P1 ${token} token is missing`);
     assertAA(value);
   }

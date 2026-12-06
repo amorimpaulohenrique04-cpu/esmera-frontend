@@ -1084,7 +1084,7 @@ img {
 .esv-private {
   min-height: clamp(680px, 76svh, 900px);
   display: grid;
-  background: var(--black);
+  background: var(--color-action);
   color: var(--ink-inverse);
 }
 

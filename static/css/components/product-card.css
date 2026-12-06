@@ -5,7 +5,7 @@
 :root {
   --product-card-ground: var(--color-bg-alt);
   --product-card-text: var(--color-ink);
-  --product-card-muted: #6f695e;
+  --product-card-muted: var(--color-ink-2);
   --product-card-line: rgba(36, 35, 31, 0.18);
   --product-card-line-strong: rgba(36, 35, 31, 0.48);
   --product-card-cta: var(--color-action);
@@ -355,7 +355,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .esv-card-action-slot {
-    opacity: .78;
+    opacity: 1;
     pointer-events: auto;
     transform: none;
   }
@@ -549,7 +549,7 @@
 .esv-wishlist-dialog-copy {
   max-width: 40ch;
   margin: 18px 0 28px;
-  color: #74756f;
+  color: var(--color-ink-2);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -585,7 +585,7 @@
 }
 
 .esv-wishlist-dialog-card input::placeholder {
-  color: #9a9a94;
+  color: var(--color-ink-2);
 }
 
 .esv-wishlist-dialog-card input:focus {
@@ -604,8 +604,8 @@
   min-height: 48px;
   margin-top: 26px;
   padding: 0 20px;
-  border: 1px solid var(--black);
-  background: var(--black);
+  border: 1px solid var(--color-action);
+  background: var(--color-action);
   color: var(--color-bg);
   font-size: 11px;
   font-weight: 500;
@@ -621,7 +621,7 @@
 @media (hover: hover) and (pointer: fine) {
   .esv-wishlist-dialog-submit:hover {
     background: transparent;
-    color: var(--black);
+    color: var(--color-action);
   }
 
   .esv-wishlist-dialog-close:hover {

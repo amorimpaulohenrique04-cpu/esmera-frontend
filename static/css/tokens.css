@@ -2,10 +2,9 @@
  * Fonte única das variáveis do site. Carregada antes de qualquer outra folha.
  * Sistema descrito em DESIGN.md. Cor: 8 tokens semânticos (--color-*).
  *
- * Fase 0 do redesign: os aliases antigos (--bg, --muted, --accent, --black…)
- * continuam com os valores de antes para não mudar nada na tela. A Fase 1
- * aponta --muted para --color-ink-2 e troca --accent e --black por
- * --color-action.
+ * Aliases antigos (--bg, --muted, --accent…) apontam para os tokens
+ * semânticos desde a Fase 1. --black sobrevive só como cor de texto: blocos
+ * e botões usam --color-action.
  */
 
 :root {
@@ -58,15 +57,15 @@
   --ratio-catalog: 4 / 5;
   --ease-esmera: cubic-bezier(.16, 1, .3, 1);
 
-  /* Aliases antigos — mesmos valores de antes da Fase 0. */
+  /* Aliases antigos. */
   --bg: var(--color-bg);
   --bg-alt: var(--color-bg-alt);
   --black: #111210;
   --ink: var(--color-ink);
   --ink-inverse: var(--color-inverse);
-  --muted: #62645F;
+  --muted: var(--color-ink-2);
   --muted-strong: var(--color-ink-2);
-  --accent: #2D6A63;
+  --accent: var(--color-action);
   --line: var(--color-line);
   --line-inverse: var(--color-line-inverse);
 

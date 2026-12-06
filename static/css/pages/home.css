@@ -386,8 +386,8 @@
   min-height: 48px;
   justify-content: space-between;
   padding: 0 16px;
-  border: 1px solid var(--black);
-  background: var(--black);
+  border: 1px solid var(--color-action);
+  background: var(--color-action);
   color: var(--ink-inverse);
   font-size: 11px;
   font-weight: 500;
@@ -397,8 +397,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .esv-signature .esv-product-actions button:hover {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--color-action-hover);
+    border-color: var(--color-action-hover);
     color: var(--ink-inverse);
   }
 }

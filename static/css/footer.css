@@ -6,10 +6,10 @@
 .esv-footer.esv-footer-premium {
   --footer-bg: var(--color-bg);
   --footer-text: #1b1c19;
-  --footer-muted: #74756f;
+  --footer-muted: var(--color-ink-2);
   --footer-line: rgba(17, 18, 16, 0.14);
   --footer-accent: var(--accent);
-  --footer-dark: var(--black);
+  --footer-dark: var(--color-action);
   width: 100%;
   padding: 0;
   overflow: hidden;
@@ -213,7 +213,7 @@
 }
 
 .esv-footer-form-row input::placeholder {
-  color: #85867f;
+  color: var(--color-ink-2);
 }
 
 .esv-footer-form-row input:focus {
@@ -238,8 +238,8 @@
 
 @media (hover: hover) {
   .esv-footer-form-row button:hover {
-    border-color: var(--footer-accent);
-    background: var(--footer-accent);
+    border-color: var(--color-action-hover);
+    background: var(--color-action-hover);
   }
 }
 
@@ -315,7 +315,7 @@
   align-items: center;
   gap: 24px;
   border-top: 1px solid var(--footer-line);
-  color: #74756f;
+  color: var(--color-ink-2);
   font-size: 10px;
   line-height: 1.35;
 }

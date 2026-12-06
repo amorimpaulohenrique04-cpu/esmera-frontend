@@ -109,7 +109,7 @@ export default defineApp(async (_req, ctx) => {
           href={asset("/favicon-esmera.svg?v=20260822")}
         />
         <link rel="apple-touch-icon" href={asset("/apple-touch-icon.png")} />
-        <meta name="theme-color" content="#111210" />
+        <meta name="theme-color" content="#F3F0E8" />
       </Head>
 
       <ctx.Component />

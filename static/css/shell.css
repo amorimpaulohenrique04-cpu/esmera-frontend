@@ -938,8 +938,8 @@ html:root {
 
 @media (hover: hover) and (pointer: fine) {
   .esv-whatsapp-sticky:hover {
-    border-color: var(--black);
-    background: var(--black);
+    border-color: var(--color-action);
+    background: var(--color-action);
     color: var(--ink-inverse);
     box-shadow: 0 6px 20px rgba(17, 18, 16, .09);
     transform: translateY(-2px);

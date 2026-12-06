@@ -179,7 +179,7 @@
 
 .esv-about-manifesto {
   overflow: hidden;
-  background: var(--black);
+  background: var(--color-action);
   color: var(--ink-inverse);
 }
 

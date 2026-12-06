@@ -639,7 +639,7 @@
 
   .esv-collection-v2-results-action {
     border-color: var(--ink);
-    background: var(--ink);
+    background: var(--color-action);
     color: var(--bg);
   }
 
@@ -722,12 +722,12 @@
 .esv-page-nav-prev { justify-self: end; }
 .esv-page-nav-next {
   justify-self: start;
-  background: var(--ink);
+  background: var(--color-action);
   color: var(--bg);
 }
 .esv-page-nav-direction:not(.is-disabled):hover,
 .esv-page-nav-direction:not(.is-disabled):focus-visible {
-  background: var(--ink);
+  background: var(--color-action-hover);
   color: var(--bg);
 }
 .esv-page-nav-next:not(.is-disabled):hover,
@@ -768,7 +768,7 @@ a.esv-page-nav-number:focus-visible {
 }
 .esv-page-nav-number.is-current {
   border-color: var(--ink);
-  background: var(--ink);
+  background: var(--color-action);
   color: var(--bg);
   font-weight: 600;
 }
@@ -811,7 +811,7 @@ a.esv-page-nav-number:focus-visible {
   margin-top: 12px;
   padding: 0 18px;
   border: 1px solid var(--ink);
-  background: var(--ink);
+  background: var(--color-action);
   color: var(--bg);
   cursor: pointer;
 }
