@@ -323,7 +323,7 @@ async function validateSequentialRootHandoff(browser) {
 
     await page.waitForSelector(".esv-header", { state: "visible" });
     const motionHref = await page.locator(
-      'link[href*="esmera-motion-v2.css"]',
+      'link[href*="css/motion.css"]',
     ).getAttribute("href");
     invariant(motionHref, "Motion stylesheet is not linked");
 

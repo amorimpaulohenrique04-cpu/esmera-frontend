@@ -1,0 +1,1553 @@
+/* Gerado pela fusão de: esmera-matter-interaction.css, esmera-home-art-direction-v2.css, esmera-home-length-refinement-v3.css.
+ * Ordem preservada; 115 declarações sobrescritas no próprio arquivo foram removidas.
+ */
+/*  ── origem: esmera-matter-interaction.css ── 
+ */
+
+/* ESMÉRA — Matter category interaction
+ * Interaction-only layer for the current static three-panel composition.
+ * Grid and responsive structure remain owned by esmera-master.css.
+ */
+
+.esv-territory-panel,
+.esv-territory-panel:nth-child(1),
+.esv-territory-panel:nth-child(2),
+.esv-territory-panel:nth-child(3) {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ink-inverse);
+  text-decoration: none;
+}
+
+.esv-territory-media,
+.esv-territory-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.esv-territory-media {
+  z-index: 0;
+  overflow: hidden;
+}
+
+.esv-territory-media img,
+.esv-territory-panel:hover .esv-territory-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.esv-territory-shade {
+  z-index: 1;
+  pointer-events: none;
+  transition: background 260ms var(--ease-esmera);
+}
+
+.esv-territory-copy {
+  position: absolute;
+  z-index: 2;
+  top: auto;
+  right: clamp(20px, 2.6vw, 42px);
+  left: clamp(20px, 2.6vw, 42px);
+  width: auto;
+  max-width: 34ch;
+  margin: 0;
+  opacity: 1;
+  clip-path: none;
+  transform: none;
+  pointer-events: none;
+}
+
+.esv-territory-copy h2,
+.esv-territory-copy p {
+  overflow-wrap: break-word;
+}
+
+.esv-territory-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  margin-top: 16px;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: .025em;
+}
+
+.esv-territory-link::after {
+  content: "↗";
+  font-size: 12px;
+  transition: transform 180ms var(--ease-esmera);
+}
+
+.esv-territory-panel.is-clickable {
+  cursor: pointer;
+}
+
+.esv-territory-panel.is-clickable:focus-visible {
+  outline: 1px solid rgba(243, 240, 232, .9);
+  outline-offset: -8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esv-territory-panel.is-clickable:hover .esv-territory-shade {
+    background: linear-gradient(
+      180deg,
+      rgba(17, 18, 16, .03) 20%,
+      rgba(17, 18, 16, .16) 54%,
+      rgba(17, 18, 16, .78) 100%
+    );
+  }
+
+  .esv-territory-panel.is-clickable:hover .esv-territory-link::after {
+    transform: translate3d(2px, -2px, 0);
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 768px) {
+  .esv-territory-copy {
+    right: 20px;
+    bottom: 28px;
+    left: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .esv-territory-copy {
+    max-width: min(34ch, calc(100% - (var(--page-x) * 2)));
+  }
+
+  .esv-territory-link {
+    min-height: 40px;
+    margin-top: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esv-territory-shade,
+  .esv-territory-link::after {
+    transition: none !important;
+  }
+}
+
+/*  ── origem: esmera-home-art-direction-v2.css ── 
+ */
+
+/* ESMÉRA — Home art direction v2
+ * Editorial refinement layered after the canonical storefront styles.
+ * Keeps Inter, official logo, product 3:2/contain grammar and existing data flows.
+ */
+
+/* -------------------------------------------------------------------------- */
+
+/* Global home rhythm                                                         */
+
+/* -------------------------------------------------------------------------- */
+
+.esv-hero,
+.esv-maison,
+.esv-selected,
+.esv-territory,
+.esv-signature,
+.esv-matter-interlude,
+.esv-provenance,
+.esv-private {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.esv-hero-overlay {
+  background:
+    linear-gradient(180deg, rgba(17,18,16,.20) 0%, rgba(17,18,16,.02) 30%, rgba(17,18,16,.18) 100%),
+    linear-gradient(90deg, rgba(17,18,16,.56) 0%, rgba(17,18,16,.22) 34%, rgba(17,18,16,.02) 68%);
+}
+
+.esv-hero-statement {
+  max-width: 8.8ch;
+  letter-spacing: -.052em;
+}
+
+.esv-hero-cta {
+  margin-top: clamp(24px, 2.4vw, 36px);
+  font-size: 13px;
+}
+
+/* -------------------------------------------------------------------------- */
+
+/* Maison                                                                     */
+
+/* -------------------------------------------------------------------------- */
+
+.esv-maison-grid {
+  align-items: center;
+}
+
+.esv-maison-copy {
+  grid-column: 1 / span 4;
+}
+
+.esv-maison-copy h2 {
+  max-width: 8.3ch;
+}
+
+.esv-maison-text {
+  max-width: 40ch;
+  font-size: 15px;
+  line-height: 1.62;
+}
+
+.esv-maison-media {
+  grid-column: 6 / -1;
+}
+
+.esv-maison-main {
+  inset: 0 0 0 8%;
+}
+
+.esv-maison-secondary {
+  left: -5%;
+  bottom: 10%;
+  width: 28%;
+  outline: 1px solid rgba(243,240,232,.72);
+  outline-offset: -1px;
+}
+
+/* -------------------------------------------------------------------------- */
+
+/* Selected objects                                                           */
+
+/* -------------------------------------------------------------------------- */
+
+.esv-selected-head {
+  align-items: start;
+}
+
+.esv-selected-head > .esv-kicker {
+  grid-column: 1 / span 3;
+  grid-row: 1;
+}
+
+.esv-selected-head h2 {
+  grid-column: 1 / span 5;
+  grid-row: 2;
+  max-width: 9.5ch;
+}
+
+.esv-selected-head > p {
+  grid-column: 9 / -1;
+  grid-row: 2;
+  align-self: end;
+  max-width: 34ch;
+  margin: 0 0 2px;
+  color: var(--muted-strong);
+  font-size: 14px;
+  line-height: 1.62;
+}
+
+.esv-selected .esv-product-shelf {
+  gap: clamp(18px, 1.7vw, 28px);
+}
+
+@media (min-width: 1024px) {
+  .esv-selected .esv-product-shelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .esv-selected .esv-product-shelf > .esv-product-card:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .esv-selected .esv-product-shelf > .esv-product-card:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+/* Tablet intentionally keeps four curated objects in a balanced 2 × 2 grid. */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+}
+
+.esv-selected .esv-product-card .esv-product-media-wrap,
+.esv-selected .esv-product-card .esv-product-media {
+  background: var(--color-bg);
+}
+
+.esv-selected .esv-card-title {
+  font-size: clamp(1rem, .95rem + .22vw, 1.16rem);
+  line-height: 1.18;
+}
+
+.esv-selected .esv-card-price {
+  font-size: .93rem;
+}
+
+.esv-selected .esv-card-action-slot {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  padding-top: 3px;
+  border-top: 1px solid var(--line);
+}
+
+.esv-selected .esv-card-cta,
+.esv-selected .esv-product-actions.is-emphasized button {
+  color: var(--ink);
+}
+
+.esv-selected-collection-link .esv-text-link {
+  min-height: 44px;
+  font-size: 13px;
+}
+
+/* -------------------------------------------------------------------------- */
+
+/* Territories                                                                */
+
+/* -------------------------------------------------------------------------- */
+
+.esv-territory-panel + .esv-territory-panel {
+  border-left: 1px solid rgba(243,240,232,.18);
+}
+
+.esv-territory-shade {
+  background:
+    linear-gradient(180deg, rgba(17,18,16,.02) 10%, rgba(17,18,16,.12) 44%, rgba(17,18,16,.88) 100%);
+}
+
+.esv-territory-copy h2 {
+  max-width: 8.5ch;
+}
+
+.esv-territory-copy p {
+  max-width: 28ch;
+  color: rgba(243,240,232,.84);
+}
+
+.esv-territory-copy span {
+  margin-top: 16px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esv-territory-panel:hover .esv-territory-media img {
+    transform: scale(1.025);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+
+/* Signature object                                                           */
+
+/* -------------------------------------------------------------------------- */
+
+.esv-signature-grid {
+  align-items: center;
+}
+
+.esv-signature-media {
+  grid-column: 1 / span 7;
+}
+
+.esv-signature-copy {
+  grid-column: 9 / -1;
+}
+
+.esv-signature-copy h2 {
+  max-width: 11ch;
+}
+
+.esv-signature-subtitle {
+  margin-top: 12px;
+}
+
+.esv-signature-text {
+  color: var(--muted-strong);
+  font-size: 14px;
+  line-height: 1.62;
+}
+
+.esv-signature-value {
+  font-size: 17px;
+  letter-spacing: -.015em;
+}
+
+.esv-signature .esv-product-actions button {
+  width: 100%;
+  min-height: 48px;
+  justify-content: space-between;
+  padding: 0 16px;
+  border: 1px solid var(--black);
+  background: var(--black);
+  color: var(--ink-inverse);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esv-signature .esv-product-actions button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink-inverse);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+
+/* Matter interlude                                                           */
+
+/* -------------------------------------------------------------------------- */
+
+.esv-matter-interlude-shade {
+  background:
+    linear-gradient(180deg, rgba(17,18,16,.02) 22%, rgba(17,18,16,.16) 100%),
+    linear-gradient(90deg, rgba(17,18,16,.58) 0%, rgba(17,18,16,.16) 48%, rgba(17,18,16,.02) 76%);
+}
+
+.esv-matter-interlude-title {
+  max-width: 8.4ch;
+}
+
+/* -------------------------------------------------------------------------- */
+
+/* Provenance                                                                 */
+
+/* -------------------------------------------------------------------------- */
+
+.esv-provenance-intro-grid .esv-kicker {
+  grid-column: 1 / span 3;
+}
+
+.esv-provenance-intro-copy {
+  grid-column: 5 / span 5;
+}
+
+.esv-provenance-intro-copy h2 {
+  max-width: 8ch;
+}
+
+.esv-provenance-intro-copy > p {
+  max-width: 44ch;
+  color: var(--muted-strong);
+}
+
+@media (min-width: 1024px) {
+  .esv-provenance-stages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .esv-provenance-stage,
+  .esv-provenance-stage + .esv-provenance-stage {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin-top: 0;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .esv-provenance-stage-origin .esv-provenance-stage-media,
+  .esv-provenance-stage-transform .esv-provenance-stage-media,
+  .esv-provenance-stage-register .esv-provenance-stage-media {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .esv-provenance-stage-copy {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: baseline;
+  }
+
+  .esv-provenance-stage-copy small {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .esv-provenance-stage-copy h3,
+  .esv-provenance-stage-copy p,
+  .esv-provenance-stage-copy .esv-text-link {
+    grid-column: 2;
+  }
+
+  .esv-provenance-stage-copy h3 {
+    margin-top: 0;
+  }
+
+  .esv-provenance-stage-copy p {
+    color: var(--muted-strong);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+
+/* Exclusive service                                                          */
+
+/* -------------------------------------------------------------------------- */
+
+.esv-private-grid > .esv-kicker {
+  grid-column: 1 / span 3;
+}
+
+.esv-private-copy {
+  grid-column: 5 / span 6;
+}
+
+.esv-private-copy p {
+  max-width: 43ch;
+  font-size: 14px;
+}
+
+.esv-private-cta {
+  font-size: 13px;
+}
+
+/* -------------------------------------------------------------------------- */
+
+/* Tablet                                                                     */
+
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+
+  .esv-hero-statement {
+    max-width: 9ch;
+  }
+
+  .esv-maison-copy {
+    grid-column: 1 / span 4;
+  }
+
+  .esv-maison-media {
+    grid-column: 5 / -1;
+  }
+
+  .esv-selected-head > .esv-kicker {
+    grid-column: 1 / span 2;
+  }
+
+  .esv-selected-head h2 {
+    grid-column: 1 / span 4;
+  }
+
+  .esv-selected-head > p {
+    grid-column: 6 / -1;
+  }
+
+  .esv-signature-media {
+    grid-column: 1 / span 5;
+  }
+
+  .esv-signature-copy {
+    grid-column: 6 / -1;
+  }
+
+  .esv-private-copy {
+    grid-column: 4 / -1;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+
+/* Mobile — intentionally composed, not merely stacked                        */
+
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+
+  .esv-hero-overlay {
+    background:
+      linear-gradient(180deg, rgba(17,18,16,.14) 0%, rgba(17,18,16,.02) 28%, rgba(17,18,16,.72) 100%);
+  }
+
+  .esv-hero-cta {
+    font-size: 12px;
+  }
+
+  .esv-maison-copy,
+  .esv-maison-media {
+    grid-column: 1 / -1;
+  }
+
+  .esv-maison-text {
+    max-width: 34ch;
+    font-size: 14px;
+  }
+
+  .esv-maison-main {
+    inset: 0;
+  }
+
+  .esv-maison-secondary {
+    left: 0;
+    bottom: 7%;
+    width: 31%;
+  }
+
+  .esv-selected-head > .esv-kicker,
+  .esv-selected-head h2,
+  .esv-selected-head > p {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .esv-selected-head > p {
+    max-width: 34ch;
+    font-size: 14px;
+  }
+
+  .esv-selected .esv-card-title {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .esv-selected-collection-link {
+    justify-content: flex-start !important;
+  }
+
+  .esv-territory-track {
+    display: block;
+    height: auto;
+  }
+
+  .esv-territory-panel,
+  .esv-territory-panel + .esv-territory-panel {
+    display: block;
+    border-left: 0;
+    border-top: 1px solid rgba(243,240,232,.16);
+  }
+
+  .esv-territory-copy p {
+    max-width: 27ch;
+    font-size: 13px;
+  }
+
+  .esv-signature-media,
+  .esv-signature-copy {
+    grid-column: 1 / -1;
+  }
+
+  .esv-signature-text {
+    max-width: 34ch;
+  }
+
+  .esv-signature .esv-product-actions button {
+    min-height: 50px;
+  }
+
+  .esv-provenance-intro-grid .esv-kicker,
+  .esv-provenance-intro-copy {
+    grid-column: 1 / -1;
+  }
+
+  .esv-provenance-stage,
+  .esv-provenance-stage + .esv-provenance-stage {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .esv-provenance-stage-origin .esv-provenance-stage-media,
+  .esv-provenance-stage-transform .esv-provenance-stage-media,
+  .esv-provenance-stage-register .esv-provenance-stage-media {
+    width: 100%;
+    height: auto !important;
+    aspect-ratio: 4 / 3;
+  }
+
+  .esv-provenance-stage-copy p {
+    color: var(--muted-strong);
+    font-size: 13px;
+  }
+
+  .esv-private {
+    min-height: auto;
+  }
+
+  .esv-private-grid > .esv-kicker,
+  .esv-private-copy {
+    grid-column: 1 / -1;
+  }
+
+  .esv-private-copy p {
+    max-width: 33ch;
+  }
+
+  /* Mobile footer: clearer blocks instead of a compressed desktop grid. */
+  .esv-footer.esv-footer-premium .esv-footer-grid {
+    display: block;
+  }
+
+  .esv-footer.esv-footer-premium .esv-footer-brand {
+    padding: 0 0 32px;
+  }
+
+  .esv-footer.esv-footer-premium .esv-footer-column {
+    padding: 24px 0;
+    border-top: 1px solid var(--footer-line);
+    border-left: 0;
+  }
+
+  .esv-footer.esv-footer-premium .esv-footer-column:nth-of-type(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .esv-footer.esv-footer-premium .esv-footer-relationship {
+    margin-top: 0;
+  }
+
+  .esv-footer.esv-footer-premium .esv-footer-form-row {
+    grid-template-columns: minmax(0, 1fr) 52px;
+    gap: 0;
+  }
+
+  .esv-footer.esv-footer-premium .esv-footer-form-row input {
+    border-right: 0;
+  }
+
+  .esv-footer.esv-footer-premium .esv-footer-form-row button {
+    width: 52px;
+    min-width: 52px;
+    padding: 0;
+    overflow: hidden;
+    font-size: 0;
+  }
+
+  .esv-footer.esv-footer-premium .esv-footer-form-row button::after {
+    content: "\2192";
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 429px) {
+  .esv-hero-statement {
+    font-size: clamp(37px, 10.7vw, 44px);
+  }
+
+  .esv-selected .esv-card-title {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esv-territory-media img,
+  .esv-signature-media img {
+    transition: none !important;
+  }
+}
+
+/*  ── origem: esmera-home-length-refinement-v3.css ── 
+ */
+
+/* ESMÉRA — Home length refinement v3
+ * Gentle vertical compression layered after home art direction v2.
+ * No sections removed; identity, Inter, logo and product media contracts stay untouched.
+ */
+
+/* -------------------------------------------------------------------------- */
+
+/* Desktop rhythm — reduce overall page length without flattening hierarchy   */
+
+/* -------------------------------------------------------------------------- */
+
+.esv-hero {
+  min-height: max(720px, 90svh);
+}
+
+.esv-hero-content {
+  padding-bottom: clamp(64px, 7vw, 108px);
+}
+
+.esv-hero-statement {
+  font-size: clamp(52px, 5.35vw, 80px);
+  line-height: .94;
+}
+
+.esv-maison {
+  padding-block: clamp(108px, 8.5vw, 148px);
+}
+
+.esv-maison-copy h2 {
+  font-size: clamp(42px, 3.7vw, 58px);
+  line-height: .96;
+}
+
+.esv-maison-media {
+  min-height: clamp(540px, 43vw, 720px);
+}
+
+.esv-selected {
+  padding-block: clamp(96px, 7.5vw, 132px) !important;
+}
+
+.esv-selected-head h2 {
+  margin-top: clamp(20px, 1.8vw, 28px);
+  font-size: clamp(44px, 4vw, 60px);
+  line-height: .96;
+}
+
+.esv-selected .esv-product-shelf {
+  margin-top: clamp(48px, 4.4vw, 68px);
+}
+
+.esv-selected .esv-product-card-copy {
+  min-height: 154px;
+  padding-top: 13px;
+}
+
+.esv-selected .esv-card-action-slot {
+  margin-top: 10px;
+}
+
+.esv-selected-collection-link {
+  margin-top: clamp(28px, 2.7vw, 42px) !important;
+}
+
+.esv-territory-track {
+  height: clamp(590px, 49vw, 740px);
+}
+
+.esv-territory-copy {
+  bottom: clamp(30px, 3.4vw, 52px);
+}
+
+.esv-territory-copy h2 {
+  font-size: clamp(34px, 3.15vw, 50px);
+  line-height: .96;
+}
+
+.esv-signature {
+  padding-block: clamp(100px, 7.5vw, 138px);
+}
+
+.esv-signature-copy h2 {
+  font-size: clamp(32px, 2.85vw, 44px);
+  line-height: .98;
+}
+
+.esv-signature-text {
+  margin-top: 18px;
+}
+
+.esv-signature-facts {
+  margin-top: 22px;
+}
+
+.esv-signature-facts > div {
+  padding: 9px 0;
+}
+
+.esv-signature-value {
+  margin-top: 18px;
+}
+
+.esv-signature .esv-product-actions {
+  margin-top: 16px;
+}
+
+.esv-matter-interlude {
+  min-height: clamp(560px, 68svh, 780px);
+}
+
+.esv-matter-interlude-content {
+  padding-bottom: clamp(52px, 6.5vw, 92px);
+}
+
+.esv-matter-interlude-title {
+  font-size: clamp(40px, 4vw, 60px);
+  line-height: .96;
+}
+
+.esv-provenance {
+  padding-block: clamp(100px, 7.5vw, 136px);
+}
+
+.esv-provenance-intro-copy h2 {
+  font-size: clamp(40px, 3.55vw, 56px);
+  line-height: .96;
+}
+
+@media (min-width: 1024px) {
+  .esv-provenance-stages {
+    gap: clamp(20px, 1.8vw, 30px);
+    margin-top: clamp(54px, 4.8vw, 76px);
+  }
+
+  .esv-provenance-stage,
+  .esv-provenance-stage + .esv-provenance-stage {
+    padding-top: 11px;
+  }
+
+  .esv-provenance-stage-copy {
+    margin-top: 18px;
+  }
+
+  .esv-provenance-stage-copy h3 {
+    font-size: clamp(23px, 1.8vw, 29px);
+  }
+
+  .esv-provenance-stage-copy p {
+    margin-top: 9px;
+  }
+}
+
+.esv-private {
+  min-height: clamp(590px, 64svh, 750px);
+}
+
+.esv-private-grid {
+  padding-block: clamp(92px, 8vw, 136px);
+}
+
+.esv-private-copy h2 {
+  max-width: 10.5ch;
+  font-size: clamp(42px, 4vw, 60px);
+  line-height: .95;
+}
+
+.esv-private-copy p {
+  margin-top: 22px;
+  line-height: 1.6;
+}
+
+.esv-private-cta {
+  margin-top: 24px;
+}
+
+/* -------------------------------------------------------------------------- */
+
+/* Tablet                                                                     */
+
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  :root {
+    --section-y: clamp(84px, 10vw, 112px);
+  }
+
+  .esv-hero {
+    min-height: max(660px, 86svh);
+  }
+
+  .esv-hero-statement {
+    font-size: clamp(43px, 7vw, 58px);
+  }
+
+  .esv-maison {
+    padding-block: clamp(90px, 10vw, 118px);
+  }
+
+  .esv-maison-media {
+    min-height: 500px;
+  }
+
+  .esv-selected {
+    padding-block: clamp(84px, 10vw, 112px) !important;
+  }
+
+  .esv-selected .esv-product-shelf {
+    margin-top: 42px;
+  }
+
+  .esv-territory-track {
+    height: clamp(500px, 62vw, 640px);
+  }
+
+  .esv-signature {
+    padding-block: clamp(88px, 10vw, 118px);
+  }
+
+  .esv-matter-interlude {
+    min-height: min(68svh, 680px);
+  }
+
+  .esv-provenance {
+    padding-block: clamp(88px, 10vw, 118px);
+  }
+
+  .esv-private {
+    min-height: clamp(560px, 62svh, 700px);
+  }
+
+  .esv-private-grid {
+    padding-block: clamp(84px, 10vw, 116px);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+
+/* Dedicated tablet composition — 768–1023                                   */
+
+/* Bridges the approved desktop direction and the intentional mobile layout.  */
+
+/* -------------------------------------------------------------------------- */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --page-x: clamp(28px, 4vw, 42px);
+    --grid-gap: clamp(18px, 2.4vw, 24px);
+    --section-y: clamp(88px, 10vw, 108px);
+  }
+
+  /* Hero — retain editorial impact without desktop-scale typography. */
+  .esv-hero {
+    min-height: max(620px, 82svh);
+  }
+
+  .esv-hero-content {
+    padding-bottom: clamp(58px, 7vw, 78px);
+  }
+
+  .esv-hero-statement {
+    grid-column: 1 / span 5;
+    max-width: 9ch;
+    font-size: clamp(46px, 6.2vw, 60px);
+    line-height: .95;
+  }
+
+  .esv-hero-cta {
+    grid-column: 1 / span 4;
+    margin-top: 24px;
+  }
+
+  /* Maison — asymmetric two-column editorial composition. */
+  .esv-maison {
+    padding-block: clamp(90px, 10vw, 112px);
+  }
+
+  .esv-maison-copy {
+    grid-column: 1 / span 3;
+  }
+
+  .esv-maison-copy h2 {
+    max-width: 8.6ch;
+    font-size: clamp(38px, 5vw, 50px);
+    line-height: .97;
+  }
+
+  .esv-maison-text {
+    max-width: 35ch;
+    font-size: 13px;
+    line-height: 1.58;
+  }
+
+  .esv-maison-media {
+    grid-column: 4 / -1;
+    min-height: clamp(450px, 56vw, 570px);
+  }
+
+  .esv-maison-main {
+    inset: 0 0 0 6%;
+  }
+
+  .esv-maison-secondary {
+    left: -4%;
+    bottom: 9%;
+    width: 30%;
+  }
+
+  /* Selection — four products only on tablet, balanced as 2 × 2. */
+  .esv-selected {
+    padding-block: clamp(86px, 9.5vw, 106px) !important;
+  }
+
+  .esv-selected-head > .esv-kicker {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+  }
+
+  .esv-selected-head h2 {
+    grid-column: 1 / span 4;
+    grid-row: 2;
+    max-width: 9ch;
+    margin-top: 22px;
+    font-size: clamp(38px, 5vw, 48px);
+    line-height: .97;
+  }
+
+  .esv-selected-head > p {
+    grid-column: 5 / -1;
+    grid-row: 2;
+    align-self: end;
+    max-width: 31ch;
+    margin: 0 0 2px;
+    font-size: 13px;
+    line-height: 1.58;
+  }
+
+  .esv-selected .esv-product-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(38px, 5vw, 50px) clamp(20px, 3vw, 28px);
+    margin-top: 46px;
+  }
+
+  .esv-selected .esv-product-shelf > .esv-product-card:nth-child(n + 4) {
+    display: flex;
+  }
+
+  .esv-selected .esv-product-card-copy {
+    min-height: 150px;
+    padding-top: 13px;
+  }
+
+  .esv-selected .esv-card-title {
+    font-size: clamp(16px, 2vw, 18px);
+  }
+
+  .esv-selected-collection-link {
+    margin-top: 32px !important;
+  }
+
+  /* Territories — keep the desktop triptych, but scale type for tablet. */
+  .esv-territory-track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    height: clamp(470px, 58vw, 590px);
+  }
+
+  .esv-territory-copy {
+    right: clamp(18px, 2.4vw, 26px);
+    bottom: clamp(28px, 3.8vw, 38px);
+    left: clamp(18px, 2.4vw, 26px);
+  }
+
+  .esv-territory-copy h2 {
+    max-width: 9ch;
+    font-size: clamp(28px, 3.7vw, 36px);
+    line-height: .97;
+  }
+
+  .esv-territory-copy p {
+    max-width: 25ch;
+    font-size: 12px;
+    line-height: 1.48;
+  }
+
+  .esv-territory-copy span {
+    margin-top: 12px;
+    font-size: 11px;
+  }
+
+  /* Signature object — true 4/4 split instead of a squeezed desktop rail. */
+  .esv-signature {
+    padding-block: clamp(88px, 9.5vw, 110px);
+  }
+
+  .esv-signature-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .esv-signature-media {
+    grid-column: 1 / span 4;
+    aspect-ratio: 4 / 3;
+  }
+
+  .esv-signature-copy {
+    grid-column: 5 / -1;
+    padding-left: clamp(8px, 1.5vw, 18px);
+  }
+
+  .esv-signature-copy h2 {
+    max-width: 10ch;
+    font-size: clamp(30px, 4vw, 39px);
+    line-height: .99;
+  }
+
+  .esv-signature-subtitle,
+  .esv-signature-text {
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+  .esv-signature-text {
+    margin-top: 16px;
+  }
+
+  .esv-signature-facts {
+    margin-top: 20px;
+  }
+
+  .esv-signature-facts > div {
+    grid-template-columns: 78px 1fr;
+    padding: 8px 0;
+  }
+
+  /* Matter — full-width pause, but proportioned to a tablet viewport. */
+  .esv-matter-interlude {
+    min-height: clamp(430px, 52svh, 540px);
+  }
+
+  .esv-matter-interlude-content {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    padding-bottom: clamp(42px, 5.5vw, 58px);
+  }
+
+  .esv-matter-interlude-meta,
+  .esv-matter-interlude-title {
+    grid-column: 1 / span 4;
+  }
+
+  .esv-matter-interlude-title {
+    max-width: 8.6ch;
+    font-size: clamp(36px, 4.8vw, 48px);
+    line-height: .97;
+  }
+
+  /* Provenance — use the new desktop card logic instead of the legacy
+   * alternating, oversized tablet composition. */
+  .esv-provenance {
+    padding-block: clamp(88px, 9.5vw, 110px);
+  }
+
+  .esv-provenance-intro-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .esv-provenance-intro-grid .esv-kicker {
+    grid-column: 1 / span 2;
+  }
+
+  .esv-provenance-intro-copy {
+    grid-column: 3 / span 5;
+  }
+
+  .esv-provenance-intro-copy h2 {
+    max-width: 8.5ch;
+    font-size: clamp(36px, 4.7vw, 46px);
+    line-height: .97;
+  }
+
+  .esv-provenance-intro-copy > p {
+    max-width: 42ch;
+    font-size: 13px;
+  }
+
+  .esv-provenance-stages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 2.4vw, 24px);
+    margin-top: 52px;
+  }
+
+  .esv-provenance-stage,
+  .esv-provenance-stage + .esv-provenance-stage {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin-top: 0;
+    padding: 11px 0 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .esv-provenance-stage-origin .esv-provenance-stage-media,
+  .esv-provenance-stage-transform .esv-provenance-stage-media,
+  .esv-provenance-stage-register .esv-provenance-stage-media {
+    width: 100%;
+    height: auto !important;
+    aspect-ratio: 4 / 3;
+  }
+
+  .esv-provenance-stage-copy {
+    display: block;
+    margin-top: 16px;
+  }
+
+  .esv-provenance-stage-copy small {
+    font-size: 10px;
+  }
+
+  .esv-provenance-stage-copy h3 {
+    margin-top: 8px;
+    font-size: clamp(21px, 2.8vw, 27px);
+    line-height: 1.02;
+  }
+
+  .esv-provenance-stage-copy p {
+    margin-top: 9px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  /* Exclusive service — preserve the black editorial close with a tablet
+   * hierarchy rather than a compressed desktop headline. */
+  .esv-private {
+    min-height: clamp(520px, 58svh, 620px);
+  }
+
+  .esv-private-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    padding-block: clamp(86px, 9.5vw, 108px);
+  }
+
+  .esv-private-grid > .esv-kicker {
+    grid-column: 1 / span 2;
+  }
+
+  .esv-private-copy {
+    grid-column: 3 / -1;
+  }
+
+  .esv-private-copy h2 {
+    max-width: 10ch;
+    font-size: clamp(38px, 5vw, 49px);
+    line-height: .96;
+  }
+
+  .esv-private-copy p {
+    max-width: 40ch;
+    margin-top: 20px;
+    font-size: 13px;
+    line-height: 1.58;
+  }
+
+  .esv-private-cta {
+    margin-top: 22px;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+
+/* Mobile — preserve editorial pauses while removing redundant scroll         */
+
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  :root {
+    --section-y: clamp(64px, 16vw, 82px);
+  }
+
+  .esv-hero {
+    min-height: 82svh;
+  }
+
+  .esv-hero-content {
+    padding-bottom: clamp(42px, 11vw, 56px);
+  }
+
+  .esv-hero-statement {
+    max-width: 9ch;
+    font-size: clamp(36px, 10.5vw, 46px);
+    line-height: .95;
+  }
+
+  .esv-hero-cta {
+    margin-top: 18px;
+  }
+
+  .esv-maison {
+    padding-block: 70px 78px;
+  }
+
+  .esv-maison-copy h2 {
+    max-width: 8.8ch;
+    font-size: clamp(34px, 9.2vw, 42px);
+    line-height: .98;
+  }
+
+  .esv-maison-media {
+    min-height: min(116vw, 500px);
+    margin-top: 38px;
+  }
+
+  .esv-selected {
+    padding-block: 70px 80px !important;
+  }
+
+  .esv-selected-head h2 {
+    margin-top: 20px;
+    max-width: 9.2ch;
+    font-size: clamp(34px, 9.4vw, 42px);
+    line-height: .98;
+  }
+
+  .esv-selected-head > p {
+    margin-top: 14px;
+  }
+
+  .esv-selected .esv-product-shelf {
+    gap: 34px;
+    margin-top: 36px;
+  }
+
+  .esv-selected .esv-product-card-copy {
+    min-height: 140px;
+    padding-top: 12px;
+  }
+
+  .esv-selected .esv-card-title {
+    font-size: 18px;
+  }
+
+  .esv-selected .esv-card-action-slot {
+    margin-top: 9px;
+  }
+
+  .esv-selected-collection-link {
+    margin-top: 24px !important;
+  }
+
+  .esv-territory-panel,
+  .esv-territory-panel + .esv-territory-panel {
+    height: 58svh;
+    min-height: 430px;
+  }
+
+  .esv-territory-copy {
+    right: 20px;
+    bottom: 28px;
+    left: 20px;
+  }
+
+  .esv-territory-copy h2 {
+    max-width: 9ch;
+    font-size: clamp(34px, 9.4vw, 42px);
+    line-height: .98;
+  }
+
+  .esv-signature {
+    padding-block: 74px 82px;
+  }
+
+  .esv-signature-copy {
+    margin-top: 28px;
+  }
+
+  .esv-signature-copy h2 {
+    max-width: 10ch;
+    font-size: clamp(32px, 8.8vw, 40px);
+    line-height: .98;
+  }
+
+  .esv-signature-text {
+    margin-top: 16px;
+  }
+
+  .esv-signature-facts {
+    margin-top: 20px;
+  }
+
+  .esv-signature .esv-product-actions {
+    margin-top: 14px;
+  }
+
+  .esv-matter-interlude {
+    min-height: 62svh;
+  }
+
+  .esv-matter-interlude-content {
+    padding-bottom: 46px;
+  }
+
+  .esv-matter-interlude-title {
+    max-width: 8.8ch;
+    font-size: clamp(36px, 9.8vw, 44px);
+    line-height: .98;
+  }
+
+  .esv-provenance {
+    padding-block: 74px 82px;
+  }
+
+  .esv-provenance-intro-copy {
+    margin-top: 18px;
+  }
+
+  .esv-provenance-intro-copy h2 {
+    max-width: 8.8ch;
+    font-size: clamp(34px, 9.4vw, 42px);
+    line-height: .98;
+  }
+
+  .esv-provenance-stages {
+    margin-top: 36px;
+  }
+
+  .esv-provenance-stage,
+  .esv-provenance-stage + .esv-provenance-stage {
+    padding: 22px 0 28px;
+  }
+
+  .esv-provenance-stage-copy {
+    margin-top: 16px;
+  }
+
+  .esv-provenance-stage-copy h3 {
+    margin-top: 8px;
+    font-size: 25px;
+  }
+
+  .esv-provenance-stage-copy p {
+    margin-top: 8px;
+  }
+
+  .esv-private-grid {
+    padding-block: 74px 82px;
+  }
+
+  .esv-private-copy {
+    margin-top: 30px;
+  }
+
+  .esv-private-copy h2 {
+    max-width: 9.5ch;
+    font-size: clamp(36px, 9.8vw, 44px);
+    line-height: .97;
+  }
+
+  .esv-private-copy p {
+    margin-top: 20px;
+  }
+
+  .esv-private-cta {
+    margin-top: 22px;
+  }
+
+  .esv-footer.esv-footer-premium .esv-footer-grid {
+    padding-block: 34px 22px;
+  }
+
+  .esv-footer.esv-footer-premium .esv-footer-brand {
+    padding-bottom: 26px;
+  }
+
+  .esv-footer.esv-footer-premium .esv-footer-column {
+    padding-block: 20px;
+  }
+
+  .esv-footer.esv-footer-premium .esv-footer-relationship {
+    padding-top: 22px;
+  }
+}
+
+@media (max-width: 429px) {
+  .esv-hero {
+    min-height: 80svh;
+  }
+
+  .esv-maison-media {
+    min-height: min(112vw, 470px);
+  }
+
+  .esv-territory-panel,
+  .esv-territory-panel + .esv-territory-panel {
+    min-height: 410px;
+  }
+}

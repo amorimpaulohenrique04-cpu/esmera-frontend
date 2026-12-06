@@ -4,7 +4,7 @@ function modalStylesHref(): string {
   const meta = document.querySelector<HTMLMetaElement>(
     'meta[name="esmera-product-modal-css"]',
   );
-  return meta?.content || "/esmera-product-modal.css";
+  return meta?.content || "/css/components/product-modal.css";
 }
 
 /**

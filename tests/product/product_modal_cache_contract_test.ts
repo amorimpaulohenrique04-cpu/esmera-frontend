@@ -2,12 +2,14 @@ import { assertFalse, assertStringIncludes } from "@std/assert";
 
 Deno.test("product modal has one revisioned stylesheet with no override layers", async () => {
   const app = await Deno.readTextFile("routes/_app.tsx");
-  const css = await Deno.readTextFile("static/esmera-product-modal.css");
+  const css = await Deno.readTextFile(
+    "static/css/components/product-modal.css",
+  );
 
-  assertStringIncludes(app, 'const storefrontStyleRevision = "');
+  assertStringIncludes(app, 'const styleRevision = "');
   assertStringIncludes(
     app,
-    "/esmera-product-modal.css?v=${storefrontStyleRevision}",
+    'css("components/product-modal.css")',
   );
   assertFalse(app.includes("esmera-product-modal-v2.css"));
   assertFalse(app.includes("esmera-product-modal-frame-fix.css"));

@@ -217,7 +217,9 @@ Deno.test("cards and Conhecer a peça share the adaptive modal and never navigat
   const viewer = await Deno.readTextFile(
     "components/esmera/ProductMediaViewer.tsx",
   );
-  const css = await Deno.readTextFile("static/esmera-product-modal.css");
+  const css = await Deno.readTextFile(
+    "static/css/components/product-modal.css",
+  );
   const recommendationsRoute = await Deno.readTextFile(
     "routes/api/esmera-recommendations.ts",
   );
@@ -311,7 +313,7 @@ Deno.test("cards and Conhecer a peça share the adaptive modal and never navigat
 
 Deno.test("Matter is a whole-panel category link with stable overlay CSS", async () => {
   const matter = await Deno.readTextFile("sections/Esmera/Matter.tsx");
-  const css = await Deno.readTextFile("static/esmera-matter-interaction.css");
+  const css = await Deno.readTextFile("static/css/pages/home.css");
 
   assertStringIncludes(matter, 'class="esv-territory-panel is-clickable"');
   assertStringIncludes(matter, "panel.category ?? panel.cta");

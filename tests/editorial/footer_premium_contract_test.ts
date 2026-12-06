@@ -6,7 +6,7 @@ Deno.test("premium footer is one compact surface and receives shell channels", a
     "components/esmera/StorefrontLayout.tsx",
   );
   const app = await Deno.readTextFile("routes/_app.tsx");
-  const css = await Deno.readTextFile("static/esmera-footer.css");
+  const css = await Deno.readTextFile("static/css/footer.css");
 
   assertStringIncludes(footer, 'class="esv-footer esv-footer-premium"');
   assertStringIncludes(footer, 'class="esv-footer-shell"');
@@ -29,14 +29,10 @@ Deno.test("premium footer is one compact surface and receives shell channels", a
   assertEquals(footer.includes("Matéria e Registro"), false);
   assertStringIncludes(layout, "instagramHref={shell.instagramHref}");
 
-  const aboutCss = app.indexOf("/esmera-about-page.css");
-  const footerCss = app.indexOf("/esmera-footer.css");
+  const aboutCss = app.indexOf('css("pages/a-esmera.css")');
+  const footerCss = app.indexOf('css("footer.css")');
   assert(aboutCss >= 0 && footerCss > aboutCss);
-  assertStringIncludes(app, 'const aboutStyleRevision = "');
-  assertStringIncludes(
-    app,
-    'footerStyleRevision = "2026-08-15-footer-whatsapp-form-v3"',
-  );
+  assertStringIncludes(app, 'const styleRevision = "');
 
   assertStringIncludes(css, ".esv-footer.esv-footer-premium");
   assertStringIncludes(css, ".esv-footer-shell");

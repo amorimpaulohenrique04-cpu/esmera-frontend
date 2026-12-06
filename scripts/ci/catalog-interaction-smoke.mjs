@@ -40,7 +40,7 @@ const bundle = await build({
   }],
 });
 const health = await readFile(root + "static/esmera-card-image-health.js");
-const css = await readFile(root + "static/esmera-product-card.css");
+const css = await readFile(root + "static/css/components/product-card.css");
 let failNext = false;
 let documentReads = 0;
 const requests = [];

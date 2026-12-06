@@ -1,3 +1,4 @@
+import { readCssSegment } from "../_css_segments.ts";
 import {
   assert,
   assertEquals,
@@ -17,11 +18,14 @@ Deno.test("product card stylesheet is the only owner of card presentation", asyn
     buyButton,
     header,
   ] = await Promise.all([
-    Deno.readTextFile("static/esmera-catalog-v2.css"),
-    Deno.readTextFile("static/esmera-finish.css"),
-    Deno.readTextFile("static/esmera-master.css"),
-    Deno.readTextFile("static/esmera-home-art-direction-v2.css"),
-    Deno.readTextFile("static/esmera-product-card.css"),
+    readCssSegment("static/css/pages/colecao.css", "esmera-catalog-v2.css"),
+    readCssSegment("static/css/base.css", "esmera-finish.css"),
+    readCssSegment("static/css/base.css", "esmera-master.css"),
+    readCssSegment(
+      "static/css/pages/home.css",
+      "esmera-home-art-direction-v2.css",
+    ),
+    Deno.readTextFile("static/css/components/product-card.css"),
     Deno.readTextFile("routes/_app.tsx"),
     Deno.readTextFile("components/esmera/ObjectCard.tsx"),
     Deno.readTextFile("islands/BuyButton.tsx"),
@@ -119,11 +123,11 @@ Deno.test("product card stylesheet is the only owner of card presentation", asyn
   assertStringIncludes(header, 'openOverlay("enquiry")');
 
   const cardIndex = app.indexOf(
-    "/esmera-product-card.css?v=${productCardStyleRevision}",
+    'css("components/product-card.css")',
   );
-  const headerIndex = app.indexOf("/esmera-header.css");
+  const headerIndex = app.indexOf('css("shell.css")');
   assert(cardIndex > headerIndex);
-  assertStringIncludes(app, 'const productCardStyleRevision = "');
+  assertStringIncludes(app, 'const styleRevision = "');
   assertStringIncludes(app, "/esmera-card-image-health.js");
   const supervisor = await Deno.readTextFile(
     "static/esmera-card-image-health.js",

@@ -4,7 +4,7 @@ Deno.test("motion lifecycle keeps menu, drawer and overlays mounted through exit
   const menu = await Deno.readTextFile("islands/DynamicMenu.tsx");
   const header = await Deno.readTextFile("islands/EsmeraHeader.tsx");
   const modal = await Deno.readTextFile("islands/ProductModal.tsx");
-  const motion = await Deno.readTextFile("static/esmera-motion-v2.css");
+  const motion = await Deno.readTextFile("static/css/motion.css");
 
   assertStringIncludes(
     menu,
@@ -42,7 +42,7 @@ Deno.test("motion lifecycle keeps menu, drawer and overlays mounted through exit
 
 Deno.test("hero carousel uses decoded dual-layer crossfade instead of hard swap", async () => {
   const carousel = await Deno.readTextFile("islands/HeroCarousel.tsx");
-  const motion = await Deno.readTextFile("static/esmera-motion-v2.css");
+  const motion = await Deno.readTextFile("static/css/motion.css");
 
   assertStringIncludes(carousel, "async function decodeSlide");
   assertStringIncludes(carousel, "await image.decode()");
@@ -80,7 +80,7 @@ Deno.test("homepage reveal contract is explicit and product cards reveal as one 
 
 Deno.test("cross-document navigation uses one sequential root handoff", async () => {
   const app = await Deno.readTextFile("routes/_app.tsx");
-  const motion = await Deno.readTextFile("static/esmera-motion-v2.css");
+  const motion = await Deno.readTextFile("static/css/motion.css");
 
   assertStringIncludes(motion, "@view-transition");
   assertStringIncludes(motion, "navigation: auto;");
@@ -111,9 +111,9 @@ Deno.test("cross-document navigation uses one sequential root handoff", async ()
   assertStringIncludes(motion, "::view-transition-group(root)");
   assertStringIncludes(motion, "animation: none !important;");
 
-  const headerCss = app.indexOf("/esmera-header.css");
-  const productCardCss = app.indexOf("/esmera-product-card.css");
-  const motionCss = app.indexOf("/esmera-motion-v2.css");
+  const headerCss = app.indexOf('css("shell.css")');
+  const productCardCss = app.indexOf('css("components/product-card.css")');
+  const motionCss = app.indexOf('css("motion.css")');
   assert(
     headerCss >= 0 && productCardCss > headerCss && motionCss > productCardCss,
   );

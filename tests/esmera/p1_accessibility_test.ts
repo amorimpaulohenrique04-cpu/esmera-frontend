@@ -66,11 +66,11 @@ function contrast(foreground: string, background: string): number {
 
 Deno.test("P1 secondary text token meets WCAG AA on Esmera light surfaces", async () => {
   // Secondary-text tokens live in static/css/tokens.css (single source of
-  // truth); esmera-accessibility-p1-v1.css keeps the placeholder override
+  // truth); static/css/motion.css (ex-accessibility-p1) keeps the placeholder override
   // that consumes them but no longer redefines the color itself.
   const [tokensCss, p1Css] = await Promise.all([
     Deno.readTextFile("static/css/tokens.css"),
-    Deno.readTextFile("static/esmera-accessibility-p1-v1.css"),
+    Deno.readTextFile("static/css/motion.css"),
   ]);
   for (const token of ["--muted", "--color-ink-2"]) {
     const value = tokensCss.match(

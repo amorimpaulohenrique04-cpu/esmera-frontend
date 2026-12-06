@@ -53,16 +53,19 @@ Deno.test("P2 folds global coordination into existing islands", async () => {
 });
 
 Deno.test("P2 CSS source budgets stay bounded", async () => {
+  // Fused sheets (redesign, Fase 0) keep the sum of their sources' budgets;
+  // sources that had no budget count at their size at fusion time.
   const budgets: Record<string, number> = {
-    "static/esmera-master.css": 40_000,
-    "static/esmera-header.css": 22_000,
-    "static/esmera-commerce-refine.css": 17_000,
-    "static/esmera-product-card.css": 22_000,
-    "static/esmera-product-modal.css": 22_000,
-    "static/esmera-catalog-v2.css": 17_000,
-    "static/esmera-collection-filter-v3.css": 15_000,
-    "static/esmera-home-art-direction-v2.css": 19_000,
-    "static/esmera-home-length-refinement-v3.css": 16_000,
+    // master 40k + commerce-refine 17k + finish (15.5k, unbudgeted)
+    "static/css/base.css": 72_000,
+    // header 22k + shell-cro-v1 (3.6k, unbudgeted)
+    "static/css/shell.css": 26_000,
+    "static/css/components/product-card.css": 22_000,
+    "static/css/components/product-modal.css": 22_000,
+    // catalog-v2 17k + collection-filter-v3 15k + pagination (4k, unbudgeted)
+    "static/css/pages/colecao.css": 36_000,
+    // art-direction-v2 19k + length-refinement-v3 16k + matter (2.8k)
+    "static/css/pages/home.css": 38_000,
   };
 
   for (const [path, maxBytes] of Object.entries(budgets)) {

@@ -1,3 +1,4 @@
+import { readCssSegment } from "../_css_segments.ts";
 import { assert, assertFalse, assertStringIncludes } from "@std/assert";
 import { renderToString } from "preact-render-to-string";
 import EsmeraHeader from "../../islands/EsmeraHeader.tsx";
@@ -79,14 +80,27 @@ Deno.test("transparent is explicit and solid remains the SSR default", () => {
 });
 
 Deno.test("unified header stylesheet owns shell layers without trapping fixed menu surfaces", async () => {
-  const masterCss = await Deno.readTextFile("static/esmera-master.css");
-  const tokensCss = await Deno.readTextFile("static/css/tokens.css");
-  const commerceCss = await Deno.readTextFile(
-    "static/esmera-commerce-refine.css",
+  const masterCss = await readCssSegment(
+    "static/css/base.css",
+    "esmera-master.css",
   );
-  const finishCss = await Deno.readTextFile("static/esmera-finish.css");
-  const catalogCss = await Deno.readTextFile("static/esmera-catalog-v2.css");
-  const headerCss = await Deno.readTextFile("static/esmera-header.css");
+  const tokensCss = await Deno.readTextFile("static/css/tokens.css");
+  const commerceCss = await readCssSegment(
+    "static/css/base.css",
+    "esmera-commerce-refine.css",
+  );
+  const finishCss = await readCssSegment(
+    "static/css/base.css",
+    "esmera-finish.css",
+  );
+  const catalogCss = await readCssSegment(
+    "static/css/pages/colecao.css",
+    "esmera-catalog-v2.css",
+  );
+  const headerCss = await readCssSegment(
+    "static/css/shell.css",
+    "esmera-header.css",
+  );
   const headerCssWithoutComments = headerCss.replace(/\/\*[\s\S]*?\*\//g, "");
   const app = await Deno.readTextFile("routes/_app.tsx");
   const headerIsland = await Deno.readTextFile("islands/EsmeraHeader.tsx");
@@ -146,8 +160,8 @@ Deno.test("unified header stylesheet owns shell layers without trapping fixed me
   assertFalse(finishCss.includes(".esv-wordmark"));
   assertFalse(finishCss.includes("--header-h:"));
 
-  const catalogIndex = app.indexOf("/esmera-catalog-v2.css");
-  const headerIndex = app.indexOf("/esmera-header.css");
+  const catalogIndex = app.indexOf('css("pages/colecao.css")');
+  const headerIndex = app.indexOf('css("shell.css")');
   assert(catalogIndex >= 0 && headerIndex > catalogIndex);
 
   assertStringIncludes(commerceCss, "body.esv-overlay-open");
@@ -232,11 +246,26 @@ Deno.test("unified header stylesheet owns shell layers without trapping fixed me
     headerCss,
     "grid-template-columns: 44px 44px minmax(0, 1fr) 44px 44px",
   );
-  assertStringIncludes(headerCss, ".esv-header .esv-header-actions {\n    display: contents;");
-  assertStringIncludes(headerCss, ".esv-header .esv-search-trigger {\n    grid-column: 2;");
-  assertStringIncludes(headerCss, ".esv-header .esv-wordmark {\n    grid-column: 3;");
-  assertStringIncludes(headerCss, ".esv-header .esv-wishlist-header-link {\n    grid-column: 4;");
-  assertStringIncludes(headerCss, ".esv-header .esv-cart-link {\n    grid-column: 5;");
+  assertStringIncludes(
+    headerCss,
+    ".esv-header .esv-header-actions {\n    display: contents;",
+  );
+  assertStringIncludes(
+    headerCss,
+    ".esv-header .esv-search-trigger {\n    grid-column: 2;",
+  );
+  assertStringIncludes(
+    headerCss,
+    ".esv-header .esv-wordmark {\n    grid-column: 3;",
+  );
+  assertStringIncludes(
+    headerCss,
+    ".esv-header .esv-wishlist-header-link {\n    grid-column: 4;",
+  );
+  assertStringIncludes(
+    headerCss,
+    ".esv-header .esv-cart-link {\n    grid-column: 5;",
+  );
   assertFalse(
     headerCss.includes(
       "minmax(88px, auto) minmax(0, 1fr) minmax(88px, auto)",

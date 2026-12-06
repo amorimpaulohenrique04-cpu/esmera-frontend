@@ -230,7 +230,7 @@ try {
   }
 
   const cssHref = await desktop.locator(
-    'link[href*="esmera-product-modal.css"]',
+    'link[href*="css/components/product-modal.css"]',
   ).getAttribute("href");
   if (!cssHref?.includes(expectedRevision)) {
     fail("Media fidelity stylesheet revision is stale", {
