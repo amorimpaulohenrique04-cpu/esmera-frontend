@@ -95,7 +95,6 @@ export default defineApp(async (_req, ctx) => {
         {isGiftLine && (
           <link rel="stylesheet" href={css("pages/presenteaveis.css")} />
         )}
-        <link rel="stylesheet" href={css("components/gift-popup.css")} />
 
         <meta
           name="viewport"

@@ -858,7 +858,7 @@ img {
 
 .esv-matter-interlude-meta {
   margin: 0 0 var(--space-6);
-  color: rgba(243,240,232,.72);
+  color: var(--color-inverse);
   font-size: 11px;
   letter-spacing: .10em;
   text-transform: uppercase;

@@ -167,7 +167,7 @@
 
 .esv-hero-overlay {
   background:
-    linear-gradient(180deg, rgba(17,18,16,.20) 0%, rgba(17,18,16,.02) 30%, rgba(17,18,16,.18) 100%),
+    linear-gradient(180deg, rgba(17,18,16,.42) 0%, rgba(17,18,16,.02) 30%, rgba(17,18,16,.18) 100%),
     linear-gradient(90deg, rgba(17,18,16,.56) 0%, rgba(17,18,16,.22) 34%, rgba(17,18,16,.02) 68%);
 }
 
@@ -412,7 +412,7 @@
 .esv-matter-interlude-shade {
   background:
     linear-gradient(180deg, rgba(17,18,16,.02) 22%, rgba(17,18,16,.16) 100%),
-    linear-gradient(90deg, rgba(17,18,16,.58) 0%, rgba(17,18,16,.16) 48%, rgba(17,18,16,.02) 76%);
+    linear-gradient(90deg, rgba(17,18,16,.66) 0%, rgba(17,18,16,.22) 48%, rgba(17,18,16,.02) 76%);
 }
 
 .esv-matter-interlude-title {
@@ -1549,5 +1549,79 @@
   .esv-territory-panel,
   .esv-territory-panel + .esv-territory-panel {
     min-height: 410px;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Presenteáveis — bloco que substitui o pop-up (Fase 1)                      */
+/* -------------------------------------------------------------------------- */
+
+.esv-gifts {
+  padding-block: clamp(100px, 7.5vw, 138px);
+  background: var(--color-bg-alt);
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.esv-gifts-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  align-items: center;
+}
+
+.esv-gifts-copy {
+  grid-column: 1 / span 4;
+}
+
+.esv-gifts-copy h2 {
+  margin: var(--space-6) 0 0;
+  font-size: clamp(32px, 2.85vw, 44px);
+  font-weight: var(--weight-light);
+  line-height: .98;
+  letter-spacing: -.035em;
+}
+
+.esv-gifts-text {
+  max-width: 34ch;
+  margin: 18px 0 var(--space-8);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.esv-gifts-media {
+  grid-column: 6 / -1;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.esv-gifts-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 1023px) {
+  .esv-gifts-copy { grid-column: 1 / span 5; }
+  .esv-gifts-media { grid-column: 7 / -1; }
+}
+
+@media (max-width: 767px) {
+  .esv-gifts {
+    padding-block: 82px 90px;
+  }
+
+  .esv-gifts-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-8);
+  }
+
+  .esv-gifts-media {
+    order: -1;
+    width: 100%;
   }
 }

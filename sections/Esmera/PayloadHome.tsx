@@ -2,6 +2,7 @@ import StorefrontLayout from "../../components/esmera/StorefrontLayout.tsx";
 import StorefrontPageData from "../../loaders/Esmera/StorefrontPageData.ts";
 import { resolveHome } from "../../lib/esmera/resolveHome.ts";
 import { toSEO } from "../../lib/payload/adapters.ts";
+import GiftInvitation from "./GiftInvitation.tsx";
 import Hero from "./Hero.tsx";
 import Manifesto from "./Manifesto.tsx";
 import Matter from "./Matter.tsx";
@@ -100,6 +101,7 @@ export default function PayloadHome({ data }: { data: Data }) {
           {...slide}
         />
       ))}
+      <GiftInvitation />
       {resolved.matterInterlude && (
         <MatterInterlude {...resolved.matterInterlude} />
       )}
