@@ -268,10 +268,20 @@ Deno.test("cards and Conhecer a peça share the adaptive modal and never navigat
   assertStringIncludes(css, ".esv-product-modal-slide.is-mounted");
   assertStringIncludes(css, "aspect-ratio: 3 / 2");
   assertStringIncludes(css, "aspect-ratio: 1 / 1");
+  // Largura limitada pela altura da tela; altura fixa com a foto na coluna
+  // inteira (redesign Fase 3).
   assertStringIncludes(
     css,
-    "calc(132dvh + var(--esv-modal-buybox-w))",
+    "calc(150dvh + var(--esv-modal-buybox-w))",
   );
+  assertStringIncludes(css, "height: min(820px,");
+  // Fase 3: seções que abrem e fecham, quantidade, nota e miniaturas.
+  assertStringIncludes(modal, '<details class="esv-product-modal-section" open>');
+  assertStringIncludes(modal, "quantity,");
+  assertStringIncludes(modal, "MAX_QUANTITY");
+  assertStringIncludes(modal, "esv-product-modal-thumbs");
+  assertStringIncludes(modal, "O pedido é finalizado pelo WhatsApp");
+  assertStringIncludes(css, ".esv-product-modal-note.is-compact");
   assertFalse(css.includes("88dvh * 1.5"));
   assertStringIncludes(css, "contain: size;");
   assertStringIncludes(

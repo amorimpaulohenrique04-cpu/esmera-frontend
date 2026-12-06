@@ -61,7 +61,8 @@ Deno.test("P2 CSS source budgets stay bounded", async () => {
     // header 22k + shell-cro-v1 (3.6k, unbudgeted)
     "static/css/shell.css": 26_000,
     "static/css/components/product-card.css": 22_000,
-    "static/css/components/product-modal.css": 22_000,
+    // 22k + redesign Fase 3 (miniaturas, seções, quantidade e nota: ~6k)
+    "static/css/components/product-modal.css": 28_000,
     // catalog-v2 17k + collection-filter-v3 15k + pagination (4k, unbudgeted)
     "static/css/pages/colecao.css": 36_000,
     // art-direction-v2 19k + length-refinement-v3 16k + matter (2.8k)

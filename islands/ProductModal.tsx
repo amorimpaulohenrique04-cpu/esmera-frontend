@@ -141,6 +141,35 @@ export function getProductFacts(product: EsmeraObject): ProductFact[] {
   });
 }
 
+/** Teto do seletor de quantidade no modal. */
+const MAX_QUANTITY = 20;
+
+/** "12 × 8 cm (altura × largura)"; só com as medidas cadastradas no CMS. */
+function formatMeasures(specs: EsmeraObject["physicalSpecs"]): string {
+  const cm = (mm?: number | null) =>
+    mm && mm > 0
+      ? (mm / 10).toLocaleString("pt-BR", { maximumFractionDigits: 1 })
+      : "";
+  const height = cm(specs?.heightMm);
+  const width = cm(specs?.widthMm);
+  if (height && width) return `${height} × ${width} cm (altura × largura)`;
+  if (height) return `${height} cm de altura`;
+  if (width) return `${width} cm de largura`;
+  return "";
+}
+
+/** Situação da peça (do CMS) e como o pedido é finalizado. */
+function AvailabilityNote(
+  { title, class: className }: { title: string; class: string },
+) {
+  return (
+    <div class={`esv-product-modal-note ${className}`}>
+      <p>{title}</p>
+      <p>O pedido é finalizado pelo WhatsApp, com atendimento da Esméra.</p>
+    </div>
+  );
+}
+
 function CloseIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
@@ -292,8 +321,37 @@ function GalleryFrame({
             </div>
           );
         })}
+      </div>
 
-        {plates.length > 1 && (
+      {view === "desktop" && plates.length > 1 && (
+        <div class="esv-product-modal-gallery-bar">
+          <div class="esv-product-modal-thumbs">
+            {plates.map((plate, plateIndex) => {
+              const image = images[plate.indices[0]];
+              return (
+                <button
+                  type="button"
+                  key={`thumb-${plate.indices.join("-")}`}
+                  class={plateIndex === activeIndex ? "is-active" : ""}
+                  aria-label={`Ver imagem ${
+                    plateIndex + 1
+                  } de ${plates.length}`}
+                  aria-current={plateIndex === activeIndex ? "true" : undefined}
+                  onPointerEnter={() => preloadPlate(plateIndex)}
+                  onClick={() => onActiveIndexChange(plateIndex)}
+                >
+                  <img
+                    src={optimizePayloadMediaURL(image.src, 240)}
+                    alt=""
+                    width={84}
+                    height={56}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+              );
+            })}
+          </div>
           <div class="esv-product-modal-gallery-controls">
             <button
               type="button"
@@ -313,8 +371,8 @@ function GalleryFrame({
               <ArrowIcon direction="next" />
             </button>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {plates.length > 1 && (
         <span
@@ -345,6 +403,7 @@ export default function ProductModal() {
   const [personalizationAttempted, setPersonalizationAttempted] = useState(
     false,
   );
+  const [quantity, setQuantity] = useState(1);
   const [activeDesktopIndex, setActiveDesktopIndex] = useState(0);
   const [activeCompactIndex, setActiveCompactIndex] = useState(0);
   const [zoomIndex, setZoomIndex] = useState<number | null>(null);
@@ -626,6 +685,7 @@ export default function ProductModal() {
   useEffect(() => {
     if (!isMounted || !product) return;
     const controller = new AbortController();
+    setQuantity(1);
     setRecommendations([]);
     setRecommendationState("loading");
     const params = new URLSearchParams({ productId: product.id });
@@ -752,6 +812,9 @@ export default function ProductModal() {
     ? validateFramePersonalization(personalization)
     : null;
 
+  const measures = formatMeasures(product.physicalSpecs);
+  const material = normalized(product.material);
+
   const addToCart = () => {
     if (personalizationRequired && personalizationError) {
       setPersonalizationAttempted(true);
@@ -773,6 +836,7 @@ export default function ProductModal() {
         detail: {
           product: cartProduct,
           handoff: true,
+          quantity,
           personalization: personalizationRequired
             ? personalization ?? undefined
             : undefined,
@@ -810,6 +874,7 @@ export default function ProductModal() {
             onClick={() => closeModal()}
             data-autofocus="true"
           >
+            <span>Fechar</span>
             <CloseIcon />
           </button>
 
@@ -835,39 +900,62 @@ export default function ProductModal() {
           <div class="esv-product-modal-buybox">
             <div class="esv-product-modal-buybox-scroll">
               <div class="esv-product-modal-heading">
-                <p class="esv-kicker">{availability.label}</p>
+                {/* Sem matéria, a linha fica vazia: o título não sobe até o "Fechar". */}
+                <p
+                  class="esv-product-modal-material"
+                  aria-hidden={material ? undefined : "true"}
+                >
+                  {material}
+                </p>
                 <h2 id="esv-product-modal-title">{product.title}</h2>
                 {product.subtitle && (
                   <p class="esv-product-modal-subtitle">{product.subtitle}</p>
                 )}
-                {activePrice && (
-                  <strong class="esv-product-modal-price">{activePrice}</strong>
-                )}
-                {installment && (
-                  <p class="esv-product-modal-installment">
-                    {installment.prefix}
-                    <strong>{installment.emphasis}</strong>
-                    {installment.suffix}
-                  </p>
-                )}
+                <div class="esv-product-modal-pricing">
+                  {activePrice && (
+                    <strong class="esv-product-modal-price">
+                      {activePrice}
+                    </strong>
+                  )}
+                  {installment && (
+                    <p class="esv-product-modal-installment">
+                      {installment.prefix}
+                      <strong>{installment.emphasis}</strong>
+                      {installment.suffix}
+                    </p>
+                  )}
+                </div>
               </div>
 
-              {product.description && (
-                <p class="esv-product-modal-description">
-                  {product.description}
-                </p>
-              )}
-
-              {facts.length > 0 && (
-                <dl class="esv-product-modal-facts">
-                  {facts.map((fact) => (
-                    <div key={fact.label}>
-                      <dt>{fact.label}</dt>
-                      <dd>{fact.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
+              <div class="esv-product-modal-sections">
+                {product.description && (
+                  <details class="esv-product-modal-section" open>
+                    <summary>Descrição</summary>
+                    <p class="esv-product-modal-description">
+                      {product.description}
+                    </p>
+                  </details>
+                )}
+                {(facts.length > 0 || measures) && (
+                  <details class="esv-product-modal-section">
+                    <summary>Detalhes</summary>
+                    <dl class="esv-product-modal-facts">
+                      {facts.map((fact) => (
+                        <div key={fact.label}>
+                          <dt>{fact.label}</dt>
+                          <dd>{fact.value}</dd>
+                        </div>
+                      ))}
+                      {measures && (
+                        <div>
+                          <dt>Medidas</dt>
+                          <dd>{measures}</dd>
+                        </div>
+                      )}
+                    </dl>
+                  </details>
+                )}
+              </div>
 
               {availableVariants.length > 0 && !personalizationRequired && (
                 <label class="esv-product-modal-variant">
@@ -903,6 +991,11 @@ export default function ProductModal() {
                   error={personalizationAttempted ? personalizationError : null}
                 />
               )}
+
+              <AvailabilityNote
+                class="is-compact"
+                title={availability.compactLabel}
+              />
 
               {(recommendationState === "loading" ||
                 recommendationState === "ready") && (
@@ -951,20 +1044,50 @@ export default function ProductModal() {
             </div>
 
             <div class="esv-product-modal-buybox-footer">
-              <button
-                class="esv-product-modal-add"
-                type="button"
-                onClick={addToCart}
-                aria-invalid={personalizationAttempted &&
-                  Boolean(personalizationError)}
-              >
-                <span>
-                  {personalizationRequired
-                    ? "Adicionar personalizado"
-                    : "Adicionar ao carrinho"}
-                </span>
-                <span aria-hidden="true">↗</span>
-              </button>
+              <div class="esv-product-modal-actions">
+                <div
+                  class="esv-product-modal-quantity"
+                  role="group"
+                  aria-label="Quantidade"
+                >
+                  <button
+                    type="button"
+                    aria-label="Diminuir quantidade"
+                    disabled={quantity <= 1}
+                    onClick={() =>
+                      setQuantity((value) => Math.max(1, value - 1))}
+                  >
+                    −
+                  </button>
+                  <output aria-live="polite">{quantity}</output>
+                  <button
+                    type="button"
+                    aria-label="Aumentar quantidade"
+                    disabled={quantity >= MAX_QUANTITY}
+                    onClick={() =>
+                      setQuantity((value) => Math.min(MAX_QUANTITY, value + 1))}
+                  >
+                    +
+                  </button>
+                </div>
+                <button
+                  class="esv-product-modal-add"
+                  type="button"
+                  onClick={addToCart}
+                  aria-invalid={personalizationAttempted &&
+                    Boolean(personalizationError)}
+                >
+                  <span>
+                    {personalizationRequired
+                      ? "Adicionar personalizado"
+                      : "Adicionar ao carrinho"}
+                  </span>
+                </button>
+              </div>
+              <AvailabilityNote
+                class="is-wide"
+                title={availability.compactLabel}
+              />
             </div>
           </div>
         </article>
