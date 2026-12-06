@@ -59,7 +59,7 @@ export const defaultHome: HomeBaseline = {
         alt: "Ambiente Esméra com composição mineral verde e mobiliário claro",
         statement: "Matéria rara.\nForma destinada a permanecer.",
         cta: {
-          label: "Descobrir a seleção",
+          label: "Ver a seleção",
           href: "#selection",
           external: false,
         },
@@ -75,7 +75,7 @@ export const defaultHome: HomeBaseline = {
     title: "Rara por\nnatureza.\nEscolhida para\npermanecer.",
     text:
       "Criamos e selecionamos objetos em pedra natural que unem design, acabamento artesanal e características únicas de cada material.",
-    ctaLabel: "Descobrir a seleção",
+    ctaLabel: "Ver a seleção",
     ctaHref: "#selection",
     mainImage:
       "https://decoims.com/testeesmera/210b80ad-b013-4644-b92b-d240a2bbc7c7/ChatGPT-Image-30-de-jul.-de-2026-10_37_48.png",
@@ -90,7 +90,7 @@ export const defaultHome: HomeBaseline = {
     text:
       "Uma seleção de peças disponíveis em pedra natural, escolhidas pelo design, acabamento e presença no ambiente.",
     products: [],
-    collectionLabel: "Ver coleção",
+    collectionLabel: "Ver a coleção",
     collectionHref: "/colecao",
   },
   matter: {
@@ -168,8 +168,8 @@ export const defaultHome: HomeBaseline = {
     eyebrow: "Atendimento Exclusivo",
     title: "Uma peça pode começar com uma ideia.",
     text:
-      "Para projetos especiais, desenvolvemos peças sob encomenda a partir do espaço, das medidas, do uso e da pedra escolhida.\n\nDo desenho à definição do material, acompanhamos cada etapa para criar uma peça pensada para o seu ambiente.",
-    ctaLabel: "Converse com a Esméra sobre seu projeto.",
+      "Para projetos especiais, desenvolvemos peças sob encomenda a partir do espaço, das medidas, do uso e da pedra escolhida.",
+    ctaLabel: "Conversar sobre seu projeto",
     ctaHref:
       `mailto:${defaultEmail}?subject=Consulta%20privada%20%E2%80%94%20Esm%C3%A9ra`,
   },

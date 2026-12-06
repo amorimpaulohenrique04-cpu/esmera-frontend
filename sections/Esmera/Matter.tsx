@@ -103,7 +103,7 @@ function PanelContent(
         {panel.text && <p>{panel.text}</p>}
         {destination && (
           <span class="esv-territory-link" aria-hidden="true">
-            {destination.label}
+            Ver peças
           </span>
         )}
       </div>

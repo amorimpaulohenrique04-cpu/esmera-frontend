@@ -258,10 +258,11 @@ export function resolveHome({
   );
   const manifesto: ManifestoProps | null = disabled.has("manifesto") ? null : {
     ...defaultHome.manifesto,
-    eyebrow: present(
-      cmsManifesto?.eyebrow,
-      defaultHome.manifesto.eyebrow ?? "",
-    ),
+    // When the CMS owns this block, an empty eyebrow means "no eyebrow",
+    // not "fall back to the baseline label".
+    eyebrow: hasManifestoOverride
+      ? cmsManifesto?.eyebrow?.trim() ?? ""
+      : defaultHome.manifesto.eyebrow ?? "",
     title: present(cmsManifesto?.title, defaultHome.manifesto.title ?? ""),
     text: present(cmsManifesto?.text, defaultHome.manifesto.text ?? ""),
     mainImage: present(

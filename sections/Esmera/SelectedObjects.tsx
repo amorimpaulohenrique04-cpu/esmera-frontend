@@ -50,7 +50,7 @@ export default function SelectedObjects(
     title = "Objetos de\npresença singular.",
     text =
       "Uma seleção de peças disponíveis em pedra natural, escolhidas pelo design, acabamento e presença no ambiente.",
-    collectionLabel = "Ver coleção",
+    collectionLabel = "Ver a coleção",
     collectionHref = "/colecao",
   } = source;
   const curatedProducts = (props.storefrontProducts ?? source.products ?? [])
