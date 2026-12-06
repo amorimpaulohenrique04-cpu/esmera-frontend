@@ -1,6 +1,6 @@
 # Fase 1 — Relatório
 
-Branch `redesign/fase-1-ajustes`, sobre `redesign/fase-0-base`. Dois commits (`59e6f62`, `4a94259`). Não enviado ao GitHub.
+Branch `redesign/fase-1-ajustes`, sobre `redesign/fase-0-base`. Commits `59e6f62`, `4a94259`, `0e13709`, `d9b9e92`, `095dd52`. Não enviado ao GitHub.
 
 ## O que mudou
 
@@ -32,7 +32,7 @@ Branch `redesign/fase-1-ajustes`, sobre `redesign/fase-0-base`. Dois commits (`5
 - **Capturas:** `redesign/screenshots/fase-1-depois/` (375, 768 e 1440 px).
   - Comparações: `f1-home.png` e `f1-modal.png`.
 
-## Para aprovar (nada disso foi aplicado)
+## Propostas (aprovadas em 06/12/2026: cortes, CTAs opção A, pop-up opção a)
 
 Regra pedida: no máximo uma frase por bloco.
 
@@ -93,7 +93,34 @@ Captura: `fase-1-depois/popup-1440.png`.
 
 **(b) Manter o pop-up, abrindo só depois de rolar.** Ele abre depois de 60% da página ou na segunda página visitada, com cantos retos, sem o corte curvo e sem os ícones. É a mudança menor, mas o pop-up continua interrompendo a navegação.
 
+## Aplicado depois da aprovação
+
+**No código (feito):**
+
+- "Atendimento exclusivo": só o primeiro parágrafo; CTA "Conversar sobre seu projeto".
+- "Ver a seleção" e "Ver a coleção" no lugar de "Descobrir a seleção" e "Ver coleção".
+- Cards de categoria: "Ver peças" no lugar do nome repetido.
+- Pop-up removido do header (e a folha dele deixou de carregar). Entrou o bloco **Presenteáveis** entre "Peça em destaque" e "Matéria": mesma foto, mesmo texto, "Ver a coleção", fundo areia escura, cantos retos, sem ícones. Capturas: `fase-1-textos/bloco-presenteaveis-1440.png` e `-375.png`.
+- Sem o véu do pop-up, o detector passou a medir o menu sobre o hero (3.7:1) e a legenda "Matéria · esmeralda" (2.8:1). A faixa escura no topo do hero (.20 → .42) e a sombra lateral do interlúdio (.58 → .66) ficaram um pouco mais densas, e a legenda usa a cor clara cheia. Contraste baixo na home: 0, em 1280 e 390 px.
+- Se o rótulo do bloco "Peças para permanecer" ficar vazio no CMS, ele some, em vez de voltar para "A Maison".
+- Testes: 193 passando. Console: 0 erros em 24 telas.
+
+**No CMS (depende do painel da home no Payload):**
+
+| Campo | Hoje | Trocar por |
+|---|---|---|
+| Hero → slide 1 → botão (label) | Descobrir Coleção | Ver a coleção |
+| Manifesto → eyebrow | DESIGN & MATÉRIA MINERAL | *(vazio)* |
+| Manifesto → título | Peças para permanecer | Design e matéria mineral |
+| Manifesto → texto (2 parágrafos) | Uma seleção de criações autorais… / Objetos para compor espaços, guardar histórias e permanecer. | Criações autorais em pedra natural, em que cada matéria revela uma forma e uma história própria. |
+| Painéis de matéria → 3 (Vasos & Centros) → texto | …encontram equilíbrio | …encontram equilíbrio. |
+
+**Arquivos sem uso agora** (apagar só com aprovação): `islands/GiftCollectionPopup.tsx` e `static/css/components/gift-popup.css`. A foto `static/presenteaveis-popup.webp` continua em uso no bloco.
+
+**Observação:** o bloco Presenteáveis está fixo no código, fora do controle de seções do CMS. Ligá-lo ao CMS entra na Fase 5 (arquitetura).
+
 ## Pendente para a Fase 2
 
 - Anel de foco no campo de e-mail do rodapé e no botão "Filtros".
+- Os passos "01 Origem / 02 Transformação / 03 Registro" de Nosso processo têm número; é uma sequência real, então ficaram (o detector aponta). Decidir na Fase 4.
 - 295 tamanhos de fonte fora da escala e 62 cores fora dos tokens (lista em `redesign/detector/fase-1-depois-codigo.json`).
