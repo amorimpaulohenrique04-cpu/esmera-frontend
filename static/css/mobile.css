@@ -251,21 +251,6 @@
     margin-top: 24px;
   }
 
-  .esv-footer.esv-footer-premium .esv-footer-grid {
-    padding-block: 38px 24px;
-  }
-
-  .esv-footer.esv-footer-premium .esv-footer-brand {
-    padding-bottom: 28px;
-  }
-
-  .esv-footer.esv-footer-premium .esv-footer-column {
-    padding-block: 22px;
-  }
-
-  .esv-footer.esv-footer-premium .esv-footer-relationship {
-    padding-top: 24px;
-  }
 }
 
 @media (max-width: 429px) {

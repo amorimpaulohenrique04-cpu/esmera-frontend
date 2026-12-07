@@ -24,9 +24,9 @@ html:root {
   position: fixed;
   z-index: var(--esv-layer-header);
   inset: 0 0 auto;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 0;
   --esv-header-group-gap: clamp(12px, 1.4vw, 20px);
   width: 100%;
@@ -45,14 +45,14 @@ html:root {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: rgba(243, 240, 232, .96);
+  background: rgba(244, 241, 234, .92);
   backdrop-filter: blur(12px);
   opacity: 1;
   transition: opacity 160ms var(--ease-out);
 }
 
 .esv-header.esv-header[data-header-variant="transparent"]:not(.is-solid) {
-  border-color: transparent;
+  border-color: rgba(250, 248, 244, .22);
   color: var(--ink-inverse);
 }
 
@@ -60,8 +60,8 @@ html:root {
   height: calc(var(--header-h) * 2 + env(safe-area-inset-top));
   background: linear-gradient(
     to bottom,
-    rgba(17, 18, 16, .28),
-    rgba(17, 18, 16, 0)
+    rgba(20, 18, 15, .22),
+    rgba(20, 18, 15, 0)
   );
   backdrop-filter: none;
   opacity: 1;
@@ -78,14 +78,15 @@ html:root {
 }
 
 .esv-header.esv-header.is-mega-open::before {
-  background: rgba(243, 240, 232, .985);
+  background: rgba(244, 241, 234, .985);
   opacity: 1;
 }
 
 .esv-header .esv-wordmark {
   display: inline-flex;
   align-items: center;
-  order: 1;
+  justify-self: center;
+  order: 2;
   width: auto;
   height: 100%;
   min-height: 44px;
@@ -126,8 +127,10 @@ html:root {
 .esv-header .esv-header-actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
   order: 3;
-  gap: var(--esv-header-group-gap);
+  gap: clamp(20px, 2vw, 28px);
   min-width: 0;
   color: inherit;
   height: 100%;
@@ -187,21 +190,23 @@ html:root {
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 7px;
-  min-width: 76px;
+  gap: 0;
+  min-width: 0;
   min-height: 44px;
   padding: 0;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 400;
   line-height: 1;
-  letter-spacing: .035em;
+  letter-spacing: .14em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .esv-header .esv-enquiry-link sup {
-  min-width: 12px;
-  font-size: 9px;
+  min-width: 0;
+  font-size: inherit;
   line-height: 1;
+  vertical-align: baseline;
   text-align: center;
   transition: transform 180ms var(--ease-out);
 }
@@ -225,8 +230,9 @@ html:root {
   position: relative;
   z-index: auto;
   min-width: 0;
-  order: 2;
-  margin: 0 auto;
+  order: 1;
+  justify-self: start;
+  margin: 0;
   color: inherit;
   height: 100%;
 }
@@ -234,8 +240,8 @@ html:root {
 .esv-header .esv-nav-v2-desktop {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: clamp(20px, 2vw, 34px);
+  justify-content: flex-start;
+  gap: clamp(16px, 1.7vw, 28px);
   width: auto;
   max-width: 100%;
   height: var(--header-h);
@@ -253,10 +259,10 @@ html:root {
   align-items: center;
   min-height: 44px;
   color: inherit;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 400;
   line-height: 1;
-  letter-spacing: .08em;
+  letter-spacing: .14em;
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
@@ -268,7 +274,7 @@ html:root {
   content: "";
   position: absolute;
   right: 0;
-  bottom: 8px;
+  bottom: 12px;
   left: 0;
   height: 1px;
   background: currentColor;
@@ -669,16 +675,16 @@ html:root {
 /* Responsive                                                                 */
 /* -------------------------------------------------------------------------- */
 
-@media (max-width: 1180px) {
-  .esv-header .esv-nav-v2-desktop { gap: clamp(12px, 1.3vw, 20px); }
-  .esv-header .esv-nav-v2-root-link { font-size: 12px; letter-spacing: .06em; }
+@media (max-width: 1320px) {
+  .esv-header .esv-nav-v2-desktop { gap: 16px; }
+  .esv-header .esv-nav-v2-root-link { letter-spacing: .1em; }
   .esv-mega-v2 .esv-mega-v2-inner {
     grid-template-columns: 190px minmax(0, 1fr) 220px;
     gap: 30px;
   }
 }
 
-@media (max-width: 1023.98px) {
+@media (max-width: 1179.98px) {
   html:root {
     --esv-header-logo-h: 34px;
   }
@@ -899,7 +905,7 @@ html:root {
 /* -------------------------------------------------------------------------- */
 
 .esv-header.esv-header.is-solid {
-  border-bottom-color: rgba(17, 18, 16, .07);
+  border-bottom-color: var(--line);
 }
 
 /* Keep header + mega menu visually continuous while the mega menu is open. */
@@ -1016,4 +1022,37 @@ html:root {
   .esv-mega-v2 .esv-mega-v2-editorial img {
     transition: none !important;
   }
+}
+
+/* Fase 4 (protótipo): ações em texto no desktop — Buscar · Favoritos (n) · Carrinho (n). */
+.esv-header .esv-header-text { display: none; }
+
+@media (min-width: 1180px) {
+  .esv-header .esv-header-icon {
+    display: inline-flex;
+    width: auto;
+    height: 44px;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .esv-header .esv-header-icon::before,
+  .esv-header .esv-header-icon svg { display: none; }
+  .esv-header .esv-header-text { display: inline; }
+  .esv-header .esv-wishlist-header-link sup {
+    position: static;
+    display: inline;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    border-radius: 0;
+    background: none !important;
+    color: inherit !important;
+    font-size: inherit;
+    font-weight: 400;
+  }
+  .esv-header :is(.esv-wishlist-header-link, .esv-enquiry-link) sup::before { content: "("; margin-left: .35em; }
+  .esv-header :is(.esv-wishlist-header-link, .esv-enquiry-link) sup::after { content: ")"; }
+  .esv-header .esv-nav-v2-root-link[href="/"] { display: none; }
 }

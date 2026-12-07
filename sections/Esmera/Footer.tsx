@@ -72,36 +72,6 @@ function ExternalAttrs({ external }: { external: boolean }) {
   return <span class="esv-sr-only">Abre em uma nova janela</span>;
 }
 
-function InstagramGlyph({ size = 20 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <rect
-        x="3.25"
-        y="3.25"
-        width="17.5"
-        height="17.5"
-        rx="4.75"
-        stroke="currentColor"
-        stroke-width="1.5"
-      />
-      <circle
-        cx="12"
-        cy="12"
-        r="4"
-        stroke="currentColor"
-        stroke-width="1.5"
-      />
-      <circle cx="17.35" cy="6.75" r="1" fill="currentColor" />
-    </svg>
-  );
-}
-
 export default function Footer(
   props: Props & { resolvedHome?: ResolvedHome },
 ) {
@@ -119,6 +89,8 @@ export default function Footer(
 
   const institutionalLinks = [
     { label: "A Esméra", href: "/pagina/a-esmera" },
+    { label: "Todas as peças", href: "/colecao" },
+    { label: "Favoritos", href: "/favoritos" },
     { label: "Contato", href: contactHref },
   ];
 
@@ -126,34 +98,6 @@ export default function Footer(
     <footer id="footer" class="esv-footer esv-footer-premium">
       <div class="esv-footer-shell">
         <div class="esv-footer-grid">
-          <section class="esv-footer-brand" aria-label={`Sobre ${siteName}`}>
-            <a
-              class="esv-footer-wordmark"
-              href="/"
-              aria-label={`${siteName} — início`}
-            >
-              <img
-                class="esv-brand-image esv-footer-logo-image"
-                src="/esmera-logo.png"
-                alt=""
-                width="1225"
-                height="369"
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
-            <span class="esv-footer-accent-line" aria-hidden="true" />
-            <p class="esv-footer-tagline">
-              Joias para o lar.
-            </p>
-            <p class="esv-footer-description">
-              Peças autorais em pedras naturais, criadas a partir da matéria, do
-              design e do fazer manual. Da pedra à forma, cada criação carrega
-              sua própria história.
-            </p>
-            <span class="esv-footer-curation-badge">Peças autorais</span>
-          </section>
-
           <nav
             class="esv-footer-column"
             aria-labelledby="esv-footer-collections"
@@ -182,7 +126,7 @@ export default function Footer(
             aria-labelledby="esv-footer-institutional"
           >
             <h2 id="esv-footer-institutional" class="esv-footer-heading">
-              Institucional
+              Esméra
             </h2>
             <ul class="esv-footer-links">
               {institutionalLinks.map((link) => (
@@ -194,11 +138,48 @@ export default function Footer(
           </nav>
 
           <section
+            class="esv-footer-column"
+            aria-labelledby="esv-footer-channels"
+          >
+            <h2 id="esv-footer-channels" class="esv-footer-heading">
+              Atendimento
+            </h2>
+            <ul class="esv-footer-links esv-footer-socials">
+              {source.whatsappHref && (
+                <li>
+                  <a
+                    class="esv-footer-social"
+                    href={source.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>{source.whatsappLabel || "WhatsApp"}</span>
+                    <ExternalAttrs external />
+                  </a>
+                </li>
+              )}
+              {instagramHref && (
+                <li>
+                  <a
+                    class="esv-footer-social"
+                    href={instagramHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Instagram</span>
+                    <ExternalAttrs external />
+                  </a>
+                </li>
+              )}
+              {source.location && <li><span>{source.location}</span></li>}
+            </ul>
+          </section>
+
+          <section
             id="contact"
             class="esv-footer-column esv-footer-relationship"
             aria-labelledby="esv-footer-relationship"
           >
-            <p class="esv-footer-newsletter-eyebrow">Acompanhe a Esméra</p>
             <h2
               id="esv-footer-relationship"
               class="esv-footer-newsletter-title"
@@ -210,61 +191,32 @@ export default function Footer(
             </p>
 
             <FooterLeadForm />
-
-            <div class="esv-footer-socials">
-              {source.whatsappHref && (
-                <a
-                  class="esv-footer-social"
-                  href={source.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style="padding-right:16px"
-                >
-                  <Icon id="WhatsApp" size={20} aria-hidden="true" />
-                  <span>{source.whatsappLabel || "WhatsApp"}</span>
-                  <span class="esv-footer-social-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </a>
-              )}
-              {instagramHref && (
-                <a
-                  class="esv-footer-social"
-                  href={instagramHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <InstagramGlyph size={20} />
-                  <span>Instagram</span>
-                  <span class="esv-footer-social-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </a>
-              )}
-            </div>
           </section>
         </div>
 
         <div class="esv-footer-bottom-bar">
-          <span class="esv-footer-copyright">© {year} {siteName}</span>
-
-          <nav class="esv-footer-legal" aria-label="Informações legais">
-            {source.privacyHref && (
-              <a href={source.privacyHref}>{source.privacyLabel}</a>
-            )}
-            {source.termsHref && (
-              <a href={source.termsHref}>{source.termsLabel}</a>
-            )}
-          </nav>
-
-          <div class="esv-footer-bottom-socials" aria-hidden="true">
-            <span class="esv-footer-mark">
-              <svg viewBox="0 0 32 42" role="presentation">
-                <path d="M16 1 29 21 16 41 3 21 16 1Z" />
-                <path d="M16 8 24 21 16 34 8 21 16 8Z" />
-              </svg>
+          <div class="esv-footer-meta">
+            <span class="esv-footer-curation-badge">
+              Joias para o lar · Peças autorais em pedra natural
             </span>
+            <span class="esv-footer-copyright">© {year} {siteName}</span>
+            <nav class="esv-footer-legal" aria-label="Informações legais">
+              {source.privacyHref && (
+                <a href={source.privacyHref}>{source.privacyLabel}</a>
+              )}
+              {source.termsHref && (
+                <a href={source.termsHref}>{source.termsLabel}</a>
+              )}
+            </nav>
           </div>
+
+          <a
+            class="esv-footer-wordmark"
+            href="/"
+            aria-label={`${siteName} — início`}
+          >
+            <span aria-hidden="true">Esméra</span>
+          </a>
         </div>
       </div>
 

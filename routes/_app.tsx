@@ -18,7 +18,7 @@ export default defineApp(async (_req, ctx) => {
   const revision = await Context.active().release?.revision();
   // Folhas em static/css/ (redesign, Fase 0). A ordem dos <link> abaixo é a
   // cascata; troque a revisão quando o CSS mudar para furar o cache da CDN.
-  const styleRevision = "2026-12-06-fase-0";
+  const styleRevision = "2026-12-07-fase-4";
   const css = (path: string) => asset(`/css/${path}?v=${styleRevision}`);
   const pathname = ctx.url.pathname;
   const isHome = pathname === "/";
@@ -48,6 +48,13 @@ export default defineApp(async (_req, ctx) => {
           type="font/woff2"
           crossorigin=""
           href="https://cdn.jsdelivr.net/fontsource/fonts/inter@5.3.0/latin-300-normal.woff2"
+        />
+        <link
+          rel="preload"
+          as="font"
+          type="font/woff2"
+          crossorigin=""
+          href="https://cdn.jsdelivr.net/fontsource/fonts/plus-jakarta-sans@5.2.8/latin-300-normal.woff2"
         />
         <link
           rel="preconnect"
@@ -108,7 +115,7 @@ export default defineApp(async (_req, ctx) => {
           href={asset("/favicon-esmera.svg?v=20260822")}
         />
         <link rel="apple-touch-icon" href={asset("/apple-touch-icon.png")} />
-        <meta name="theme-color" content="#F3F0E8" />
+        <meta name="theme-color" content="#F4F1EA" />
       </Head>
 
       <ctx.Component />

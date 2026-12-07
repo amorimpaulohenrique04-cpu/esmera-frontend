@@ -600,7 +600,7 @@ export default function EsmeraHeader({
       'meta[name="theme-color"]',
     );
     if (!themeColor) return;
-    themeColor.content = headerSurface === "hero" ? "#111210" : "#F3F0E8";
+    themeColor.content = headerSurface === "hero" ? "#1B1A17" : "#F4F1EA";
   }, [headerSurface]);
 
   const openSearchProduct = (product: EsmeraObject) => {
@@ -651,6 +651,7 @@ export default function EsmeraHeader({
             onClick={(event) => openOverlay("search", event.currentTarget)}
           >
             <SearchIcon />
+            <span class="esv-header-text" aria-hidden="true">Buscar</span>
           </button>
           <a
             class="esv-header-icon esv-wishlist-header-link"
@@ -663,6 +664,7 @@ export default function EsmeraHeader({
             title="Meus favoritos"
           >
             <HeartIcon filled={wishlistCount > 0} />
+            <span class="esv-header-text" aria-hidden="true">Favoritos</span>
             {wishlistCount > 0 && (
               <sup key={wishlistCount} aria-live="polite">{wishlistCount}</sup>
             )}
