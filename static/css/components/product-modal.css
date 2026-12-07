@@ -82,9 +82,9 @@ body.esv-product-modal-open {
   display: grid;
   place-items: center;
   padding: clamp(18px, 2.4vw, 38px);
-  background: rgba(17, 18, 16, .76);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(27, 26, 23, .42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   opacity: 1;
   transition: opacity 160ms cubic-bezier(.4, 0, .2, 1);
 }
@@ -99,10 +99,10 @@ body.esv-product-modal-open {
   /* Altura fixa: a foto ocupa a coluna inteira e a coluna da peça rola. */
   height: min(820px, calc(100dvh - 2 * clamp(18px, 2.4vw, 38px)));
   overflow: hidden;
-  border: 1px solid rgba(243, 240, 232, .12);
-  background: var(--bg);
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
   color: var(--ink);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, .22);
+  box-shadow: none;
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
   transition:
@@ -201,7 +201,7 @@ body.esv-product-modal-open {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: var(--color-bg-alt);
+  background: var(--color-media);
   --esv-gallery-pair-gap: 0px;
 }
 
@@ -452,7 +452,7 @@ body.esv-product-modal-open {
   flex-direction: column;
   gap: 16px;
   padding: 8px clamp(34px, 4vw, 56px) clamp(24px, 2.6vw, 40px);
-  background: var(--bg);
+  background: var(--color-surface);
 }
 
 /* Matéria, em caixa alta, alinhada ao "Fechar". */
@@ -471,10 +471,10 @@ body.esv-product-modal-open {
 .esv-product-modal-heading h2 {
   max-width: 16ch;
   margin: clamp(28px, 3.4vw, 48px) 0 12px;
-  font-size: clamp(30px, 2.5vw, 38px);
-  font-weight: 300;
-  line-height: 1.1;
-  letter-spacing: -.02em;
+  font-size: clamp(24px, 2vw, 30px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -.01em;
   text-wrap: balance;
 }
 

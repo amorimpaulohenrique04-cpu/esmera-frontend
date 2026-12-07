@@ -64,19 +64,24 @@
 .esv-collection-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  padding-block: clamp(40px, 5vw, 72px) clamp(40px, 5.5vw, 88px);
+  padding-block: 48px 56px;
+}
+
+/* Fase 4 (protótipo): página em areia clara. */
+.esv-collection.esv-collection-v2-section {
+  background: var(--color-bg);
 }
 
 .esv-collection-head.has-image {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
   align-items: center;
-  gap: clamp(32px, 5vw, 80px);
+  gap: clamp(32px, 4.4vw, 64px);
 }
 
 .esv-collection-head-media {
   margin: 0;
   overflow: hidden;
-  background: var(--color-bg);
+  background: var(--color-media);
 }
 
 .esv-collection-head-media img {
@@ -116,10 +121,10 @@
 .esv-collection-head h1 {
   max-width: 14ch;
   margin: 0;
-  font-size: clamp(40px, 4.5vw, 64px);
+  font-size: clamp(32px, 3.4vw, 48px);
   font-weight: var(--weight-light);
-  line-height: 1;
-  letter-spacing: -.03em;
+  line-height: 1.12;
+  letter-spacing: -.02em;
 }
 
 .esv-collection-head-line {
@@ -147,8 +152,9 @@
   margin-bottom: clamp(32px, 3.4vw, 48px);
   border-top: 1px solid var(--color-line);
   border-bottom: 1px solid var(--color-line);
-  /* Mesmo fundo da página de coleção (.esv-collection usa o areia escuro). */
-  background: var(--color-bg-alt);
+  /* Mesmo fundo da página de coleção. */
+  background: rgba(244, 241, 234, .96);
+  backdrop-filter: blur(12px);
 }
 
 .esv-collection-bar-line {
@@ -189,6 +195,10 @@
   align-items: center;
   gap: 9px;
   min-height: 44px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--color-ink-2);
   text-decoration: none;
   white-space: nowrap;
@@ -196,6 +206,7 @@
 }
 
 .esv-collection-bar-mark {
+  display: none;
   flex: none;
   width: 8px;
   height: 8px;
@@ -207,6 +218,10 @@
 .esv-collection-bar-options a:hover,
 .esv-collection-bar-options a[aria-current="page"] {
   color: var(--color-ink);
+}
+
+.esv-collection-bar-options a[aria-current="page"] {
+  font-weight: 500;
 }
 
 .esv-collection-bar-options a[aria-current="page"] .esv-collection-bar-mark {
