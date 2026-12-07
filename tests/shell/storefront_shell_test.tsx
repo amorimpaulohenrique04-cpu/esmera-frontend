@@ -142,10 +142,13 @@ Deno.test("unified header stylesheet owns shell layers without trapping fixed me
   assertStringIncludes(megaBase, "border-top: 0");
 
   // Shell tokens live once in static/css/tokens.css (not in master).
-  assertStringIncludes(tokensCss, "--header-h: 72px");
+  assertStringIncludes(tokensCss, "--header-h: 64px");
   assert(tokensCss.match(/--header-h:/g)?.length === 1);
   assertFalse(masterCss.includes("--header-h:"));
-  assertStringIncludes(tokensCss, "--ease-esmera: cubic-bezier(.16, 1, .3, 1)");
+  assertStringIncludes(
+    tokensCss,
+    "--ease-esmera: cubic-bezier(.22, 1, .36, 1)",
+  );
   assertFalse(masterCss.includes(".esv-header.is-scrolled"));
   assertFalse(masterCss.includes(".esv-header-nav"));
   assertFalse(masterCss.includes(".esv-header-menu"));
@@ -225,7 +228,7 @@ Deno.test("unified header stylesheet owns shell layers without trapping fixed me
   );
   assertStringIncludes(
     headerIsland,
-    'headerSurface === "hero" ? "#111210" : "#F3F0E8"',
+    'headerSurface === "hero" ? "#1B1A17" : "#F4F1EA"',
   );
   assertStringIncludes(headerIsland, 'overlayPhase === "closing"');
   assertStringIncludes(headerIsland, "return previous ? y > 8 : y > 24;");
@@ -300,10 +303,14 @@ Deno.test("unified header stylesheet owns shell layers without trapping fixed me
   assertFalse(shellData.includes("over-hero"));
 });
 
-Deno.test("hero preserves grid layout despite the main-content shell selector", async () => {
+Deno.test("hero preserves its layout despite the main-content shell selector", async () => {
   const hero = await Deno.readTextFile("sections/Esmera/Hero.tsx");
   const carousel = await Deno.readTextFile("islands/HeroCarousel.tsx");
+  const homeCss = await Deno.readTextFile("static/css/pages/home.css");
 
-  assertStringIncludes(hero, 'style={{ display: "grid" }}');
+  // Fase 4: a abertura única é um bloco com camadas absolutas (esh-hero),
+  // então o `display: block` de #main-content não a desmonta.
+  assertStringIncludes(hero, "esh-hero-content");
+  assertStringIncludes(homeCss, ".esh-hero-media,");
   assertStringIncludes(carousel, 'style={{ display: "grid" }}');
 });

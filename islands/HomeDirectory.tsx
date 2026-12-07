@@ -37,9 +37,15 @@ export default function HomeDirectory({ eyebrow, title, items }: Props) {
         </div>
         <ul class="esh-directory-list">
           {items.map((item, index) => (
-            <li key={item.href}>
+            <li
+              key={item.href}
+              data-motion="reveal"
+              data-motion-order={String(index)}
+            >
               <a
-                class={`esh-directory-item${index === active ? " is-current" : ""}`}
+                class={`esh-directory-item${
+                  index === active ? " is-current" : ""
+                }`}
                 href={item.href}
                 onPointerEnter={() => setActive(index)}
                 onFocus={() => setActive(index)}

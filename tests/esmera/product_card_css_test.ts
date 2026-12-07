@@ -21,10 +21,8 @@ Deno.test("product card stylesheet is the only owner of card presentation", asyn
     readCssSegment("static/css/pages/colecao.css", "esmera-catalog-v2.css"),
     readCssSegment("static/css/base.css", "esmera-finish.css"),
     readCssSegment("static/css/base.css", "esmera-master.css"),
-    readCssSegment(
-      "static/css/pages/home.css",
-      "esmera-home-art-direction-v2.css",
-    ),
+    // Fase 4: home.css foi reescrito inteiro (classes esh-*), sem segmentos.
+    Deno.readTextFile("static/css/pages/home.css"),
     Deno.readTextFile("static/css/components/product-card.css"),
     Deno.readTextFile("routes/_app.tsx"),
     Deno.readTextFile("components/esmera/ObjectCard.tsx"),

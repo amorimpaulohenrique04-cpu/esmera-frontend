@@ -61,6 +61,7 @@ Deno.test("homepage reveal contract is explicit and product cards reveal as one 
   const reveal = await Deno.readTextFile("islands/EsmeraMotion.tsx");
   const manifesto = await Deno.readTextFile("sections/Esmera/Manifesto.tsx");
   const matter = await Deno.readTextFile("sections/Esmera/Matter.tsx");
+  const directory = await Deno.readTextFile("islands/HomeDirectory.tsx");
 
   assertStringIncludes(card, 'data-motion="reveal"');
   assertEquals(card.includes('data-motion="media-reveal"'), false);
@@ -74,8 +75,11 @@ Deno.test("homepage reveal contract is explicit and product cards reveal as one 
 
   assertStringIncludes(manifesto, 'data-motion="media-reveal"');
   assertEquals(matter.includes('data-motion="media-reveal"'), false);
-  assertStringIncludes(matter, 'data-motion="reveal"');
-  assertStringIncludes(matter, "data-motion-order={String(index)}");
+  // Fase 4: o índice de categorias vive na ilha HomeDirectory; o reveal fica
+  // no <li> estático para o Preact não apagar as classes do motion.
+  assertStringIncludes(directory, 'data-motion="reveal"');
+  assertStringIncludes(directory, "data-motion-order={String(index)}");
+  assertEquals(directory.includes('data-motion="media-reveal"'), false);
 });
 
 Deno.test("cross-document navigation uses one sequential root handoff", async () => {

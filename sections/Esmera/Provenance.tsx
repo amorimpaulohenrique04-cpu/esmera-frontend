@@ -59,9 +59,7 @@ export default function Provenance(
           <h2 id="esv-provenance-title">
             {[eyebrow, title].filter(Boolean).join(" · ")}
           </h2>
-          {cta && (
-            <a class="esv-text-link" href={cta.href}>{cta.label}</a>
-          )}
+          {cta && <a class="esv-text-link" href={cta.href}>{cta.label}</a>}
         </div>
         {text && <p class="esh-process-intro">{text}</p>}
         {image && visibleStages.length === 0 && (

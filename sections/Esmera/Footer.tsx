@@ -171,7 +171,11 @@ export default function Footer(
                   </a>
                 </li>
               )}
-              {source.location && <li><span>{source.location}</span></li>}
+              {source.location && (
+                <li>
+                  <span>{source.location}</span>
+                </li>
+              )}
             </ul>
           </section>
 
@@ -187,7 +191,8 @@ export default function Footer(
               Novos lançamentos, histórias e peças especiais.
             </h2>
             <p class="esv-footer-newsletter-copy">
-              Receba novidades, lançamentos e seleções da Esméra em primeira mão.
+              Receba novidades, lançamentos e seleções da Esméra em primeira
+              mão.
             </p>
 
             <FooterLeadForm />

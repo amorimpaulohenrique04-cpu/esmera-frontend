@@ -81,9 +81,7 @@ export default function HomeSignature({
                 </div>
               ))}
             </dl>
-            {product.price && (
-              <p class="esh-feature-price">{product.price}</p>
-            )}
+            {product.price && <p class="esh-feature-price">{product.price}</p>}
             <ProductActions
               productId={product.id}
               productTitle={product.title}

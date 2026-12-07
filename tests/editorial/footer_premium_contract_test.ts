@@ -13,7 +13,9 @@ Deno.test("premium footer is one compact surface and receives shell channels", a
   assertStringIncludes(footer, 'class="esv-footer-grid"');
   assertStringIncludes(footer, 'class="esv-footer-newsletter-title"');
   assertStringIncludes(footer, 'class="esv-footer-curation-badge"');
-  assertStringIncludes(footer, 'class="esv-footer-socials"');
+  assertStringIncludes(footer, 'class="esv-footer-links esv-footer-socials"');
+  // Fase 4: assinatura gigante em texto no fim do rodapé, como no protótipo.
+  assertStringIncludes(footer, 'class="esv-footer-wordmark"');
   assertStringIncludes(footer, 'class="esv-footer-bottom-bar"');
   assertEquals(footer.includes('class="esv-footer-newsletter"'), false);
   assertEquals(footer.includes("FOOTER_ART"), false);
@@ -36,7 +38,8 @@ Deno.test("premium footer is one compact surface and receives shell channels", a
 
   assertStringIncludes(css, ".esv-footer.esv-footer-premium");
   assertStringIncludes(css, ".esv-footer-shell");
-  assertStringIncludes(css, "padding-block: 44px 34px;");
+  assertStringIncludes(css, "padding-block: 64px 48px;");
+  assertStringIncludes(css, ".esv-footer-wordmark");
   assertStringIncludes(css, "grid-template-columns:");
   assertStringIncludes(css, "@media (max-width: 767px)");
   assertStringIncludes(css, "@media (prefers-reduced-motion: reduce)");

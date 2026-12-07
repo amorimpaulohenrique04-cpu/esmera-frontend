@@ -32,8 +32,9 @@ export const loader = async (props: Props) => {
   return {
     ...props,
     resolvedHome,
-    storefrontProducts: (resolvedHome.selectedObjects?.products ?? props.products ?? [])
-      .slice(0, 4),
+    storefrontProducts:
+      (resolvedHome.selectedObjects?.products ?? props.products ?? [])
+        .slice(0, 4),
   };
 };
 

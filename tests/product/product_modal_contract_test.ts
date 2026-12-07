@@ -276,7 +276,10 @@ Deno.test("cards and Conhecer a peça share the adaptive modal and never navigat
   );
   assertStringIncludes(css, "height: min(820px,");
   // Fase 3: seções que abrem e fecham, quantidade, nota e miniaturas.
-  assertStringIncludes(modal, '<details class="esv-product-modal-section" open>');
+  assertStringIncludes(
+    modal,
+    '<details class="esv-product-modal-section" open>',
+  );
   assertStringIncludes(modal, "quantity,");
   assertStringIncludes(modal, "MAX_QUANTITY");
   assertStringIncludes(modal, "esv-product-modal-thumbs");
@@ -321,19 +324,22 @@ Deno.test("cards and Conhecer a peça share the adaptive modal and never navigat
   assertStringIncludes(css, ".esv-product-viewer-stage");
 });
 
-Deno.test("Matter is a whole-panel category link with stable overlay CSS", async () => {
+Deno.test("Matter is a category directory where each row is one link", async () => {
   const matter = await Deno.readTextFile("sections/Esmera/Matter.tsx");
+  const directory = await Deno.readTextFile("islands/HomeDirectory.tsx");
   const css = await Deno.readTextFile("static/css/pages/home.css");
 
-  assertStringIncludes(matter, 'class="esv-territory-panel is-clickable"');
-  assertStringIncludes(matter, "panel.category ?? panel.cta");
+  // Fase 4: o território virou o índice de categorias do protótipo.
+  assertStringIncludes(matter, "<HomeDirectory");
+  assertStringIncludes(matter, "getPanelDestination");
   assertStringIncludes(matter, "baselineCategoryLinks");
   assertStringIncludes(matter, 'href: "/colecao/esculturas"');
   assertStringIncludes(matter, 'href: "/colecao/vasos"');
   assertStringIncludes(matter, 'href: "/colecao/bandejas"');
-  assertStringIncludes(matter, 'class="esv-territory-link"');
-  assertStringIncludes(css, ".esv-territory-media,");
+  assertStringIncludes(directory, "esh-directory-item");
+  assertStringIncludes(directory, "href={item.href}");
+  assertStringIncludes(directory, "onFocus={() => setActive(index)}");
+  assertStringIncludes(css, ".esh-directory-preview");
   assertStringIncludes(css, "position: absolute;");
-  assertStringIncludes(css, ".esv-territory-copy {");
-  assertStringIncludes(css, "transform: none;");
+  assertStringIncludes(css, "@media (prefers-reduced-motion: reduce)");
 });
