@@ -24,6 +24,7 @@ export const loader = async (props: Props) => ({
   resolvedHome: await loadResolvedHome(),
 });
 
+/** Bloco editorial dividido: foto à esquerda, texto centrado sobre pedra. */
 export default function Manifesto(
   props: Props & { resolvedHome?: ResolvedHome },
 ) {
@@ -34,51 +35,32 @@ export default function Manifesto(
   return (
     <section
       id="about"
-      class="esv-maison"
+      class="esh-split-section"
       aria-labelledby="esv-maison-title"
     >
-      <div class="esv-shell esv-maison-grid">
-        <div class="esv-maison-copy" data-motion="reveal">
-          {source.eyebrow && <p class="esv-kicker">{source.eyebrow}</p>}
-          <h2 id="esv-maison-title">{source.title}</h2>
-          {source.text && <p class="esv-maison-text">{source.text}</p>}
-          {source.ctaLabel && source.ctaHref && (
-            <a href={source.ctaHref} class="esv-text-link">
-              {source.ctaLabel} <Arrow size={13} />
-            </a>
-          )}
-        </div>
-        <div class="esv-maison-media">
-          <figure
-            class="esv-maison-main"
-            data-motion="media-reveal"
-            data-motion-order="1"
-          >
+      <div class="esv-shell">
+        <div class="esh-split">
+          <figure class="esh-split-media" data-motion="media-reveal">
             <EsmeraImage
               src={source.mainImage}
               alt={source.mainImageAlt ?? ""}
               loading="lazy"
               decoding="async"
-              width={900}
-              height={1125}
+              width={1200}
+              height={1200}
+              sizes="(max-width: 899px) 100vw, 50vw"
             />
           </figure>
-          {source.secondaryImage && (
-            <figure
-              class="esv-maison-secondary"
-              data-motion="media-reveal"
-              data-motion-order="2"
-            >
-              <EsmeraImage
-                src={source.secondaryImage}
-                alt={source.secondaryImageAlt ?? ""}
-                loading="lazy"
-                decoding="async"
-                width={480}
-                height={640}
-              />
-            </figure>
-          )}
+          <div class="esh-split-copy" data-motion="reveal">
+            {source.eyebrow && <p class="esv-kicker">{source.eyebrow}</p>}
+            <h2 id="esv-maison-title">{source.title}</h2>
+            {source.text && <p>{source.text}</p>}
+            {source.ctaLabel && source.ctaHref && (
+              <a href={source.ctaHref} class="esv-text-link">
+                {source.ctaLabel} <Arrow size={13} />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </section>

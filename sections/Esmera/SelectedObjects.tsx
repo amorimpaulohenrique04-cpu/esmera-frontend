@@ -37,6 +37,10 @@ export const loader = async (props: Props) => {
   };
 };
 
+/**
+ * Seleção da home em trio assimétrico (protótipo, Fase 4): duas peças
+ * menores e a última larga, ocupando metade da linha.
+ */
 export default function SelectedObjects(
   props: Props & {
     resolvedHome?: ResolvedHome;
@@ -48,8 +52,6 @@ export default function SelectedObjects(
   const {
     eyebrow = "Seleção",
     title = "Objetos de\npresença singular.",
-    text =
-      "Uma seleção de peças disponíveis em pedra natural, escolhidas pelo design, acabamento e presença no ambiente.",
     collectionLabel = "Ver a coleção",
     collectionHref = "/colecao",
   } = source;
@@ -60,51 +62,49 @@ export default function SelectedObjects(
           hasRenderableImage(product),
       )
     )
-    .slice(0, 4);
+    .slice(0, 3);
+  const heading = [eyebrow, title.replace(/\s*\n\s*/g, " ")]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <section
       id="selection"
-      class="esv-selected"
+      class="esv-selected esh-trio-section"
       aria-labelledby="esv-selected-title"
-      style={{ paddingTop: "clamp(56px, 6vw, 118px)" }}
     >
-      <div class="esv-shell esv-selected-head">
-        <span class="esv-kicker" data-motion="reveal" data-motion-order="0">
-          {eyebrow}
-        </span>
-        <h2 id="esv-selected-title" data-motion="reveal" data-motion-order="1">
-          {title}
-        </h2>
-        {text && <p data-motion="reveal" data-motion-order="2">{text}</p>}
-      </div>
-
-      {curatedProducts.length > 0
-        ? (
-          <div id="objects" class="esv-shell esv-product-shelf" role="list">
-            {curatedProducts.map((item, index) => (
-              <ObjectCard key={item.id} item={item} motionOrder={index} />
-            ))}
-          </div>
-        )
-        : (
-          <div class="esv-shell esv-section" role="status">
-            <p>Objetos temporariamente indisponíveis.</p>
-          </div>
-        )}
-
-      {collectionLabel && collectionHref && (
-        <div
-          class="esv-shell esv-selected-collection-link"
-          style={{ display: "flex", justifyContent: "flex-end" }}
-          data-motion="reveal"
-          data-motion-order="1"
-        >
-          <a class="esv-text-link" href={collectionHref}>
-            {collectionLabel} <Arrow size={14} />
-          </a>
+      <div class="esv-shell">
+        <div class="esh-section-bar">
+          <h2 id="esv-selected-title">{heading}</h2>
+          {collectionLabel && collectionHref && (
+            <a class="esv-text-link" href={collectionHref}>
+              {collectionLabel} <Arrow size={13} />
+            </a>
+          )}
         </div>
-      )}
+
+        {curatedProducts.length > 0
+          ? (
+            <div
+              id="objects"
+              class={`esv-product-shelf esh-trio is-count-${curatedProducts.length}`}
+              role="list"
+            >
+              {curatedProducts.map((item, index) => (
+                <ObjectCard
+                  key={item.id}
+                  item={item}
+                  motionOrder={index}
+                />
+              ))}
+            </div>
+          )
+          : (
+            <p class="esh-empty" role="status">
+              Objetos temporariamente indisponíveis.
+            </p>
+          )}
+      </div>
     </section>
   );
 }

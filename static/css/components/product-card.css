@@ -6,7 +6,7 @@
  * O card inteiro abre o modal; o favorito é o único controle por cima.
  */
 :root {
-  --product-card-ground: var(--color-bg-alt);
+  --product-card-ground: var(--color-media);
   --product-card-text: var(--color-ink);
   --product-card-muted: var(--color-ink-2);
   --product-card-cta: var(--color-action);
@@ -32,7 +32,14 @@
 .esv-collection-v2-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(48px, 5vw, 80px) clamp(16px, 1.8vw, 28px);
+  gap: 52px 22px;
+}
+
+/* Fase 4 (protótipo): 4 colunas nas telas largas. */
+@media (min-width: 1280px) {
+  .esv-collection-v2-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .esv-product-card .esv-product-media-wrap {
@@ -59,13 +66,13 @@
   object-position: var(--card-focus, 50% 50%);
   transition:
     opacity 240ms var(--ease-esmera),
-    transform 700ms var(--ease-esmera);
+    transform 850ms var(--ease-esmera);
 }
 
 /* Aproximação lenta da foto no hover: a peça "respira", sem pular. */
 @media (hover: hover) and (pointer: fine) {
   .esv-product-card:hover .esv-product-media > img {
-    transform: scale(1.02);
+    transform: scale(1.045);
   }
 }
 
@@ -135,11 +142,14 @@
   z-index: 1;
   max-width: calc(100% - 64px);
   overflow: hidden;
-  color: var(--product-card-muted);
-  font-size: 11px;
+  padding: 5px 9px;
+  background: rgba(250, 248, 244, .94);
+  color: var(--product-card-text);
+  font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: .12em;
   line-height: 1.4;
+  text-transform: uppercase;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -198,44 +208,54 @@
 .esv-product-shelf .esv-product-card-copy {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 16px 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title price"
+    "material material";
+  column-gap: 12px;
+  row-gap: 4px;
+  align-items: baseline;
+  padding: 14px 0 0;
   pointer-events: none;
 }
 
+/* Protótipo: nome em caixa alta e preço na mesma linha; matéria embaixo. */
 .esv-card-material {
+  grid-area: material;
   margin: 0;
   overflow: hidden;
   color: var(--product-card-muted);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0;
   line-height: 1.45;
   text-overflow: ellipsis;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .esv-card-title {
+  grid-area: title;
   display: -webkit-box;
   margin: 0;
   overflow: hidden;
-  font-size: 15px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
-  text-wrap: balance;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: 1.35;
+  text-transform: uppercase;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
 }
 
 .esv-card-price {
-  margin: 2px 0 0;
-  font-size: 13px;
+  grid-area: price;
+  margin: 0;
+  font-size: 12px;
   font-weight: 400;
+  font-variant-numeric: tabular-nums;
   line-height: 1.4;
   white-space: nowrap;
 }
@@ -303,12 +323,8 @@
     padding-top: 10px;
   }
 
-  .esv-card-material {
-    letter-spacing: 0.08em;
-  }
-
   .esv-card-title {
-    font-size: 14px;
+    font-size: 12px;
   }
 }
 

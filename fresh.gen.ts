@@ -37,6 +37,7 @@ import * as $FooterLeadForm from "./islands/FooterLeadForm.tsx";
 import * as $GiftCollectionPopup from "./islands/GiftCollectionPopup.tsx";
 import * as $GiftLineSelector from "./islands/GiftLineSelector.tsx";
 import * as $HeroCarousel from "./islands/HeroCarousel.tsx";
+import * as $HomeDirectory from "./islands/HomeDirectory.tsx";
 import * as $ProductActions from "./islands/ProductActions.tsx";
 import * as $ProductModal from "./islands/ProductModal.tsx";
 import * as $ShareProductLink from "./islands/ShareProductLink.tsx";
@@ -82,6 +83,7 @@ const manifest = {
     "./islands/GiftCollectionPopup.tsx": $GiftCollectionPopup,
     "./islands/GiftLineSelector.tsx": $GiftLineSelector,
     "./islands/HeroCarousel.tsx": $HeroCarousel,
+    "./islands/HomeDirectory.tsx": $HomeDirectory,
     "./islands/ProductActions.tsx": $ProductActions,
     "./islands/ProductModal.tsx": $ProductModal,
     "./islands/ShareProductLink.tsx": $ShareProductLink,

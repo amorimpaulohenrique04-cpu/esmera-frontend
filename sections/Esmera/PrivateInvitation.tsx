@@ -18,6 +18,7 @@ export const loader = async (props: Props) => ({
   resolvedHome: await loadResolvedHome(),
 });
 
+/** Convite ao atendimento: caixa em pedra, texto centrado (protótipo). */
 export default function PrivateInvitation(
   props: Props & { resolvedHome?: ResolvedHome },
 ) {
@@ -40,27 +41,17 @@ export default function PrivateInvitation(
   return (
     <section
       id="private"
-      class="esv-private"
+      class="esh-private-section"
       aria-labelledby="esv-private-title"
     >
-      <div class="esv-shell esv-private-grid">
-        <p
-          class="esv-kicker esv-kicker-light"
-          data-motion="reveal"
-          data-motion-order="0"
-        >
-          {eyebrow}
-        </p>
-        <div
-          class="esv-private-copy"
-          data-motion="reveal"
-          data-motion-order="1"
-        >
+      <div class="esv-shell">
+        <div class="esh-private" data-motion="reveal">
+          <p class="esv-kicker">{eyebrow}</p>
           <h2 id="esv-private-title">{title}</h2>
           {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           {ctaLabel && (
-            <a class="esv-private-cta" href={ctaHref}>
-              {ctaLabel} <Arrow size={14} />
+            <a class="esv-text-link" href={ctaHref}>
+              {ctaLabel} <Arrow size={13} />
             </a>
           )}
         </div>

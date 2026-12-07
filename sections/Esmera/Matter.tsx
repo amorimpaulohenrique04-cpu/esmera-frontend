@@ -1,5 +1,7 @@
 import { ImageWidget } from "apps/admin/widgets.ts";
-import { EsmeraImage } from "../../components/esmera/ResponsiveMedia.tsx";
+import HomeDirectory, {
+  type DirectoryItem,
+} from "../../islands/HomeDirectory.tsx";
 import { categoryDisplayName } from "../../lib/esmera/displayName.ts";
 import { mergeDefined } from "../../lib/esmera/editorialProps.ts";
 import {
@@ -67,88 +69,54 @@ export const loader = async (props: Props) => ({
   resolvedHome: await loadResolvedHome(),
 });
 
-function PanelContent(
-  { panel, destination }: {
-    panel: TerritoryPanel;
-    destination?: NavigationLink | null;
+/**
+ * Índice da coleção (protótipo, Fase 4): os painéis do CMS viram a lista
+ * numerada com foto ao lado; `extraItems` completa com as demais categorias
+ * do menu que têm foto própria no CMS.
+ */
+export default function Matter(
+  props: Props & {
+    resolvedHome?: ResolvedHome;
+    extraItems?: DirectoryItem[];
   },
 ) {
-  return (
-    <>
-      <figure class="esv-territory-media">
-        <EsmeraImage
-          src={panel.image}
-          alt={panel.alt}
-          loading="lazy"
-          decoding="async"
-          width={1200}
-          height={2160}
-          sizes="(max-width: 767px) 100vw, 33vw"
-        />
-      </figure>
-      <div class="esv-territory-shade" aria-hidden="true" />
-      <div class="esv-territory-copy">
-        <h2>{panelTitle(panel)}</h2>
-        {panel.text && <p>{panel.text}</p>}
-        {destination && (
-          <span class="esv-territory-link" aria-hidden="true">
-            Ver peças
-          </span>
-        )}
-      </div>
-    </>
-  );
-}
-
-export default function Matter(
-  props: Props & { resolvedHome?: ResolvedHome },
-) {
   if (props.resolvedHome?.matter === null) return null;
-  const { resolvedHome, ...editorialProps } = props;
+  const { resolvedHome, extraItems = [], ...editorialProps } = props;
   const source = mergeDefined<Props>(resolvedHome?.matter, editorialProps);
   const panels = source.panels ?? [];
   if (panels.length === 0) return null;
+
+  const items: DirectoryItem[] = [];
+  for (const panel of panels.slice(0, 3)) {
+    const destination = getPanelDestination(panel);
+    if (!destination || !panel.image) continue;
+    items.push({
+      label: panelTitle(panel),
+      href: destination.href,
+      text: panel.text,
+      image: panel.image,
+      alt: panel.alt,
+    });
+  }
+  for (const extra of extraItems) {
+    if (items.length >= 6) break;
+    if (items.some((item) => item.href === extra.href)) continue;
+    items.push(extra);
+  }
+  if (items.length === 0) return null;
+
   return (
     <section
       id="territory"
-      class="esv-territory"
-      aria-label="Território Esméra"
+      class="esh-directory-section"
+      aria-labelledby="esh-directory-title"
     >
-      <div class="esv-territory-track">
-        {panels.slice(0, 3).map((panel, index) => {
-          const destination = getPanelDestination(panel);
-          const title = panelTitle(panel);
-          const key = `${title}-${index}`;
-
-          return destination
-            ? (
-              <a
-                key={key}
-                class="esv-territory-panel is-clickable"
-                href={destination.href}
-                target={destination.external ? "_blank" : undefined}
-                rel={destination.external ? "noopener noreferrer" : undefined}
-                aria-label={title}
-                data-motion="reveal"
-                data-motion-order={String(index)}
-              >
-                <PanelContent
-                  panel={panel}
-                  destination={destination}
-                />
-              </a>
-            )
-            : (
-              <article
-                key={key}
-                class="esv-territory-panel"
-                data-motion="reveal"
-                data-motion-order={String(index)}
-              >
-                <PanelContent panel={panel} />
-              </article>
-            );
-        })}
+      <div class="esv-shell">
+        <HomeDirectory
+          eyebrow="Índice da coleção"
+          title="Explore a coleção por categoria."
+          items={items}
+        />
       </div>
     </section>
   );

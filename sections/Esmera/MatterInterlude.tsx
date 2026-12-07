@@ -47,37 +47,27 @@ export default function MatterInterlude(
   return (
     <section
       id="matter"
-      class={`esv-matter-interlude is-focal-${focalPoint}`}
+      class={`esh-band is-focal-${focalPoint}`}
       aria-labelledby="esv-matter-interlude-title"
     >
-      <EsmeraPicture
-        class="esv-matter-interlude-media"
-        desktopSrc={image}
-        mobileSrc={mobileImage}
-        alt={imageAlt}
-        desktopWidth={1920}
-        desktopHeight={1280}
-        mobileWidth={900}
-        mobileHeight={1200}
-        loading="lazy"
-        decoding="async"
-      />
-      <div class="esv-matter-interlude-shade" aria-hidden="true" />
-
-      <div class="esv-shell esv-matter-interlude-content">
-        <p
-          class="esv-matter-interlude-meta"
-          data-motion="reveal"
-          data-motion-order="0"
-        >
-          {meta}
-        </p>
-        <h2
-          id="esv-matter-interlude-title"
-          class="esv-matter-interlude-title"
-          data-motion="reveal"
-          data-motion-order="1"
-        >
+      <div class="esh-band-media">
+        <EsmeraPicture
+          class="esh-band-picture"
+          desktopSrc={image}
+          mobileSrc={mobileImage}
+          alt={imageAlt}
+          desktopWidth={1920}
+          desktopHeight={1280}
+          mobileWidth={900}
+          mobileHeight={1200}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="esh-hero-scrim" aria-hidden="true" />
+      <div class="esh-band-content" data-motion="reveal">
+        <p class="esh-hero-kicker">{meta}</p>
+        <h2 id="esv-matter-interlude-title" class="esh-band-title">
           {title}
         </h2>
       </div>
