@@ -812,6 +812,12 @@
         display: none;
       }
 
+      /* No celular a introdução empurrava a primeira peça para baixo da
+       * dobra; sobretítulo e H1 bastam para dizer onde se está. */
+      .hero-desc {
+        display: none;
+      }
+
       .catalog-grid,
       .catalog-grid.cols-2,
       .catalog-grid.cols-3,

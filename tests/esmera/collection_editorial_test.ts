@@ -60,3 +60,10 @@ Deno.test("/colecao is named Todas as peças", async () => {
   assertEquals(island.match(/>\s*Todas as peças\s*</g)?.length, 2);
   assertEquals(route.includes('catalog.title || "Todas as peças"'), true);
 });
+
+Deno.test("phones skip the collection intro so the pieces come first", async () => {
+  const css = await Deno.readTextFile("static/css/pages/colecao-editorial.css");
+  const phone = css.split("@media (max-width: 767px) {").slice(1).join("\n");
+  const rule = phone.match(/\.hero-desc\s*\{([^}]*)\}/)?.[1] ?? "";
+  assertEquals(/display:\s*none/.test(rule), true);
+});
