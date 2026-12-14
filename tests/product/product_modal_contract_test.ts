@@ -226,7 +226,13 @@ Deno.test("cards and Conhecer a peça share the adaptive modal and never navigat
     "routes/api/esmera-recommendations.ts",
   );
 
-  assertFalse(card.includes("/produto/"));
+  // Auditoria 13/12: a capa é um link de verdade (Ctrl/Cmd/botão do meio
+  // abrem a peça); o clique comum continua passando pelo evento do modal.
+  assertStringIncludes(
+    card,
+    "href={`/produto/${encodeURIComponent(vm.slug)}`}",
+  );
+  assertStringIncludes(actions, "event.preventDefault();");
   assertStringIncludes(card, 'presentation="media"');
   assertFalse(card.includes('presentation="title"'));
   assertStringIncludes(actions, 'dispatch("esmera:open-product"');
