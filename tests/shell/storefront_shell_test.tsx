@@ -25,7 +25,7 @@ const menu: NavigationNode[] = [
   },
 ];
 
-Deno.test("shared header owns root navigation and preserves Menu → Logo → Search → Cart order", () => {
+Deno.test("shared header owns root navigation and preserves Logo → Menu → Search → Cart order", () => {
   const html = renderToString(
     <EsmeraHeader
       logo="ESMÉRA"
@@ -46,9 +46,9 @@ Deno.test("shared header owns root navigation and preserves Menu → Logo → Se
   assert(headerStart >= 0);
   assert(headerEnd > headerStart);
   assert(headerClass > headerStart && headerClass < headerEnd);
-  assert(navStart > headerStart && navStart < headerEnd);
-  assert(wordmarkStart > navStart && wordmarkStart < headerEnd);
-  assert(searchStart > wordmarkStart && searchStart < headerEnd);
+  assert(wordmarkStart > headerStart && wordmarkStart < headerEnd);
+  assert(navStart > wordmarkStart && navStart < headerEnd);
+  assert(searchStart > navStart && searchStart < headerEnd);
   assert(cartStart > searchStart && cartStart < headerEnd);
 
   assertStringIncludes(html, 'data-header-variant="solid"');
@@ -177,7 +177,7 @@ Deno.test("unified header stylesheet owns shell layers without trapping fixed me
     menuIsland.startsWith('import { createPortal } from "preact/compat"'),
   );
   assertStringIncludes(menuIsland, 'pointerType !== "mouse"');
-  assertStringIncludes(menuIsland, "const DESKTOP_OPEN_INTENT_MS = 320;");
+  assertStringIncludes(menuIsland, "const DESKTOP_OPEN_INTENT_MS = 140;");
   assertStringIncludes(menuIsland, "}, DESKTOP_OPEN_INTENT_MS);");
   assertStringIncludes(
     menuIsland,
@@ -231,17 +231,21 @@ Deno.test("unified header stylesheet owns shell layers without trapping fixed me
     'headerSurface === "hero" ? "#1B1A17" : "#F4F1EA"',
   );
   assertStringIncludes(headerIsland, 'overlayPhase === "closing"');
-  assertStringIncludes(headerIsland, "return previous ? y > 8 : y > 24;");
+  assertStringIncludes(headerIsland, "previous ? y > 8 : y > 24");
+  // Rolar para baixo recolhe a header; para cima, ela volta.
+  assertStringIncludes(headerIsland, 'isRetracted ? " is-retracted" : ""');
+  assertStringIncludes(headerCss, "transform: translate3d(0, -100%, 0)");
+  assertFalse(headerIsland.includes("is-compact"));
   assertStringIncludes(headerIsland, "key={cartCount}");
   assertStringIncludes(headerIsland, 'class="esv-cart-quantity"');
   assertStringIncludes(headerIsland, 'class="esv-cart-remove"');
-  assertStringIncludes(headerIsland, 'src="/esmera-logo.png"');
+  assertStringIncludes(headerIsland, 'src="/esmera-wordmark.png"');
   assertStringIncludes(
     headerIsland,
     'class="esv-brand-image esv-header-logo-image"',
   );
-  assertStringIncludes(headerIsland, 'width="1225"');
-  assertStringIncludes(headerIsland, 'height="369"');
+  assertStringIncludes(headerIsland, 'width="1222"');
+  assertStringIncludes(headerIsland, 'height="288"');
   assertStringIncludes(headerCss, "height: var(--esv-header-logo-h)");
   assertStringIncludes(headerCss, "justify-content: space-between");
   assertStringIncludes(headerCss, "--esv-header-group-gap:");
@@ -277,10 +281,12 @@ Deno.test("unified header stylesheet owns shell layers without trapping fixed me
   assertFalse(headerCss.includes("width: 40px;"));
   assertStringIncludes(headerCss, ".esv-header .esv-cart-label");
   assertStringIncludes(headerCss, ".esv-header .esv-cart-icon");
-  assertStringIncludes(headerCss, "--esv-header-logo-h: 44px");
   assertStringIncludes(headerCss, "--esv-header-logo-h: 34px");
-  assertStringIncludes(headerCss, "--esv-header-logo-h: 30px");
-  assertStringIncludes(headerCss, "padding-inline: var(--page-x)");
+  assertStringIncludes(headerCss, "--esv-header-logo-h: 28px");
+  assertStringIncludes(headerCss, "--esv-header-logo-h: 26px");
+  // Compacto: desconta o respiro de 12px do alvo de 44px, para o desenho
+  // dos ícones cair na margem do conteúdo.
+  assertStringIncludes(headerCss, "padding-inline: calc(var(--page-x) - 12px)");
   assertStringIncludes(headerCss, "rgba(17, 18, 16, .28)");
   assertFalse(headerCss.includes("padding-inline: 12px"));
   assertFalse(headerCss.includes(".esv-nav-v2-desktop {\n  position: static"));

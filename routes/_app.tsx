@@ -2,7 +2,6 @@ import { asset, Head } from "$fresh/runtime.ts";
 import { defineApp } from "$fresh/server.ts";
 import Theme from "../sections/Theme/Theme.tsx";
 import { Context } from "@deco/deco";
-import { isGiftLinePath } from "../lib/esmera/giftLine.ts";
 
 // Só coleções: os cards de produto abrem popup, que já antecipa os próprios dados.
 const SPECULATION_RULES = JSON.stringify({
@@ -18,14 +17,13 @@ export default defineApp(async (_req, ctx) => {
   const revision = await Context.active().release?.revision();
   // Folhas em static/css/ (redesign, Fase 0). A ordem dos <link> abaixo é a
   // cascata; troque a revisão quando o CSS mudar para furar o cache da CDN.
-  const styleRevision = "2026-12-07-fase-4";
+  const styleRevision = "2026-12-13-auditoria-2";
   const css = (path: string) => asset(`/css/${path}?v=${styleRevision}`);
   const pathname = ctx.url.pathname;
   const isHome = pathname === "/";
   const isCatalog = pathname === "/colecao" || pathname.startsWith("/colecao/");
   const isAbout = pathname === "/sobre" || pathname === "/pagina/a-esmera";
   const isFavorites = pathname === "/favoritos";
-  const isGiftLine = isGiftLinePath(pathname);
   const hasProductCards = isHome || isCatalog || isFavorites;
   return (
     <>
@@ -75,6 +73,12 @@ export default defineApp(async (_req, ctx) => {
 
         {isHome && <link rel="stylesheet" href={css("pages/home.css")} />}
         {isCatalog && <link rel="stylesheet" href={css("pages/colecao.css")} />}
+        {isCatalog && (
+          <link
+            rel="stylesheet"
+            href={css("components/collection-product-card.css")}
+          />
+        )}
 
         <link rel="stylesheet" href={css("shell.css")} />
         {hasProductCards && (
@@ -97,11 +101,13 @@ export default defineApp(async (_req, ctx) => {
         />
         <link rel="stylesheet" href={css("motion.css")} />
         {isAbout && <link rel="stylesheet" href={css("pages/a-esmera.css")} />}
+        {isFavorites && (
+          <link rel="stylesheet" href={css("pages/favoritos.css")} />
+        )}
         <link rel="stylesheet" href={css("footer.css")} />
         <link rel="stylesheet" href={css("mobile.css")} />
-        {isGiftLine && (
-          <link rel="stylesheet" href={css("pages/presenteaveis.css")} />
-        )}
+        <link rel="stylesheet" href={css("components/esm-drawers.css")} />
+        <link rel="stylesheet" href={css("components/esm-favorites.css")} />
 
         <meta
           name="viewport"

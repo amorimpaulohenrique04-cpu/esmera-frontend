@@ -1,4 +1,5 @@
 import type { Handlers, PageProps } from "$fresh/server.ts";
+import { asset, Head } from "$fresh/runtime.ts";
 import StorefrontLayout from "../../components/esmera/StorefrontLayout.tsx";
 import {
   fetchStorefrontCollection,
@@ -16,12 +17,13 @@ import { getPageChrome } from "../../lib/payload/pageData.ts";
 import type { StorefrontProductV2 } from "../../lib/esmera/storefront.ts";
 import type { SEOModel } from "../../lib/payload/types.ts";
 import {
-  normalizeMaterials,
   type MaterialFacet,
+  normalizeMaterials,
   resolveMaterialFilterKeys,
 } from "../../loaders/Esmera/MaterialFacets.ts";
 import Collection from "../../sections/Esmera/Collection.tsx";
-import GiftLinePage from "../../components/esmera/GiftLinePage.tsx";
+import GiftEdition from "../../islands/GiftEdition.tsx";
+import { resolveShell } from "../../lib/esmera/shellData.ts";
 import {
   buildGiftLine,
   collectGiftLineSources,
@@ -35,9 +37,18 @@ import {
   ambientTileFor,
 } from "../../lib/esmera/collectionAmbient.ts";
 import {
-  subcategoryNav,
   type SubcategoryNav,
+  subcategoryNav,
 } from "../../lib/esmera/subcategories.ts";
+import {
+  type EditorialCatalog,
+  loadEditorialCatalog,
+} from "../../lib/esmera/collectionCatalog.ts";
+import {
+  type CollectionState,
+  stateForSlug,
+} from "../../lib/esmera/collectionEditorial.ts";
+import CollectionEditorial from "../../islands/CollectionEditorial.tsx";
 
 interface Data {
   category: {
@@ -60,6 +71,11 @@ interface Data {
   giftLine?: GiftLineViewModel | null;
   giftLineCover?: StorefrontMediaV2 | null;
   subnav?: SubcategoryNav | null;
+  /** Página de coleção editorial (o modelo aprovado), já filtrada. */
+  editorial?: {
+    catalog: Omit<EditorialCatalog, "first">;
+    initial: CollectionState;
+  } | null;
 }
 
 /** Coleções até este tamanho chegam inteiras na primeira carga. */
@@ -84,6 +100,11 @@ export const handler: Handlers<Data> = {
     const chrome = await getPageChrome();
     const url = new URL(req.url);
     const query = buildCatalogQuery(url, COLLECTION_FILTERS, []);
+    // O catálogo inteiro segue em paralelo; se falhar, fica a coleção antiga.
+    const catalogPending = loadEditorialCatalog().catch((error) => {
+      console.error("Catálogo editorial indisponível", error);
+      return null;
+    });
 
     try {
       const collectionParams = (limit: number) =>
@@ -162,7 +183,23 @@ export const handler: Handlers<Data> = {
         }
       }
 
+      const catalog = giftLine ? null : await catalogPending;
+      const initial = catalog
+        ? stateForSlug(ctx.params.slug, url.searchParams, catalog.facets)
+        : null;
+      const editorial = catalog && initial
+        ? {
+          catalog: {
+            products: catalog.products,
+            facets: catalog.facets,
+            newest: catalog.newest,
+          },
+          initial,
+        }
+        : null;
+
       return ctx.render({
+        editorial,
         giftLine,
         giftLineCover: response.category.image ?? null,
         category,
@@ -171,7 +208,8 @@ export const handler: Handlers<Data> = {
         seo: {
           ...categorySEO,
           canonical: categorySEO.canonical || `${url.origin}${url.pathname}`,
-          noindex: categorySEO.noindex || hasCollectionRefinements(query),
+          noindex: categorySEO.noindex || hasCollectionRefinements(query) ||
+            [...url.searchParams.keys()].length > 0,
         },
         visibleFilters,
         query,
@@ -184,7 +222,9 @@ export const handler: Handlers<Data> = {
         subnav: subcategoryNav(chrome.catalogCategories ?? [], ctx.params.slug),
       });
     } catch (error) {
-      const status = isPayloadAPIError(error) && error.status === 404 ? 404 : 502;
+      const status = isPayloadAPIError(error) && error.status === 404
+        ? 404
+        : 502;
       return ctx.render({
         category: null,
         products: [],
@@ -223,12 +263,65 @@ export default function CategoryRoute({ data }: PageProps<Data>) {
   const tile = ambientTileFor(categories, data.slug, opening);
   return (
     <StorefrontLayout {...data.chrome} seo={data.seo}>
-      {data.category && data.giftLine
+      {data.category && data.editorial
         ? (
-          <GiftLinePage
-            line={data.giftLine}
-            coverImage={data.giftLineCover}
-          />
+          <>
+            <Head>
+              <link
+                rel="stylesheet"
+                href={asset(
+                  "/css/pages/colecao-editorial.css?v=2026-12-09-vitrine-5",
+                )}
+              />
+              <link
+                rel="stylesheet"
+                href={asset(
+                  "/css/pages/pdp-recommendations.css?v=2026-12-09-vitrine-5",
+                )}
+              />
+            </Head>
+            <CollectionEditorial
+              products={data.editorial.catalog.products}
+              facets={data.editorial.catalog.facets}
+              newest={data.editorial.catalog.newest}
+              initial={data.editorial.initial}
+              basePath="/colecao"
+              page={{
+                slug: data.slug,
+                title: data.category.title,
+                description: data.category.description,
+              }}
+            />
+          </>
+        )
+        : data.category && data.giftLine
+        ? (
+          <>
+            <Head>
+              <link
+                rel="stylesheet"
+                href={asset(
+                  "/css/pages/presenteaveis-edicao.css?v=2026-12-09-natal-3",
+                )}
+              />
+              <link
+                rel="stylesheet"
+                href={asset(
+                  "/css/pages/pdp-recommendations.css?v=2026-12-09-vitrine-5",
+                )}
+              />
+            </Head>
+            <GiftEdition
+              line={data.giftLine}
+              cover={data.giftLineCover}
+              fallbackCover={asset("/presenteaveis-capa.webp")}
+              whatsappHref={resolveShell(
+                data.chrome.navigation,
+                data.chrome.settings,
+                data.chrome.categories,
+              ).footer.whatsappHref}
+            />
+          </>
         )
         : data.category
         ? (

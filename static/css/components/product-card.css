@@ -111,7 +111,7 @@
   justify-content: center;
   padding: var(--space-6);
   color: var(--product-card-muted);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: .04em;
   line-height: 1.5;
   text-align: center;
@@ -145,7 +145,7 @@
   padding: 5px 9px;
   background: rgba(250, 248, 244, .94);
   color: var(--product-card-text);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: .12em;
   line-height: 1.4;
@@ -221,33 +221,30 @@
 }
 
 /* Protótipo: nome em caixa alta e preço na mesma linha; matéria embaixo. */
+/* Nome e matéria sempre inteiros: quebram linha, nunca recortam. */
 .esv-card-material {
   grid-area: material;
   margin: 0;
-  overflow: hidden;
   color: var(--product-card-muted);
   font-size: 12px;
   font-weight: 300;
   letter-spacing: 0;
   line-height: 1.45;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-wrap: pretty;
 }
 
+/* Caixa mista, como nos cards da home: o nome da peça lê como nome,
+ * não como etiqueta. */
 .esv-card-title {
   grid-area: title;
-  display: -webkit-box;
+  display: block;
   margin: 0;
-  overflow: hidden;
-  font-family: var(--font-display);
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: .04em;
-  line-height: 1.35;
-  text-transform: uppercase;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-wrap: pretty;
 }
 
 .esv-card-price {
@@ -260,7 +257,7 @@
   white-space: nowrap;
 }
 
-/* Botão de compra da linha Presenteáveis (GiftLineParts). */
+/* Botão de compra compacto (BuyButton). */
 .esv-card-cta {
   display: inline-flex;
   align-items: center;
@@ -272,7 +269,7 @@
   border-radius: 0;
   background: transparent;
   color: var(--product-card-muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -324,7 +321,7 @@
   }
 
   .esv-card-title {
-    font-size: 12px;
+    font-size: 14px;
   }
 }
 
@@ -470,7 +467,7 @@
   display: block;
   margin-bottom: 8px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -514,7 +511,7 @@
   border: 1px solid var(--color-action);
   background: var(--color-action);
   color: var(--color-bg);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -624,7 +621,7 @@
 .esv-favorites-toolbar p {
   margin: 0;
   color: var(--product-card-muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -684,7 +681,7 @@
 .esv-favorite-availability {
   margin: 0;
   color: var(--product-card-muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.45;
   letter-spacing: .11em;
@@ -745,7 +742,7 @@
   background: transparent;
   color: var(--product-card-text);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.8;
   letter-spacing: .09em;
@@ -806,12 +803,19 @@
   border-bottom: 1px solid currentColor;
   background: transparent;
   color: var(--product-card-text);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: .08em;
   text-decoration: none;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+/* Link com seta: sem fio fixo, a seta já indica o clique. */
+.esv-favorites-empty a {
+  gap: 10px;
+  padding: 0;
+  border-bottom: 0;
 }
 
 .esv-favorites-empty h2 {
@@ -947,3 +951,10 @@
   }
 }
 
+
+/* Complemento do nome quando duas peças da mesma vitrine têm o mesmo nome
+ * (vem do subtítulo do cadastro: "Com tampa", "Sem tampa"). */
+.esv-card-title-detail {
+  display: block;
+  color: var(--muted);
+}

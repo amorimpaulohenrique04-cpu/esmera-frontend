@@ -22,6 +22,20 @@
   --color-action-hover: #36332D;
   --color-inverse: #FAF8F4;
   --color-line-inverse: rgba(250, 248, 244, .22);
+  /* Fase 5: verde do logo só em detalhes (botão principal da abertura,
+   * hover de links). Nunca como fundo de seção. */
+  --color-accent: #0E3424;
+  --color-accent-hover: #16402F;
+  /* Fase 5 (home): CTA primário em esmeralda sobre papel, e o inverso na
+   * abertura. Faixa do processo um tom acima da areia. */
+  --color-emerald: #163026;
+  --color-emerald-hover: #1F3E32;
+  --color-paper: #F5F2EC;
+  --color-band: #EFECE6;
+  /* Calcário: fundo do manifesto e passe-partout das fotos dos cards. */
+  --color-limestone: #EAE6DF;
+  --color-mat: #EEEAE3;
+  --line-hair: rgba(0, 0, 0, .08);
 
   /* Tipo (escala-alvo; adotada a partir da Fase 1) */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;

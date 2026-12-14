@@ -63,16 +63,16 @@ function Slide(
       </div>
       <div class="esh-hero-scrim" aria-hidden="true" />
       <div class="esh-hero-content">
-        {meta && <p class="esh-hero-meta">{meta}</p>}
         {kicker && <p class="esh-hero-kicker">{kicker}</p>}
         <h1 id="esv-hero-title" class="esh-hero-title">
           {slide.statement.split(/\n+/).filter(Boolean).map((line) => (
             <span class="esh-hero-line">{line}</span>
           ))}
         </h1>
+        {meta && <p class="esh-hero-meta">{meta}</p>}
         {slide.cta && (
-          <a class="esv-text-link esh-hero-cta" href={slide.cta.href}>
-            {slide.cta.label} <Arrow size={13} />
+          <a class="esh-hero-cta" href={slide.cta.href}>
+            {slide.cta.label} <Arrow size={13} direction="right" />
           </a>
         )}
       </div>

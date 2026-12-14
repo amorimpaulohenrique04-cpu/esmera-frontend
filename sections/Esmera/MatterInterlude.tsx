@@ -44,32 +44,35 @@ export default function MatterInterlude(
   if (!image) return null;
   const meta = ["Matéria", material, location].filter(Boolean).join(" · ");
 
+  // Fase 5: manifesto em calcário, sem véu nem fundo chapado. O texto fica
+  // à esquerda e a foto da pedra bruta ganha o espaço maior à direita.
   return (
     <section
       id="matter"
-      class={`esh-band is-focal-${focalPoint}`}
+      class={`esh-manifesto is-focal-${focalPoint}`}
       aria-labelledby="esv-matter-interlude-title"
     >
-      <div class="esh-band-media">
-        <EsmeraPicture
-          class="esh-band-picture"
-          desktopSrc={image}
-          mobileSrc={mobileImage}
-          alt={imageAlt}
-          desktopWidth={1920}
-          desktopHeight={1280}
-          mobileWidth={900}
-          mobileHeight={1200}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <div class="esh-hero-scrim" aria-hidden="true" />
-      <div class="esh-band-content" data-motion="reveal">
-        <p class="esh-hero-kicker">{meta}</p>
-        <h2 id="esv-matter-interlude-title" class="esh-band-title">
-          {title}
-        </h2>
+      <div class="esv-shell esh-manifesto-grid">
+        <div class="esh-manifesto-copy" data-motion="reveal">
+          <p class="esv-kicker">{meta}</p>
+          <h2 id="esv-matter-interlude-title" class="esh-manifesto-title">
+            {title}
+          </h2>
+        </div>
+        <figure class="esh-manifesto-media" data-motion="media-reveal">
+          <EsmeraPicture
+            class="esh-manifesto-picture"
+            desktopSrc={image}
+            mobileSrc={mobileImage}
+            alt={imageAlt}
+            desktopWidth={1600}
+            desktopHeight={1200}
+            mobileWidth={900}
+            mobileHeight={1125}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
       </div>
     </section>
   );

@@ -109,6 +109,13 @@ export default function Provenance(
             </li>
           ))}
         </ol>
+        <aside class="esh-process-note" data-motion="reveal">
+          <p class="esv-kicker">Assinatura da pedra</p>
+          <p class="esh-process-note-text">
+            Cada peça é única. Os veios, a cor e o desenho mudam de pedra para
+            pedra, então nenhuma peça repete a outra, mesmo numa edição.
+          </p>
+        </aside>
       </div>
     </section>
   );

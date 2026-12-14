@@ -1,113 +1,126 @@
-/* ESMÉRA — home (Fase 4, protótipo)
- * Ritmo do protótipo aprovado: abertura em tela cheia, trio assimétrico,
- * blocos editoriais divididos, faixa de quatro peças, índice de categorias
- * com foto, faixa de matéria, processo em três colunas e convite final.
+/* ESMÉRA — home (Fase 4, protótipo; refino editorial na Fase 5)
+ * Ordem (Fase 5), alternando vitrine e revista: abertura em foto,
+ * Destaques (grade de 3, abas Seleção e Recém-chegadas), Cada pedra uma
+ * coleção (lista e foto), manifesto em galeria (12 colunas, duas fotos),
+ * Para cada ambiente (grade de 4 com abas), peça em destaque (foto 58% e
+ * ficha) e cartão de ateliê do sob medida (moldura fina, sem foto). Os títulos dessas duas seções
+ * usam a mesma fonte e escala dos outros títulos de seção da home.
+ * Títulos com mais respiro entre letras e palavras, quinas secas, verde
+ * do logo só em detalhes.
  * Classes esh-* são exclusivas da home; o card de produto continua em
  * components/product-card.css (aqui só o trio e a faixa ajustam o formato).
+ *
+ * Fundo único: a home fica na areia da página (--color-bg). Contrastam
+ * só a abertura, o manifesto (--color-band) e o rodapé. Entre
+ * seções, --home-space (96px no desktop, 56px no celular): cada seção
+ * leva metade em cima e metade embaixo.
  */
 
+:root {
+  --home-space: 56px;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --home-space: 96px;
+  }
+}
+
 /* ------------------------------------------------------------------ */
-/* Abertura e faixa de matéria                                         */
+/* Abertura                                                            */
 /* ------------------------------------------------------------------ */
 
-.esh-hero,
-.esh-band {
+/* O cabeçalho é claro e fixo em todas as páginas; a abertura começa
+ * logo abaixo dele. */
+.esh-hero {
   position: relative;
   display: block;
+  height: min(calc(100svh - var(--header-h)), 820px);
+  min-height: 560px;
+  margin-top: calc(var(--header-h) + env(safe-area-inset-top));
   overflow: hidden;
   background: #2B2823;
   color: var(--color-inverse);
 }
 
-.esh-hero {
-  height: min(92vh, 880px);
-  min-height: 600px;
-}
-
-.esh-band {
-  height: min(78vh, 760px);
-  min-height: 480px;
-}
-
 .esh-hero-media,
-.esh-band-media {
+.esh-hero-scrim {
   position: absolute;
   inset: 0;
 }
 
-.esh-hero-media :is(picture, img),
-.esh-band-media :is(picture, img) {
+.esh-hero-media :is(picture, img) {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.esh-hero-media img,
-.esh-band-media img {
+.esh-hero-media img {
   object-fit: cover;
   object-position: center;
-  filter: brightness(.84);
   transform: scale(1.01);
   transition: transform 6s ease-out;
 }
 
-.esh-hero.is-focal-left img,
-.esh-band.is-focal-left img { object-position: 30% center; }
-.esh-hero.is-focal-right img,
-.esh-band.is-focal-right img { object-position: 70% center; }
+.esh-hero.is-focal-left img { object-position: 30% center; }
+.esh-hero.is-focal-right img { object-position: 70% center; }
 
 @media (hover: hover) and (pointer: fine) {
-  .esh-hero:hover .esh-hero-media img,
-  .esh-band:hover .esh-band-media img {
-    transform: scale(1.035);
+  .esh-hero:hover .esh-hero-media img {
+    transform: scale(1.03);
   }
 }
 
+/* Véu só à esquerda, atrás do texto; a pedra no centro e à direita fica
+ * com a luz da foto. A parede clara da foto pede mais densidade até ~40%
+ * da largura (onde o texto termina) para o contraste AA: 4,5:1 no texto de
+ * apoio, 3:1 no título grande. Medido sobre a foto atual da abertura. */
 .esh-hero-scrim {
-  position: absolute;
-  inset: 0;
+  z-index: 1;
   background: linear-gradient(
-    180deg,
-    rgba(20, 18, 15, .34) 0%,
-    rgba(20, 18, 15, .08) 45%,
-    rgba(20, 18, 15, .45) 100%
+    90deg,
+    rgba(12, 16, 14, .74) 0%,
+    rgba(12, 16, 14, .66) 30%,
+    rgba(12, 16, 14, .42) 42%,
+    rgba(12, 16, 14, .12) 60%,
+    rgba(12, 16, 14, 0) 75%
   );
   pointer-events: none;
 }
 
-.esh-hero-content,
-.esh-band-content {
+.esh-hero-content {
   position: relative;
   z-index: 2;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-end;
+  justify-content: center;
+  align-items: flex-start;
   width: min(100%, var(--content-max));
   height: 100%;
   margin-inline: auto;
-  padding: calc(var(--header-h) + 46px) var(--page-x) 56px;
-  text-align: right;
+  padding: 48px var(--page-x);
+  text-align: left;
 }
 
+/* Texto da abertura centrado na altura, em bloco de até 520px. */
 .esh-hero-kicker {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   color: rgba(250, 248, 244, .8);
-  font-size: 10px;
-  letter-spacing: .22em;
+  font-size: 11px;
+  letter-spacing: .14em;
   line-height: 1.4;
   text-transform: uppercase;
 }
 
-.esh-hero-title,
-.esh-band-title {
-  max-width: 720px;
-  margin: 0 0 22px;
+/* Caixa alta com ar: letras e palavras afastadas, sem se tocarem. */
+.esh-hero-title {
+  max-width: 520px;
+  margin: 0 0 18px;
   color: inherit;
   font-family: var(--font-display);
-  font-size: clamp(34px, 4.4vw, 62px);
+  font-size: clamp(30px, 2.8vw, 40px);
   font-weight: 300;
-  line-height: 1.06;
+  line-height: 1.15;
   letter-spacing: .04em;
   text-transform: uppercase;
   text-wrap: balance;
@@ -117,32 +130,143 @@
   display: block;
 }
 
-.esh-band-title {
-  max-width: 900px;
-  margin-bottom: 0;
-  font-size: clamp(28px, 3.4vw, 48px);
-  white-space: pre-line;
-}
-
-.esh-hero-cta {
-  color: inherit;
-}
-
+/* Apoio logo abaixo do título: maior e mais claro que antes, para a
+ * descida de escala não ser brusca. */
 .esh-hero-meta {
-  position: absolute;
-  bottom: 56px;
-  left: var(--page-x);
-  max-width: 320px;
-  margin: 0;
-  color: rgba(250, 248, 244, .82);
-  font-size: 12px;
+  max-width: 420px;
+  margin: 0 0 28px;
+  color: rgba(250, 248, 244, .94);
+  font-size: 16px;
   font-weight: 300;
-  line-height: 1.65;
-  text-align: left;
+  line-height: 1.6;
+  letter-spacing: .01em;
+  text-wrap: pretty;
 }
 
 /* ------------------------------------------------------------------ */
-/* Barra de seção (título em caixa alta + link)                        */
+/* CTAs                                                                */
+/* ------------------------------------------------------------------ */
+
+/* Primário: sólido, 44px, 12px em caixa alta. Na abertura (fundo escuro)
+ * é papel com texto esmeralda; no sob medida, esmeralda com texto papel. */
+.esh-hero-cta,
+.esh-btn-solid,
+main .esh-feature .esv-product-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 28px;
+  border: 1px solid var(--color-emerald);
+  border-radius: 0;
+  background: var(--color-emerald);
+  color: var(--color-paper);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color .25s var(--ease-esmera),
+    border-color .25s var(--ease-esmera),
+    color .25s var(--ease-esmera),
+    transform .2s var(--ease-esmera);
+}
+
+.esh-hero-cta {
+  padding-inline: 26px;
+  border-color: var(--color-paper);
+  background: var(--color-paper);
+  color: var(--color-emerald);
+  font-weight: 400;
+  letter-spacing: .1em;
+}
+
+/* Secundário: link em caixa alta, sem fio; a seta diz que é clicável e
+ * anda 4px no hover. */
+main .esv-text-link {
+  gap: 10px;
+  padding: 0;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+:is(.esh-hero-cta, .esh-btn-solid, main .esv-text-link, main .esh-feature .esv-product-actions button) svg {
+  flex-shrink: 0;
+  transition: transform .25s var(--ease-esmera);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esh-btn-solid:hover,
+  main .esh-feature .esv-product-actions button:hover {
+    border-color: var(--color-emerald-hover);
+    background: var(--color-emerald-hover);
+  }
+
+  .esh-hero-cta:hover {
+    background: transparent;
+    color: var(--color-paper);
+  }
+
+  main .esv-text-link:hover {
+    gap: 10px;
+    color: var(--color-emerald);
+    opacity: 1;
+  }
+
+  :is(.esh-hero-cta, .esh-btn-solid, main .esv-text-link, main .esh-feature .esv-product-actions button):hover svg {
+    transform: translateX(4px);
+  }
+}
+
+.esh-hero-cta:active,
+.esh-btn-solid:active,
+main .esh-feature .esv-product-actions button:active {
+  transform: scale(.98);
+}
+
+.esh-hero-cta:focus-visible,
+.esh-btn-solid:focus-visible,
+main .esh-feature .esv-product-actions button:focus-visible {
+  outline: 1px solid var(--color-emerald);
+  outline-offset: 4px;
+}
+
+.esh-hero-cta:focus-visible {
+  outline-color: var(--color-paper);
+}
+
+/* ------------------------------------------------------------------ */
+/* Ritmo: metade do espaço em cima e metade embaixo de cada seção      */
+/* ------------------------------------------------------------------ */
+
+.esh-trio-section,
+.esh-directory-section,
+.esh-ambient-section,
+.esh-feature.esv-signature,
+.esh-atelier-section {
+  padding-block: calc(var(--home-space) / 2);
+}
+
+/* .esv-selected (base.css) pinta a seção de bg-alt; na home ela fica no
+ * fundo da página. Logo depois da abertura, o espaço inteiro. */
+.esh-trio-section {
+  padding-top: var(--home-space);
+  background: none;
+}
+
+.esh-atelier-section {
+  padding-bottom: var(--home-space);
+}
+
+/* ------------------------------------------------------------------ */
+/* Cabeçalho de seção (sem abas)                                       */
 /* ------------------------------------------------------------------ */
 
 .esh-section-bar {
@@ -162,6 +286,7 @@
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: .16em;
+  word-spacing: .08em;
   text-transform: uppercase;
 }
 
@@ -176,223 +301,163 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Seleção em trio assimétrico                                         */
+/* Abas das vitrines                                                   */
 /* ------------------------------------------------------------------ */
 
-.esh-trio-section {
-  padding-block: 42px 56px;
+.esh-shelf-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
   border-bottom: 1px solid var(--line);
-  background: var(--color-surface);
 }
 
-.esh-trio {
-  display: grid;
-  grid-template-columns: 1fr 1fr 2fr;
-  gap: 22px;
-  align-items: stretch;
+/* Sem abas (novidades indisponíveis), o link fica sozinho à direita. */
+.esh-shelf-bar > .esv-text-link:only-child {
+  margin-left: auto;
 }
 
-.esh-trio.is-count-2 { grid-template-columns: 1fr 2fr; }
-.esh-trio.is-count-1 { grid-template-columns: 1fr; }
-
-/* As menores são quadradas; a larga acompanha a altura delas. */
-.esh-trio > .esv-product-card .esv-product-media-wrap {
-  aspect-ratio: 1 / 1;
+.esh-shelf-tabs {
+  display: flex;
+  gap: clamp(20px, 3vw, 40px);
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.esh-trio > .esv-product-card .esv-product-media {
-  height: 100%;
-  aspect-ratio: auto;
-}
-
-.esh-trio > .esv-product-card:last-child:not(:first-child) .esv-product-media-wrap {
-  flex: 1;
-  min-height: 0;
-  aspect-ratio: auto;
-}
-
-/* Rodapé do trio: nome e preço numa linha só, como no protótipo. */
-.esh-trio > .esv-product-card .esv-card-material {
+.esh-shelf-tabs::-webkit-scrollbar {
   display: none;
 }
 
-.esh-trio > .esv-product-card .esv-card-title {
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: .08em;
-  -webkit-line-clamp: 1;
-  line-clamp: 1;
-}
-
-.esh-trio > .esv-product-card .esv-card-price {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: .08em;
-}
-
-.esh-trio > .esv-product-card .esv-product-card-copy {
-  padding-top: 12px;
-}
-
-/* ------------------------------------------------------------------ */
-/* Blocos editoriais divididos                                         */
-/* ------------------------------------------------------------------ */
-
-.esh-split-section {
-  padding-block: 64px;
-  background: var(--bg);
-}
-
-.esh-split-section + .esh-split-section {
-  padding-top: 0;
-}
-
-.esh-split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 520px;
-  background: var(--bg-alt);
-}
-
-.esh-split.is-light {
-  border: 1px solid var(--line);
-  background: var(--color-surface);
-}
-
-.esh-split.is-reversed .esh-split-media {
-  order: 2;
-}
-
-.esh-split-media {
+.esh-shelf-tabs button {
   position: relative;
-  min-height: 360px;
-  margin: 0;
-  overflow: hidden;
-  background: var(--color-media);
+  flex-shrink: 0;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  word-spacing: .08em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .2s ease;
 }
 
-.esh-split-media img {
+.esh-shelf-tabs button::after {
+  content: "";
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s var(--ease-esmera);
+}
+
+.esh-shelf-tabs button[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.esh-shelf-tabs button[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+.esh-shelf-tabs button:hover {
+  color: var(--ink);
+}
+
+.esh-shelf-tabs button:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: -4px;
+}
+
+.esh-shelf-bar .esv-text-link {
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Grade de produtos: colunas iguais, foto 4:5                         */
+/* ------------------------------------------------------------------ */
+
+.esh-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.esh-grid.is-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.esh-grid.is-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.esh-grid > .esv-product-card .esv-product-media {
+  aspect-ratio: 4 / 5;
+  background: var(--color-mat);
+}
+
+.esh-grid > .esv-product-card .esv-product-media > img {
   object-fit: cover;
-  transition: transform 1.2s var(--ease-esmera);
+  transition:
+    opacity 240ms var(--ease-esmera),
+    transform .6s cubic-bezier(.22, 1, .36, 1);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .esh-split:hover .esh-split-media img {
-    transform: scale(1.028);
+  .esh-grid > .esv-product-card:hover .esv-product-media > img {
+    transform: scale(1.03);
   }
 }
 
-.esh-split-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 64px 56px;
-  text-align: center;
+/* Nome, pedra e preço empilhados, sempre na mesma ordem e alinhamento. */
+.esh-grid > .esv-product-card .esv-product-card-copy {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "title"
+    "material"
+    "price";
+  row-gap: 6px;
+  padding-top: 16px;
 }
 
-.esh-split-copy .esv-kicker {
-  margin-bottom: 16px;
+.esh-grid > .esv-product-card .esv-card-title {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
 }
 
-.esh-split-copy h2 {
-  max-width: 420px;
-  margin: 0 0 18px;
-  font-size: clamp(24px, 2.5vw, 34px);
-  font-weight: 300;
-  line-height: 1.2;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  text-wrap: balance;
-}
-
-.esh-split-copy > p:not(.esv-kicker) {
-  max-width: 390px;
-  margin: 0 0 28px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 300;
-  line-height: 1.75;
-}
-
-/* Peça em destaque: subtítulo, ficha em linhas finas e preço. */
-.esh-feature.esv-signature {
-  padding-block: 0 64px;
-  background: var(--bg);
-}
-
-.esh-split-copy > .esh-feature-subtitle {
-  margin: -8px 0 16px;
+.esh-grid > .esv-product-card .esv-card-material {
   color: var(--muted);
   font-size: 12px;
-  letter-spacing: .08em;
+  font-weight: 400;
+  letter-spacing: .14em;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
-.esh-specs {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: min(100%, 360px);
-  margin: 0 0 22px;
-  padding: 14px 0;
-  border-block: 1px solid var(--line);
-}
-
-.esh-specs > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 11px;
-  line-height: 1.4;
-}
-
-.esh-specs dt {
-  color: var(--muted);
-}
-
-.esh-specs dd {
-  margin: 0;
-  text-align: right;
-}
-
-.esh-split-copy > .esh-feature-price {
-  margin: 0 0 18px;
+.esh-grid > .esv-product-card .esv-card-price {
+  margin-top: 4px;
   color: var(--ink);
-  font-size: 16px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  letter-spacing: .02em;
 }
 
 /* ------------------------------------------------------------------ */
-/* Faixa de quatro peças                                               */
+/* Cada pedra, uma coleção                                             */
 /* ------------------------------------------------------------------ */
-
-.esh-strip-section {
-  padding-block: 64px 72px;
-  border-block: 1px solid var(--line);
-  background: var(--color-surface);
-}
-
-.esh-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
-}
-
-/* ------------------------------------------------------------------ */
-/* Índice de categorias                                                */
-/* ------------------------------------------------------------------ */
-
-.esh-directory-section {
-  padding-block: 84px;
-  background: var(--bg);
-}
 
 .esh-directory {
   display: grid;
@@ -412,13 +477,17 @@
   margin-bottom: 16px;
 }
 
-.esh-directory-title {
+.esh-directory-title,
+.esh-ambient-title,
+.esh-manifest-title,
+.esh-atelier-title {
   max-width: 460px;
   margin: 0;
   font-size: clamp(26px, 2.6vw, 36px);
   font-weight: 300;
-  line-height: 1.24;
-  letter-spacing: -.015em;
+  line-height: 1.26;
+  letter-spacing: .005em;
+  word-spacing: .06em;
 }
 
 .esh-directory-list {
@@ -433,27 +502,33 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 18px;
-  padding: 20px 4px;
+  padding: 12px 4px;
   border-bottom: 1px solid var(--line);
   color: var(--ink);
   text-decoration: none;
-  transition: padding-left .3s var(--ease-esmera), color .25s ease;
+  transition: color .25s ease;
 }
 
-.esh-directory-item.is-current,
-.esh-directory-item:focus-visible {
-  padding-left: 12px;
+/* Item atual: o texto não se desloca (todos alinhados na mesma margem);
+ * o número fica verde e o nome ganha tinta cheia. */
+.esh-directory-item .esh-directory-num {
+  transition: color .25s ease;
+}
+
+.esh-directory-item.is-current .esh-directory-num,
+.esh-directory-item:focus-visible .esh-directory-num {
+  color: var(--color-emerald);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .esh-directory-item:hover {
-    padding-left: 12px;
+  .esh-directory-item:hover .esh-directory-num {
+    color: var(--color-emerald);
   }
 }
 
 .esh-directory-num {
   color: var(--color-ink-3);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   letter-spacing: .08em;
 }
@@ -467,14 +542,14 @@
 
 .esh-directory-meta {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: .12em;
   text-transform: uppercase;
 }
 
 .esh-directory-preview {
   position: relative;
-  aspect-ratio: 4 / 4.6;
+  aspect-ratio: 1 / 1;
   margin: 0;
   overflow: hidden;
   background: var(--color-media);
@@ -501,136 +576,273 @@
   padding: 7px 13px;
   background: rgba(244, 241, 234, .92);
   color: var(--ink);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .14em;
   text-transform: uppercase;
 }
 
 /* ------------------------------------------------------------------ */
-/* Processo                                                            */
+/* Para cada ambiente                                                  */
 /* ------------------------------------------------------------------ */
 
-.esh-process-section {
-  padding-block: 84px;
-  border-top: 1px solid var(--line);
-  background: var(--color-surface);
+.esh-ambient-head {
+  margin-bottom: 20px;
 }
 
-.esh-process-intro {
-  max-width: 560px;
-  margin: 0 0 40px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 300;
-  line-height: 1.75;
+.esh-ambient-head .esv-kicker {
+  margin-bottom: 14px;
 }
 
-.esh-process-wide {
-  margin: 0 0 40px;
-}
+/* ------------------------------------------------------------------ */
+/* Peça em destaque: foto 58%, ficha 42%                              */
+/* ------------------------------------------------------------------ */
 
-.esh-process {
+/* A foto ganha protagonismo; a ficha ocupa a coluna inteira até a
+ * margem da página, só o parágrafo fica limitado para a leitura. */
+.esh-split {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
 }
 
-.esh-process-media {
+.esh-split-media {
+  position: relative;
   aspect-ratio: 4 / 3;
-  margin: 0 0 18px;
+  margin: 0;
   overflow: hidden;
   background: var(--color-media);
 }
 
-.esh-process-media img {
+.esh-split-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-esmera);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esh-split:hover .esh-split-media img {
+    transform: scale(1.03);
+  }
+}
+
+.esh-split-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.esh-split-copy .esv-kicker {
+  margin-bottom: 14px;
+}
+
+/* Nome da peça no mesmo padrão dos títulos de seção: caixa alta e baixa,
+ * 36px, peso 300. Caixa alta fica só na abertura e nos chapéus. */
+.esh-split-copy h2 {
+  max-width: 18ch;
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 300;
+  line-height: 1.26;
+  letter-spacing: .005em;
+  word-spacing: .06em;
+  text-wrap: balance;
+}
+
+.esh-split-copy > p:not(.esv-kicker, .esh-feature-subtitle, .esh-feature-price) {
+  max-width: 460px;
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.esh-split-copy > .esh-feature-subtitle {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* Ficha em linhas finas, 13px. */
+.esh-specs {
+  width: 100%;
+  margin: 0 0 24px;
+  padding: 0;
+  border-top: 1px solid var(--line-hair);
+}
+
+.esh-specs > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line-hair);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.esh-specs dt {
+  color: var(--muted);
+}
+
+.esh-specs dd {
+  margin: 0;
+  text-align: right;
+}
+
+.esh-split-copy > .esh-feature-price {
+  margin: 0 0 24px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ */
+/* Manifesto em galeria: 12 colunas, assimétrico, sem numeração        */
+/* ------------------------------------------------------------------ */
+
+.esh-manifest {
+  margin-block: calc(var(--home-space) / 2);
+  padding-block: clamp(72px, 7vw, 112px);
+  background: var(--color-band);
+}
+
+.esh-manifest-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  align-items: start;
+}
+
+/* Colunas 1–5: foto alta da matéria. */
+.esh-manifest-media {
+  grid-column: 1 / span 5;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-media);
+}
+
+.esh-manifest-media :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A foto do CMS é larga (16:9) e tem fundo vazio em cima: o recorte 3:4
+ * aproxima a pedra (scale, ancorado embaixo) para virar detalhe da
+ * matéria. O hover continua no transform. */
+.esh-manifest-media img {
+  object-fit: cover;
+  scale: 1.45;
+  transform-origin: 45% 100%;
+  transition: transform 1.4s var(--ease-esmera);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esh-manifest:hover .esh-manifest-media img {
+    transform: scale(1.02);
+  }
+}
+
+/* Colunas 7–11: texto no topo e a foto menor deslocada para baixo. */
+.esh-manifest-copy {
+  grid-column: 7 / span 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: clamp(8px, 2vw, 32px);
+}
+
+.esh-manifest .esv-kicker {
+  margin-bottom: 24px;
+}
+
+.esh-manifest-title {
+  margin-bottom: 24px;
+  white-space: pre-line;
+}
+
+.esh-manifest-text {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.esh-manifest-detail {
+  position: relative;
+  align-self: flex-end;
+  /* 60% da coluna (antes 50%) e mais perto do texto: equilibra o peso
+   * com a foto alta da esquerda sem perder a assimetria. */
+  width: 60%;
+  aspect-ratio: 4 / 5;
+  margin: clamp(40px, 4.5vw, 64px) 0 0;
+  overflow: hidden;
+  background: var(--color-media);
+}
+
+.esh-manifest-detail img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.esh-process-copy {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-}
-
-.esh-process-num {
-  grid-row: span 3;
-  color: var(--muted);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: .08em;
-  line-height: 1.7;
-}
-
-.esh-process-copy h3 {
-  margin: 0 0 8px;
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: .08em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
-.esh-process-copy p {
-  max-width: 44ch;
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 300;
-  line-height: 1.7;
-}
-
-.esh-process-copy .esv-text-link {
-  justify-self: start;
-  margin-top: 14px;
-}
-
 /* ------------------------------------------------------------------ */
-/* Convite final                                                       */
+/* Sob medida: cartão de ateliê                                        */
 /* ------------------------------------------------------------------ */
 
-.esh-private-section {
-  padding-block: 0 84px;
-  background: var(--color-surface);
-}
-
-.esh-private {
+.esh-atelier {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(56px, 7vw, 96px) 28px;
-  background: var(--bg-alt);
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: clamp(64px, 9vw, 128px) clamp(24px, 6vw, 96px);
+  border: 1px solid rgba(22, 48, 38, .18);
   text-align: center;
 }
 
-.esh-private .esv-kicker {
-  margin-bottom: 16px;
+.esh-atelier .esv-kicker {
+  margin-bottom: 24px;
 }
 
-.esh-private h2 {
-  max-width: 560px;
-  margin: 0 0 18px;
-  font-size: clamp(24px, 2.5vw, 34px);
-  font-weight: 300;
-  line-height: 1.2;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+.esh-atelier-title {
+  max-width: 22ch;
+  margin-bottom: 20px;
   text-wrap: balance;
 }
 
-.esh-private > p:not(.esv-kicker) {
-  max-width: 440px;
-  margin: 0 0 28px;
+/* Cada item vai inteiro para a linha seguinte, com o ponto junto do
+ * anterior: nunca uma linha começando em "·". */
+.esh-atelier-scope span {
+  white-space: nowrap;
+}
+
+.esh-atelier-scope {
+  margin: 0 0 40px;
   color: var(--muted);
-  font-size: 13px;
-  font-weight: 300;
-  line-height: 1.75;
+  font-size: 12px;
+  letter-spacing: .16em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  text-wrap: balance;
 }
 
 /* ------------------------------------------------------------------ */
@@ -638,41 +850,25 @@
 /* ------------------------------------------------------------------ */
 
 @media (max-width: 1160px) {
-  .esh-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .esh-strip > :nth-child(4) {
-    display: none;
-  }
-
-  .esh-trio {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .esh-trio > .esv-product-card:last-child:not(:first-child) {
-    grid-column: 1 / -1;
-  }
-
-  .esh-trio > .esv-product-card:last-child:not(:first-child) .esv-product-media-wrap {
-    flex: none;
-    min-height: 0;
-    aspect-ratio: 2 / 1;
-  }
-
   .esh-directory {
     gap: 36px;
   }
 }
 
 @media (max-width: 899px) {
-  .esh-hero-content,
-  .esh-band-content {
-    padding: calc(var(--header-h) + 32px) var(--page-x) 40px;
+  .esh-hero-content {
+    padding: 32px var(--page-x) 44px;
   }
 
   .esh-hero-meta {
-    display: none;
+    max-width: 340px;
+    margin-bottom: 26px;
+    font-size: 15px;
+  }
+
+  .esh-grid.is-cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 16px;
   }
 
   .esh-split,
@@ -680,53 +876,121 @@
     grid-template-columns: 1fr;
   }
 
-  .esh-split.is-reversed .esh-split-media {
-    order: 0;
+  .esh-split {
+    gap: 32px;
   }
 
-  .esh-split-media {
-    aspect-ratio: 4 / 3;
-    min-height: 0;
+  /* Manifesto empilhado: foto alta, texto e a foto menor à direita. */
+  .esh-manifest {
+    padding-block: 56px;
   }
 
-  .esh-split-copy {
-    padding: 44px 28px;
+  .esh-manifest-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
   }
 
-  .esh-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .esh-manifest-media,
+  .esh-manifest-copy {
+    grid-column: 1;
   }
 
-  .esh-strip > :nth-child(4) {
-    display: flex;
+  .esh-manifest-media {
+    aspect-ratio: 4 / 5;
   }
 
-  .esh-process {
-    grid-template-columns: 1fr;
-    gap: 40px;
+  .esh-manifest-copy {
+    padding-top: 0;
+  }
+
+  .esh-manifest-detail {
+    width: 66%;
+    margin-top: 32px;
   }
 
   .esh-directory-preview {
     order: -1;
     aspect-ratio: 4 / 3;
   }
-
-  .esh-directory-section,
-  .esh-process-section {
-    padding-block: 64px;
-  }
 }
 
-@media (max-width: 600px) {
-  .esh-hero {
-    height: 86svh;
-    min-height: 520px;
+@media (max-width: 599px) {
+  /* Cards de duas colunas: 12px com menos espaço entre letras, para a
+   * matéria caber em uma ou duas linhas. */
+  .esh-grid > .esv-product-card .esv-card-material {
+    letter-spacing: .06em;
   }
 
-  /* Evita a última palavra sozinha ("VEZ.") na faixa de matéria. */
-  .esh-band-title {
-    font-size: 24px;
-    letter-spacing: .02em;
+  .esh-hero {
+    height: calc(88svh - var(--header-h));
+    min-height: 500px;
+  }
+
+  /* Texto embaixo no celular: o véu sobe do pé da foto. */
+  .esh-hero-content {
+    justify-content: flex-end;
+  }
+
+  .esh-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(12, 16, 14, 0) 30%,
+      rgba(12, 16, 14, .62) 100%
+    );
+  }
+
+  .esh-hero-title {
+    letter-spacing: .05em;
+    word-spacing: .1em;
+  }
+
+  .esh-atelier {
+    padding-inline: 16px;
+  }
+
+  .esh-atelier-scope {
+    font-size: 12px;
+    letter-spacing: .12em;
+    line-height: 1.8;
+  }
+
+  /* CTA numa linha só dentro do cartão estreito. */
+  .esh-atelier .esh-btn-solid {
+    padding-inline: 20px;
+    letter-spacing: .08em;
+    white-space: nowrap;
+  }
+
+  .esh-hero-meta {
+    font-size: 15px;
+  }
+
+  /* Três peças viram duas colunas: a terceira fica para a coleção. */
+  .esh-grid.is-cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 16px;
+  }
+
+  .esh-grid.is-cols-3 > :nth-child(3) {
+    display: none;
+  }
+
+  .esh-grid > .esv-product-card .esv-card-title {
+    font-size: 14px;
+  }
+
+  /* As quatro abas de ambiente cabem em 375px; abaixo disso, rolam. */
+  .esh-shelf-tabs {
+    gap: 16px;
+  }
+
+  .esh-shelf-tabs button {
+    font-size: 12px;
+    letter-spacing: .08em;
+  }
+
+  .esh-shelf-bar .esv-text-link {
+    display: none;
   }
 
   .esh-section-bar {
@@ -735,37 +999,30 @@
     gap: 10px;
   }
 
-  .esh-trio,
-  .esh-strip {
-    grid-template-columns: 1fr;
-  }
-
-  .esh-trio > .esv-product-card .esv-product-media-wrap,
-  .esh-trio > .esv-product-card:last-child:not(:first-child) .esv-product-media-wrap {
-    aspect-ratio: 3 / 2;
-  }
-
-  .esh-split-section {
-    padding-block: 40px;
-  }
-
   .esh-directory-meta {
-    display: none;
+    font-size: 12px;
+    letter-spacing: .08em;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .esh-hero-media img,
-  .esh-band-media img,
+  .esh-shelf-tabs button::after,
+  .esh-grid > .esv-product-card .esv-product-media > img,
   .esh-split-media img,
+  .esh-manifest-media img,
   .esh-directory-preview img,
-  .esh-directory-item {
+  .esh-directory-item,
+  .esh-hero-cta,
+  .esh-btn-solid,
+  :is(.esh-hero-cta, .esh-btn-solid, main .esv-text-link) svg {
     transition: none;
   }
 
   .esh-hero:hover .esh-hero-media img,
-  .esh-band:hover .esh-band-media img,
-  .esh-split:hover .esh-split-media img {
-    transform: scale(1.01);
+  .esh-grid > .esv-product-card:hover .esv-product-media > img,
+  .esh-split:hover .esh-split-media img,
+  .esh-manifest:hover .esh-manifest-media img {
+    transform: none;
   }
 }

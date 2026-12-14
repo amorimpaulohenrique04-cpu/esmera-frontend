@@ -1,11 +1,10 @@
-import {
-  assertFalse,
-  assertStringIncludes,
-} from "@std/assert";
+import { assertFalse, assertStringIncludes } from "@std/assert";
 
 Deno.test("product modal keeps normal opens on the lean detail path", async () => {
   const actions = await Deno.readTextFile("islands/ProductActions.tsx");
-  const linkSync = await Deno.readTextFile("lib/esmera/useProductModalLinkSync.ts");
+  const linkSync = await Deno.readTextFile(
+    "lib/esmera/useProductModalLinkSync.ts",
+  );
   const route = await Deno.readTextFile("routes/api/esmera-product-detail.ts");
 
   assertStringIncludes(

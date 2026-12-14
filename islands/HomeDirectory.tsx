@@ -10,6 +10,8 @@ export interface DirectoryItem {
   text?: string;
   image: string;
   alt: string;
+  /** Texto curto à direita do nome; sem ele, "Ver peças →". */
+  meta?: string;
 }
 
 export interface Props {
@@ -19,8 +21,9 @@ export interface Props {
 }
 
 /**
- * Índice de categorias da home (protótipo, Fase 4): lista numerada à
- * esquerda; passar o mouse ou o foco por um item troca a foto à direita.
+ * Índice da home (protótipo): lista numerada à esquerda; passar o mouse
+ * ou o foco por um item troca a foto à direita. Fase 5: lista as
+ * coleções por pedra, com o número de peças de cada uma.
  * As fotos ficam empilhadas e trocam por opacidade, sem recarregar.
  */
 export default function HomeDirectory({ eyebrow, title, items }: Props) {
@@ -54,8 +57,8 @@ export default function HomeDirectory({ eyebrow, title, items }: Props) {
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span class="esh-directory-name">{item.label}</span>
-                <span class="esh-directory-meta" aria-hidden="true">
-                  Ver peças →
+                <span class="esh-directory-meta">
+                  {item.meta ?? "Ver peças →"}
                 </span>
               </a>
             </li>

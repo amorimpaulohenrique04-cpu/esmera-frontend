@@ -66,17 +66,22 @@ export default function FooterLeadForm() {
   };
 
   return (
-    <form class="esv-footer-form" onSubmit={onSubmit}>
-      <label class="esv-sr-only" for="esv-footer-whatsapp">
-        Seu WhatsApp
+    <>
+      <label
+        class="esv-ft-news-label"
+        id="esv-ft-news-label"
+        for="esv-footer-whatsapp"
+      >
+        Lista privada
       </label>
-      <div class="esv-footer-form-row">
+      <form class="esv-ft-news-form" onSubmit={onSubmit}>
         <input
           id="esv-footer-whatsapp"
+          class="esv-ft-news-input"
           type="tel"
           name="whatsapp"
           inputmode="tel"
-          placeholder="Seu WhatsApp"
+          placeholder="Seu WhatsApp com DDD"
           autocomplete="tel"
           required
           disabled={busy}
@@ -84,18 +89,20 @@ export default function FooterLeadForm() {
           onInput={(event) =>
             setValue((event.target as HTMLInputElement).value)}
         />
-        <button type="submit" disabled={busy}>
-          {busy ? "Enviando..." : "Receber novidades"}
+        <button class="esv-ft-news-submit" type="submit" disabled={busy}>
+          {busy ? "Enviando…" : "Assinar"}
+          {!busy && <span aria-hidden="true">→</span>}
         </button>
-      </div>
-      {feedback && (
-        <p
-          class={`esv-footer-form-feedback esv-footer-form-feedback-${feedback.tone}`}
-          role="status"
-        >
-          {feedback.message}
-        </p>
-      )}
-    </form>
+      </form>
+      <p
+        class={`esv-ft-news-feedback${
+          feedback ? ` is-visible is-${feedback.tone}` : ""
+        }`}
+        role="status"
+        aria-live="polite"
+      >
+        {feedback?.message ?? ""}
+      </p>
+    </>
   );
 }

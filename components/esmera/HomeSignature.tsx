@@ -38,7 +38,10 @@ export default function HomeSignature({
     product.material ? { label: "Matéria", value: product.material } : null,
     dimensions ? { label: "Dimensões", value: dimensions } : null,
     product.edition ? { label: "Edição", value: product.edition } : null,
-    { label: "Disponibilidade", value: availability.label },
+    // Só quando muda algo para quem compra (sob encomenda, indisponível).
+    availability.label !== "Disponível"
+      ? { label: "Disponibilidade", value: availability.label }
+      : null,
   ].filter((item): item is { label: string; value: string } => Boolean(item));
   const cover = product.gallery.find((item) => item.role === "cover");
   const image = cover?.url || product.image;
@@ -70,7 +73,9 @@ export default function HomeSignature({
             <p class="esv-kicker">{eyebrow}</p>
             <h2 id={titleId}>{product.title}</h2>
             {product.subtitle && (
-              <p class="esh-feature-subtitle">{product.subtitle}</p>
+              <p class="esh-feature-subtitle">
+                {product.subtitle.replace(/\bc\/\s*/gi, "com ")}
+              </p>
             )}
             <p>{editorialText}</p>
             <dl class="esh-specs">
@@ -87,6 +92,8 @@ export default function HomeSignature({
               productTitle={product.title}
               product={product}
               compact
+              emphasized
+              arrow="right"
             />
           </div>
         </div>

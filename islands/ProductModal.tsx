@@ -1,21 +1,13 @@
 import type { ModalProductMedia } from "../lib/esmera/productDetail.ts";
-import {
-  optimizePayloadMediaURL,
-  payloadMediaSrcSet,
-} from "../lib/esmera/mediaVariant.ts";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import FramePersonalizationSelector from "../components/esmera/FramePersonalizationSelector.tsx";
-import ProductMediaViewer from "../components/esmera/ProductMediaViewer.tsx";
+import ProductRelated from "../components/esmera/ProductRelated.tsx";
+import ProductStage, {
+  type StageControls,
+} from "../components/esmera/ProductStage.tsx";
+import WishlistButton from "./WishlistButton.tsx";
 import { getAvailabilityMeta } from "../components/esmera/availability.ts";
-import {
-  buildGalleryPlates,
-  cellSizes,
-  type GalleryPlate,
-  mediaIndexForKeys,
-  orderGalleryMedia,
-  plateIndexOfMedia,
-  plateLabel,
-} from "../lib/esmera/gallery.ts";
+import { mediaIndexForKeys, orderGalleryMedia } from "../lib/esmera/gallery.ts";
 import {
   createFramePersonalization,
   type FramePersonalization,
@@ -158,232 +150,42 @@ function formatMeasures(specs: EsmeraObject["physicalSpecs"]): string {
   return "";
 }
 
-/** Situação da peça (do CMS) e como o pedido é finalizado. */
-function AvailabilityNote(
-  { title, class: className }: { title: string; class: string },
-) {
+/** Como o pedido é finalizado; fica sob o botão de compra. */
+function OrderNote() {
   return (
-    <div class={`esv-product-modal-note ${className}`}>
-      <p>{title}</p>
-      <p>O pedido é finalizado pelo WhatsApp, com atendimento da Esméra.</p>
-    </div>
+    <p class="esv-product-modal-note">
+      O pedido é finalizado pelo WhatsApp, com atendimento da Esméra.
+    </p>
   );
 }
 
 function CloseIcon() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
-      <path
-        d="M5 5l14 14M19 5 5 19"
-        fill="none"
-        stroke="currentColor"
-        stroke-linecap="round"
-        stroke-width="1.25"
-      />
-    </svg>
-  );
-}
-
-function ArrowIcon({ direction }: { direction: "previous" | "next" }) {
-  const path = direction === "previous"
-    ? "M19 12H5m6-6-6 6 6 6"
-    : "M5 12h14m-6-6 6 6-6 6";
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
-      <path
-        d={path}
-        fill="none"
-        stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="1.2"
-      />
-    </svg>
-  );
-}
-
-function modalImageSrcSet(image: ProductModalImage): string | undefined {
-  const variants = payloadMediaSrcSet(image.src, 1600);
-  if (variants) return variants;
-  const candidates = [
-    image.width && `${image.src} ${image.width}w`,
-    image.fullWidth && image.fullSrc && image.fullSrc !== image.src &&
-    `${image.fullSrc} ${image.fullWidth}w`,
-  ].filter((candidate): candidate is string => Boolean(candidate));
-  return candidates.length > 1 ? candidates.join(", ") : undefined;
-}
-
-interface GalleryFrameProps {
-  view: "desktop" | "compact";
-  plates: GalleryPlate[];
-  activeIndex: number;
-  images: ProductModalImage[];
-  galleryRef: { current: HTMLDivElement | null };
-  onActiveIndexChange: (index: number) => void;
-  onOpenViewer: (index: number, trigger: HTMLElement) => void;
-}
-
-function GalleryFrame({
-  view,
-  plates,
-  activeIndex,
-  images,
-  galleryRef,
-  onActiveIndexChange,
-  onOpenViewer,
-}: GalleryFrameProps) {
-  const positionLabel = plateLabel(activeIndex, plates.length);
-  const changeSlide = (delta: number) => {
-    onActiveIndexChange(
-      (activeIndex + delta + plates.length) % plates.length,
-    );
-  };
-  const preloadPlate = (index: number) => {
-    if (plates.length === 0 || typeof Image === "undefined") return;
-    const normalizedIndex = (index + plates.length) % plates.length;
-    const plate = plates[normalizedIndex];
-    plate.indices.forEach((imageIndex) => {
-      const image = images[imageIndex];
-      if (!image?.src) return;
-      const preload = new Image();
-      const srcSet = modalImageSrcSet(image);
-      if (srcSet) preload.srcset = srcSet;
-      preload.sizes = cellSizes(plate);
-      preload.src = optimizePayloadMediaURL(image.src, 1200);
-    });
-  };
-  const onGalleryKeyDown = (event: KeyboardEvent) => {
-    if (plates.length < 2) return;
-    let nextIndex: number | null = null;
-    if (event.key === "ArrowLeft") {
-      nextIndex = (activeIndex - 1 + plates.length) % plates.length;
-    } else if (event.key === "ArrowRight") {
-      nextIndex = (activeIndex + 1) % plates.length;
-    } else if (event.key === "Home") {
-      nextIndex = 0;
-    } else if (event.key === "End") {
-      nextIndex = plates.length - 1;
-    }
-    if (nextIndex === null) return;
-    event.preventDefault();
-    onActiveIndexChange(nextIndex);
-  };
-
-  return (
-    <div
-      class={`esv-product-modal-gallery-frame is-${view}`}
-      onKeyDown={onGalleryKeyDown}
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.2"
     >
-      <div ref={galleryRef} class="esv-product-modal-gallery">
-        {plates.map((plate, plateIndex) => {
-          return (
-            <div
-              class={`esv-product-modal-slide ${
-                plate.mount === "mounted"
-                  ? "is-mounted"
-                  : plate.columns === 2
-                  ? "is-pair"
-                  : "is-single"
-              }${plateIndex === activeIndex ? " is-active" : ""}`}
-              data-gallery-index={plateIndex}
-              key={`${plate.mount}-${plate.indices.join("-")}`}
-            >
-              {plate.indices.map((imageIndex) => {
-                const image = images[imageIndex];
-                return (
-                  <button
-                    key={image.src}
-                    class="esv-product-modal-image"
-                    type="button"
-                    aria-label={`Ampliar imagem ${
-                      imageIndex + 1
-                    } de ${images.length}`}
-                    onClick={(event) =>
-                      onOpenViewer(imageIndex, event.currentTarget)}
-                  >
-                    <img
-                      src={optimizePayloadMediaURL(image.src, 1200)}
-                      srcSet={modalImageSrcSet(image)}
-                      sizes={cellSizes(plate)}
-                      alt={image.alt}
-                      width={image.width ?? image.fullWidth}
-                      height={image.height ?? image.fullHeight}
-                      loading={plateIndex === 0 ? "eager" : "lazy"}
-                      {...{
-                        fetchPriority: plateIndex === 0 ? "high" : "auto",
-                      }}
-                      decoding="async"
-                    />
-                    <span aria-hidden="true">Ampliar</span>
-                  </button>
-                );
-              })}
-            </div>
-          );
-        })}
-      </div>
-
-      {view === "desktop" && plates.length > 1 && (
-        <div class="esv-product-modal-gallery-bar">
-          <div class="esv-product-modal-thumbs">
-            {plates.map((plate, plateIndex) => {
-              const image = images[plate.indices[0]];
-              return (
-                <button
-                  type="button"
-                  key={`thumb-${plate.indices.join("-")}`}
-                  class={plateIndex === activeIndex ? "is-active" : ""}
-                  aria-label={`Ver imagem ${
-                    plateIndex + 1
-                  } de ${plates.length}`}
-                  aria-current={plateIndex === activeIndex ? "true" : undefined}
-                  onPointerEnter={() => preloadPlate(plateIndex)}
-                  onClick={() => onActiveIndexChange(plateIndex)}
-                >
-                  <img
-                    src={optimizePayloadMediaURL(image.src, 240)}
-                    alt=""
-                    width={84}
-                    height={56}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </button>
-              );
-            })}
-          </div>
-          <div class="esv-product-modal-gallery-controls">
-            <button
-              type="button"
-              aria-label="Slide anterior da galeria"
-              onPointerEnter={() => preloadPlate(activeIndex - 1)}
-              onClick={() => changeSlide(-1)}
-            >
-              <ArrowIcon direction="previous" />
-            </button>
-            <span aria-live="polite">{positionLabel}</span>
-            <button
-              type="button"
-              aria-label="Próximo slide da galeria"
-              onPointerEnter={() => preloadPlate(activeIndex + 1)}
-              onClick={() => changeSlide(1)}
-            >
-              <ArrowIcon direction="next" />
-            </button>
-          </div>
-        </div>
-      )}
-
-      {plates.length > 1 && (
-        <span
-          class="esv-product-modal-gallery-mobile-counter"
-          aria-hidden="true"
-        >
-          {positionLabel}
-        </span>
-      )}
-    </div>
+      <path d="M18 6 6 18M6 6l12 12" />
+    </svg>
   );
+}
+
+/** "DISPONÍVEL PARA AQUISIÇÃO" → "Disponível para aquisição". */
+function sentenceCase(value: string): string {
+  const lower = value.toLocaleLowerCase("pt-BR");
+  return lower.charAt(0).toLocaleUpperCase("pt-BR") + lower.slice(1);
+}
+
+/** Teclas da vitrine não disparam enquanto a pessoa digita num campo. */
+function isEditableTarget(target: EventTarget | null): boolean {
+  return target instanceof HTMLElement &&
+    (target.isContentEditable ||
+      ["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName));
 }
 
 export default function ProductModal() {
@@ -404,19 +206,20 @@ export default function ProductModal() {
     false,
   );
   const [quantity, setQuantity] = useState(1);
-  const [activeDesktopIndex, setActiveDesktopIndex] = useState(0);
-  const [activeCompactIndex, setActiveCompactIndex] = useState(0);
-  const [zoomIndex, setZoomIndex] = useState<number | null>(null);
-  const zoomIndexRef = useRef<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [fullscreen, setFullscreen] = useState(false);
+  const stageRef = useRef<StageControls | null>(null);
   const modalRef = useRef<HTMLElement>(null);
-  const desktopGalleryRef = useRef<HTMLDivElement>(null);
-  const compactGalleryRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
-  const viewerTriggerRef = useRef<HTMLElement | null>(null);
   const phaseRef = useRef<ModalPhase>("unmounted");
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const afterCloseRef = useRef<(() => void) | null>(null);
   const handoffRef = useRef(false);
+
+  const activeIndexRef = useRef(0);
+  activeIndexRef.current = activeIndex;
+  const fullscreenRef = useRef(false);
+  fullscreenRef.current = fullscreen;
 
   const updatePhase = (next: ModalPhase) => {
     phaseRef.current = next;
@@ -427,14 +230,6 @@ export default function ProductModal() {
     () => product ? getProductModalImages(product) : [],
     [product],
   );
-  const desktopPlates = useMemo(
-    () => buildGalleryPlates(images, "editorial"),
-    [images],
-  );
-  const compactPlates = useMemo(
-    () => buildGalleryPlates(images, "compact"),
-    [images],
-  );
   const facts = useMemo(
     () => product ? getProductFacts(product) : [],
     [product],
@@ -443,21 +238,6 @@ export default function ProductModal() {
     () => product?.variants.filter((variant) => !variant.disabled) ?? [],
     [product],
   );
-
-  const updateZoomIndex = (next: number | null) => {
-    zoomIndexRef.current = next;
-    setZoomIndex(next);
-  };
-
-  const openViewer = (index: number, trigger: HTMLElement) => {
-    viewerTriggerRef.current = trigger;
-    updateZoomIndex(index);
-  };
-
-  const closeViewer = () => {
-    updateZoomIndex(null);
-    globalThis.setTimeout(() => viewerTriggerRef.current?.focus(), 0);
-  };
 
   const chooseVariant = (next: EsmeraVariant | undefined) => {
     setSelectedVariant(next);
@@ -469,28 +249,7 @@ export default function ProductModal() {
     setPersonalizationAttempted(false);
     if (!next || next.mediaKeys.length === 0) return;
     const mediaIndex = mediaIndexForKeys(images, next.mediaKeys);
-    if (mediaIndex < 0) return;
-
-    const desktopIndex = plateIndexOfMedia(desktopPlates, mediaIndex);
-    if (desktopIndex >= 0) setActiveDesktopIndex(desktopIndex);
-
-    const compactIndex = plateIndexOfMedia(compactPlates, mediaIndex);
-    if (compactIndex < 0) return;
-    setActiveCompactIndex(compactIndex);
-
-    if (
-      typeof globalThis.matchMedia === "function" &&
-      globalThis.matchMedia("(max-width: 767px)").matches
-    ) {
-      requestAnimationFrame(() => {
-        const gallery = compactGalleryRef.current;
-        if (!gallery) return;
-        gallery.scrollTo({
-          left: compactIndex * gallery.clientWidth,
-          behavior: "smooth",
-        });
-      });
-    }
+    if (mediaIndex >= 0) setActiveIndex(mediaIndex);
   };
 
   const finalizeClose = () => {
@@ -499,7 +258,7 @@ export default function ProductModal() {
       globalThis.clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
     }
-    updateZoomIndex(null);
+    setFullscreen(false);
     updatePhase("unmounted");
     setProduct(null);
     setPersonalization(null);
@@ -516,7 +275,7 @@ export default function ProductModal() {
       phaseRef.current === "closing" ||
       phaseRef.current === "unmounted"
     ) return;
-    updateZoomIndex(null);
+    stageRef.current?.reset();
     afterCloseRef.current = afterClose ?? null;
     updatePhase("closing");
     closeTimerRef.current = globalThis.setTimeout(
@@ -564,8 +323,8 @@ export default function ProductModal() {
 
   const selectProduct = (next: EsmeraObject) => {
     completeProduct(next);
-    setActiveDesktopIndex(0);
-    setActiveCompactIndex(0);
+    setActiveIndex(0);
+    setFullscreen(false);
     setProduct(next);
     const initialVariant = next.variants.find((variant) => !variant.disabled);
     setSelectedVariant(initialVariant);
@@ -577,11 +336,12 @@ export default function ProductModal() {
     setPersonalizationAttempted(false);
     setRecommendations([]);
     setRecommendationState("loading");
-    updateZoomIndex(null);
     requestAnimationFrame(() => {
       modalRef.current?.scrollTo({ top: 0, left: 0, behavior: "auto" });
-      desktopGalleryRef.current?.scrollTo({ left: 0, behavior: "auto" });
-      compactGalleryRef.current?.scrollTo({ left: 0, behavior: "auto" });
+      modalRef.current?.querySelector(".esv-product-modal-body")?.scrollTo({
+        top: 0,
+        behavior: "auto",
+      });
     });
   };
 
@@ -598,7 +358,6 @@ export default function ProductModal() {
         afterCloseRef.current = null;
         triggerRef.current = detail.trigger ?? null;
         handoffRef.current = Boolean(detail.handoff);
-        viewerTriggerRef.current = null;
         selectProduct(detail.product!);
         updatePhase("opening");
       });
@@ -715,60 +474,59 @@ export default function ProductModal() {
   }, [isMounted, product?.id, product?.category]);
 
   useEffect(() => {
-    if (!product || images.length < 2) return;
-    const gallery = compactGalleryRef.current;
-    if (!gallery || typeof globalThis.matchMedia !== "function") return;
-    if (typeof IntersectionObserver === "undefined") return;
-
-    const mediaQuery = globalThis.matchMedia("(max-width: 767px)");
-    let observer: IntersectionObserver | null = null;
-
-    const connect = () => {
-      observer?.disconnect();
-      observer = null;
-      if (!mediaQuery.matches) return;
-
-      observer = new IntersectionObserver(
-        (entries) => {
-          const visible = entries
-            .filter((entry) =>
-              entry.isIntersecting && entry.intersectionRatio >= 0.65
-            )
-            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-          if (!(visible?.target instanceof HTMLElement)) return;
-          const nextIndex = Number(visible.target.dataset.galleryIndex);
-          if (Number.isInteger(nextIndex)) setActiveCompactIndex(nextIndex);
-        },
-        { root: gallery, threshold: [0.65, 0.85] },
-      );
-
-      gallery.querySelectorAll<HTMLElement>("[data-gallery-index]").forEach(
-        (element) => observer?.observe(element),
-      );
-    };
-
-    connect();
-    mediaQuery.addEventListener("change", connect);
-    return () => {
-      observer?.disconnect();
-      mediaQuery.removeEventListener("change", connect);
-    };
-  }, [product, images.length, phase]);
-
-  useEffect(() => {
     if (!product || images.length === 0 || phase === "closing") return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (zoomIndexRef.current !== null) return;
       const dialog = modalRef.current;
       if (!dialog) return;
 
+      // Esc desfaz um passo por vez: zoom, tela cheia e, por fim, o modal.
       if (event.key === "Escape") {
         event.preventDefault();
         event.stopPropagation();
         event.stopImmediatePropagation();
-        closeModal();
+        if (stageRef.current?.isZoomed()) stageRef.current.reset();
+        else if (fullscreenRef.current) setFullscreen(false);
+        else closeModal();
         return;
+      }
+
+      const typing = isEditableTarget(event.target);
+      const plain = !event.altKey && !event.ctrlKey && !event.metaKey;
+      if (!typing && plain && images.length > 1) {
+        let nextIndex: number | null = null;
+        if (event.key === "ArrowLeft") {
+          nextIndex = (activeIndexRef.current - 1 + images.length) %
+            images.length;
+        } else if (event.key === "ArrowRight") {
+          nextIndex = (activeIndexRef.current + 1) % images.length;
+        } else if (event.key === "Home") {
+          nextIndex = 0;
+        } else if (event.key === "End") {
+          nextIndex = images.length - 1;
+        }
+        if (nextIndex !== null) {
+          event.preventDefault();
+          setActiveIndex(nextIndex);
+          return;
+        }
+      }
+      if (!typing && plain) {
+        if (event.key === "+" || event.key === "=") {
+          event.preventDefault();
+          stageRef.current?.zoomBy(0.5);
+          return;
+        }
+        if (event.key === "-") {
+          event.preventDefault();
+          stageRef.current?.zoomBy(-0.5);
+          return;
+        }
+        if (event.key.toLowerCase() === "f") {
+          event.preventDefault();
+          setFullscreen((value) => !value);
+          return;
+        }
       }
 
       if (event.key !== "Tab") return;
@@ -814,6 +572,12 @@ export default function ProductModal() {
 
   const measures = formatMeasures(product.physicalSpecs);
   const material = normalized(product.material);
+  // A matéria sobe para a linha acima do nome; a ficha não a repete.
+  const specFacts = material
+    ? facts.filter((fact) => fact.label !== "Material")
+    : facts;
+  const showRelated = recommendationState === "loading" ||
+    recommendationState === "ready";
 
   const addToCart = () => {
     if (personalizationRequired && personalizationError) {
@@ -846,262 +610,205 @@ export default function ProductModal() {
   };
 
   return (
-    <>
-      <div
-        class="esv-product-modal-backdrop"
-        data-phase={phase}
-        role="presentation"
-        onClick={() => closeModal()}
+    <div
+      class="esv-product-modal-backdrop"
+      data-phase={phase}
+      role="presentation"
+    >
+      <article
+        ref={modalRef}
+        class={`esv-product-modal${fullscreen ? " is-fullscreen" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="esv-product-modal-title"
+        onTransitionEnd={(event) => {
+          if (
+            event.target === event.currentTarget &&
+            event.propertyName === "opacity"
+          ) finalizeClose();
+        }}
       >
-        <article
-          ref={modalRef}
-          class="esv-product-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="esv-product-modal-title"
-          onClick={(event) => event.stopPropagation()}
-          onTransitionEnd={(event) => {
-            if (
-              event.target === event.currentTarget &&
-              event.propertyName === "opacity"
-            ) finalizeClose();
-          }}
+        <ProductStage
+          images={images}
+          activeIndex={activeIndex}
+          fullscreen={fullscreen}
+          onIndexChange={setActiveIndex}
+          onFullscreenChange={setFullscreen}
+          controls={stageRef}
+        />
+
+        <aside
+          class="esv-product-modal-buybox"
+          aria-hidden={fullscreen ? "true" : undefined}
+          inert={fullscreen || undefined}
         >
-          <button
-            class="esv-product-modal-close"
-            type="button"
-            aria-label="Fechar detalhes da peça"
-            onClick={() => closeModal()}
-            data-autofocus="true"
-          >
-            <span>Fechar</span>
-            <CloseIcon />
-          </button>
+          <div class="esv-product-modal-top">
+            {/* Sem matéria, a linha fica vazia e o "fechar" não sai do lugar. */}
+            <p
+              class="esv-product-modal-material"
+              aria-hidden={material ? undefined : "true"}
+            >
+              {material}
+            </p>
+            <button
+              class="esv-product-modal-close"
+              type="button"
+              aria-label="Fechar detalhes da peça"
+              onClick={() => closeModal()}
+              data-autofocus="true"
+            >
+              <CloseIcon />
+            </button>
+          </div>
 
-          <GalleryFrame
-            view="desktop"
-            plates={desktopPlates}
-            activeIndex={activeDesktopIndex}
-            images={images}
-            galleryRef={desktopGalleryRef}
-            onActiveIndexChange={setActiveDesktopIndex}
-            onOpenViewer={openViewer}
-          />
-          <GalleryFrame
-            view="compact"
-            plates={compactPlates}
-            activeIndex={activeCompactIndex}
-            images={images}
-            galleryRef={compactGalleryRef}
-            onActiveIndexChange={setActiveCompactIndex}
-            onOpenViewer={openViewer}
-          />
-
-          <div class="esv-product-modal-buybox">
-            <div class="esv-product-modal-buybox-scroll">
-              <div class="esv-product-modal-heading">
-                {/* Sem matéria, a linha fica vazia: o título não sobe até o "Fechar". */}
-                <p
-                  class="esv-product-modal-material"
-                  aria-hidden={material ? undefined : "true"}
-                >
-                  {material}
-                </p>
-                <h2 id="esv-product-modal-title">{product.title}</h2>
-                {product.subtitle && (
-                  <p class="esv-product-modal-subtitle">{product.subtitle}</p>
-                )}
-                <div class="esv-product-modal-pricing">
-                  {activePrice && (
-                    <strong class="esv-product-modal-price">
-                      {activePrice}
-                    </strong>
-                  )}
-                  {installment && (
-                    <p class="esv-product-modal-installment">
-                      {installment.prefix}
-                      <strong>{installment.emphasis}</strong>
-                      {installment.suffix}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div class="esv-product-modal-sections">
-                {product.description && (
-                  <details class="esv-product-modal-section" open>
-                    <summary>Descrição</summary>
-                    <p class="esv-product-modal-description">
-                      {product.description}
-                    </p>
-                  </details>
-                )}
-                {(facts.length > 0 || measures) && (
-                  <details class="esv-product-modal-section">
-                    <summary>Detalhes</summary>
-                    <dl class="esv-product-modal-facts">
-                      {facts.map((fact) => (
-                        <div key={fact.label}>
-                          <dt>{fact.label}</dt>
-                          <dd>{fact.value}</dd>
-                        </div>
-                      ))}
-                      {measures && (
-                        <div>
-                          <dt>Medidas</dt>
-                          <dd>{measures}</dd>
-                        </div>
-                      )}
-                    </dl>
-                  </details>
-                )}
-              </div>
-
-              {availableVariants.length > 0 && !personalizationRequired && (
-                <label class="esv-product-modal-variant">
-                  <span>Variação</span>
-                  <select
-                    value={selectedVariant?.sku}
-                    onChange={(event) =>
-                      chooseVariant(
-                        availableVariants.find((variant) =>
-                          variant.sku === event.currentTarget.value
-                        ),
-                      )}
-                  >
-                    {availableVariants.map((variant) => (
-                      <option key={variant.sku} value={variant.sku}>
-                        {variant.label} — {variant.formattedPrice}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              )}
-
-              {personalizationRequired && personalization && (
-                <FramePersonalizationSelector
-                  product={product}
-                  variant={selectedVariant}
-                  value={personalization}
-                  onVariantChange={chooseVariant}
-                  onChange={(next) => {
-                    setPersonalization(next);
-                    setPersonalizationAttempted(false);
-                  }}
-                  error={personalizationAttempted ? personalizationError : null}
+          <div class="esv-product-modal-body">
+            <div class="esv-product-modal-title-row">
+              <h2 id="esv-product-modal-title">{product.title}</h2>
+              <span class="esv-product-modal-fav">
+                <WishlistButton
+                  productId={product.id}
+                  productTitle={product.title}
+                  productImage={product.image}
+                  productPrice={product.isInquiry
+                    ? "Sob consulta"
+                    : product.formattedPrice}
                 />
+              </span>
+            </div>
+            {product.subtitle && (
+              <p class="esv-product-modal-subtitle">{product.subtitle}</p>
+            )}
+
+            <div class="esv-product-modal-pricing">
+              {activePrice && (
+                <strong class="esv-product-modal-price">{activePrice}</strong>
               )}
-
-              <AvailabilityNote
-                class="is-compact"
-                title={availability.compactLabel}
-              />
-
-              {(recommendationState === "loading" ||
-                recommendationState === "ready") && (
-                <section
-                  class="esv-product-modal-recommendations"
-                  aria-busy={recommendationState === "loading"}
-                >
-                  <h3>VOCÊ TAMBÉM VAI GOSTAR</h3>
-                  <div class="esv-product-modal-related-grid">
-                    {recommendationState === "loading"
-                      ? Array.from({ length: 4 }, (_, index) => (
-                        <div
-                          class="esv-product-modal-related-skeleton"
-                          aria-hidden="true"
-                          key={index}
-                        >
-                          <span />
-                          <i />
-                          <i />
-                        </div>
-                      ))
-                      : recommendations.map((item) => (
-                        <button
-                          class="esv-product-modal-related-card"
-                          type="button"
-                          key={item.id}
-                          onClick={() => selectProduct(item)}
-                        >
-                          <span class="esv-product-modal-related-media">
-                            <img
-                              src={optimizePayloadMediaURL(item.image, 480)}
-                              alt={item.alt}
-                              width="360"
-                              height="450"
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          </span>
-                          <strong>{item.title}</strong>
-                          <small>{item.formattedPrice}</small>
-                        </button>
-                      ))}
-                  </div>
-                </section>
+              {installment && (
+                <p class="esv-product-modal-installment">
+                  {installment.prefix}
+                  <strong>{installment.emphasis}</strong>
+                  {installment.suffix}
+                </p>
               )}
             </div>
 
-            <div class="esv-product-modal-buybox-footer">
-              <div class="esv-product-modal-actions">
-                <div
-                  class="esv-product-modal-quantity"
-                  role="group"
-                  aria-label="Quantidade"
+            {product.description && (
+              <p class="esv-product-modal-description">
+                {product.description}
+              </p>
+            )}
+
+            {availableVariants.length > 0 && !personalizationRequired && (
+              <label class="esv-product-modal-variant">
+                <span>Variação</span>
+                <select
+                  value={selectedVariant?.sku}
+                  onChange={(event) =>
+                    chooseVariant(
+                      availableVariants.find((variant) =>
+                        variant.sku === event.currentTarget.value
+                      ),
+                    )}
                 >
-                  <button
-                    type="button"
-                    aria-label="Diminuir quantidade"
-                    disabled={quantity <= 1}
-                    onClick={() =>
-                      setQuantity((value) => Math.max(1, value - 1))}
-                  >
-                    −
-                  </button>
-                  <output aria-live="polite">{quantity}</output>
-                  <button
-                    type="button"
-                    aria-label="Aumentar quantidade"
-                    disabled={quantity >= MAX_QUANTITY}
-                    onClick={() =>
-                      setQuantity((value) => Math.min(MAX_QUANTITY, value + 1))}
-                  >
-                    +
-                  </button>
+                  {availableVariants.map((variant) => (
+                    <option key={variant.sku} value={variant.sku}>
+                      {variant.label} — {variant.formattedPrice}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+
+            {personalizationRequired && personalization && (
+              <FramePersonalizationSelector
+                product={product}
+                variant={selectedVariant}
+                value={personalization}
+                onVariantChange={chooseVariant}
+                onChange={(next) => {
+                  setPersonalization(next);
+                  setPersonalizationAttempted(false);
+                }}
+                error={personalizationAttempted ? personalizationError : null}
+              />
+            )}
+
+            <dl class="esv-product-modal-facts">
+              {specFacts.map((fact) => (
+                <div key={fact.label}>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
                 </div>
-                <button
-                  class="esv-product-modal-add"
-                  type="button"
-                  onClick={addToCart}
-                  aria-invalid={personalizationAttempted &&
-                    Boolean(personalizationError)}
+              ))}
+              {measures && (
+                <div>
+                  <dt>Medidas</dt>
+                  <dd>{measures}</dd>
+                </div>
+              )}
+              <div>
+                <dt>Disponibilidade</dt>
+                <dd
+                  class={`esv-product-modal-availability${
+                    product.availability === "archive" ? " is-archive" : ""
+                  }`}
                 >
-                  <span>
-                    {personalizationRequired
-                      ? "Adicionar personalizado"
-                      : "Adicionar ao carrinho"}
-                  </span>
+                  {sentenceCase(availability.compactLabel)}
+                </dd>
+              </div>
+            </dl>
+
+            {showRelated && (
+              <ProductRelated
+                loading={recommendationState === "loading"}
+                items={recommendations}
+                onSelect={selectProduct}
+              />
+            )}
+          </div>
+
+          <footer class="esv-product-modal-buybox-footer">
+            <div class="esv-product-modal-actions">
+              <div
+                class="esv-product-modal-quantity"
+                role="group"
+                aria-label="Quantidade"
+              >
+                <button
+                  type="button"
+                  aria-label="Diminuir quantidade"
+                  disabled={quantity <= 1}
+                  onClick={() => setQuantity((value) => Math.max(1, value - 1))}
+                >
+                  −
+                </button>
+                <output aria-live="polite">{quantity}</output>
+                <button
+                  type="button"
+                  aria-label="Aumentar quantidade"
+                  disabled={quantity >= MAX_QUANTITY}
+                  onClick={() =>
+                    setQuantity((value) => Math.min(MAX_QUANTITY, value + 1))}
+                >
+                  +
                 </button>
               </div>
-              <AvailabilityNote
-                class="is-wide"
-                title={availability.compactLabel}
-              />
+              <button
+                class="esv-product-modal-add"
+                type="button"
+                onClick={addToCart}
+                aria-invalid={personalizationAttempted &&
+                  Boolean(personalizationError)}
+              >
+                {personalizationRequired
+                  ? "Adicionar personalizado"
+                  : "Adicionar ao carrinho"}
+              </button>
             </div>
-          </div>
-        </article>
-      </div>
-
-      {zoomIndex !== null && images[zoomIndex] && (
-        <ProductMediaViewer
-          images={images}
-          index={zoomIndex}
-          title={product.title}
-          onIndexChange={updateZoomIndex}
-          onClose={closeViewer}
-        />
-      )}
-    </>
+            <OrderNote />
+          </footer>
+        </aside>
+      </article>
+    </div>
   );
 }

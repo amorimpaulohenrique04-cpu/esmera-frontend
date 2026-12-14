@@ -1,6 +1,10 @@
 import { Fragment } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import ObjectCard from "../components/esmera/ObjectCard.tsx";
+import CollectionProductCard from "../components/esmera/CollectionProductCard.tsx";
+import QuickBuyPanel, {
+  type QuickBuyRequest,
+} from "../components/esmera/QuickBuyPanel.tsx";
+import { loadFullProduct } from "../lib/esmera/fullProduct.ts";
 import { collectionPageHref } from "../lib/esmera/collectionPagination.ts";
 import { CATALOG_MEDIA_REVISION } from "../lib/esmera/catalogMediaRevision.ts";
 import type { CatalogFilter, CollectionSort } from "../lib/payload/catalog.ts";
@@ -237,6 +241,24 @@ function countLabel(total: number): string {
 const SHOW_ALL_UP_TO = 30;
 
 export default function CollectionExplorer(props: CollectionExplorerProps) {
+  const [quick, setQuick] = useState<QuickBuyRequest | null>(null);
+  const quickId = useRef(0);
+  const openQuick = async (
+    product: StorefrontProductV2,
+    origin: HTMLElement,
+  ) => {
+    const id = ++quickId.current;
+    const full = await loadFullProduct(product.slug);
+    if (id !== quickId.current || !origin.isConnected) return;
+    if (full) setQuick({ product: full, origin, id });
+    else {globalThis.dispatchEvent(
+        new CustomEvent("esmera:favorites-toast", {
+          detail: {
+            text: "Não foi possível carregar a peça. Tente novamente.",
+          },
+        }),
+      );}
+  };
   const [items, setItems] = useState(props.initialItems);
   const [totalDocs, setTotalDocs] = useState(props.initialTotalDocs);
   const [page, setPage] = useState(props.initialPage);
@@ -394,7 +416,10 @@ export default function CollectionExplorer(props: CollectionExplorerProps) {
       if (append) {
         setItems((current) => {
           const seen = new Set(current.map((item) => item.id));
-          return [...current, ...data.items.filter((item) => !seen.has(item.id))];
+          return [
+            ...current,
+            ...data.items.filter((item) => !seen.has(item.id)),
+          ];
         });
       } else {
         setItems(data.items);
@@ -409,7 +434,9 @@ export default function CollectionExplorer(props: CollectionExplorerProps) {
         globalThis.history.replaceState(
           globalThis.history.state,
           "",
-          `${globalThis.location.pathname}${serialized ? `?${serialized}` : ""}`,
+          `${globalThis.location.pathname}${
+            serialized ? `?${serialized}` : ""
+          }`,
         );
       }
     } catch {
@@ -439,7 +466,8 @@ export default function CollectionExplorer(props: CollectionExplorerProps) {
     const list = optionsRef.current;
     const current = list?.querySelector<HTMLElement>("[aria-current='page']");
     if (!list || !current) return;
-    const overflow = current.offsetLeft + current.offsetWidth - list.clientWidth;
+    const overflow = current.offsetLeft + current.offsetWidth -
+      list.clientWidth;
     if (overflow > 0) list.scrollLeft = overflow + 64;
   }, []);
 
@@ -556,363 +584,404 @@ export default function CollectionExplorer(props: CollectionExplorerProps) {
     ));
 
   return (
-    <div class="esv-collection-v2" aria-busy={loading ? "true" : "false"}>
-      <div class="esv-collection-bar">
-        <div
-          class={`esv-collection-bar-line${props.subnav ? " has-subnav" : ""}`}
-        >
-          {props.subnav && (
-            <nav
-              class="esv-collection-bar-options"
-              aria-label={`Categorias de ${props.subnav.label}`}
-            >
-              <ul ref={optionsRef}>
-                {props.subnav.links.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      aria-current={link.current ? "page" : undefined}
-                    >
-                      <span class="esv-collection-bar-mark" aria-hidden="true" />
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )}
+    <>
+      <div class="esv-collection-v2" aria-busy={loading ? "true" : "false"}>
+        <div class="esv-collection-bar">
+          <div
+            class={`esv-collection-bar-line${
+              props.subnav ? " has-subnav" : ""
+            }`}
+          >
+            {props.subnav && (
+              <nav
+                class="esv-collection-bar-options"
+                aria-label={`Categorias de ${props.subnav.label}`}
+              >
+                <ul ref={optionsRef}>
+                  {props.subnav.links.map((link) => (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        aria-current={link.current ? "page" : undefined}
+                      >
+                        <span
+                          class="esv-collection-bar-mark"
+                          aria-hidden="true"
+                        />
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
 
-          <div class="esv-collection-bar-tools">
-            <p class="esv-collection-bar-count" aria-live="polite">
-              {countLabel(totalDocs)}
-            </p>
-            <button
-              ref={filterTriggerRef}
-              class="esv-collection-bar-action"
-              type="button"
-              aria-haspopup="dialog"
-              aria-expanded={filtersOpen}
-              aria-controls="esv-collection-filters"
-              onClick={() => setFiltersOpen((value) => !value)}
-            >
-              Filtrar{refinementCount > 0 ? ` (${refinementCount})` : ""}
-              <span class="esv-collection-bar-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="esv-collection-bar-sort">
-              <FacetSelect
-                id="esv-sort"
-                ariaLabel="Ordenar coleção"
-                triggerLabel={sort === "editorial"
-                  ? "Ordenar"
-                  : `Ordenar: ${
-                    sortOptions.find(([value]) => value === sort)?.[1] ?? ""
-                  }`}
-                value={sort}
-                options={sortOptions}
-                onChange={(value) => setSort(value as CollectionSort)}
-              />
-            </div>
+            <div class="esv-collection-bar-tools">
+              <p class="esv-collection-bar-count" aria-live="polite">
+                {countLabel(totalDocs)}
+              </p>
+              <button
+                ref={filterTriggerRef}
+                class="esv-collection-bar-action"
+                type="button"
+                aria-haspopup="dialog"
+                aria-expanded={filtersOpen}
+                aria-controls="esv-collection-filters"
+                onClick={() => setFiltersOpen((value) => !value)}
+              >
+                Filtrar{refinementCount > 0 ? ` (${refinementCount})` : ""}
+                <span class="esv-collection-bar-plus" aria-hidden="true">
+                  +
+                </span>
+              </button>
+              <div class="esv-collection-bar-sort">
+                <FacetSelect
+                  id="esv-sort"
+                  ariaLabel="Ordenar coleção"
+                  triggerLabel={sort === "editorial"
+                    ? "Ordenar"
+                    : `Ordenar: ${
+                      sortOptions.find(([value]) => value === sort)?.[1] ?? ""
+                    }`}
+                  value={sort}
+                  options={sortOptions}
+                  onChange={(value) => setSort(value as CollectionSort)}
+                />
+              </div>
 
-            <div
-              class={`esv-collection-bar-search${searchOpen ? " is-open" : ""}`}
-              role="search"
-            >
-              {searchOpen && (
-                <input
-                  ref={searchInputRef}
-                  type="search"
-                  value={qInput}
-                  placeholder="Buscar nesta coleção"
-                  aria-label="Buscar nesta coleção"
-                  autocomplete="off"
-                  onInput={(event) => setQInput(event.currentTarget.value)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Escape") {
+              <div
+                class={`esv-collection-bar-search${
+                  searchOpen ? " is-open" : ""
+                }`}
+                role="search"
+              >
+                {searchOpen && (
+                  <input
+                    ref={searchInputRef}
+                    type="search"
+                    value={qInput}
+                    placeholder="Buscar nesta coleção"
+                    aria-label="Buscar nesta coleção"
+                    autocomplete="off"
+                    onInput={(event) => setQInput(event.currentTarget.value)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Escape") {
+                        setQInput("");
+                        setQ("");
+                        setSearchOpen(false);
+                      }
+                    }}
+                  />
+                )}
+                <button
+                  type="button"
+                  class="esv-collection-bar-search-toggle"
+                  aria-label={searchOpen
+                    ? "Fechar busca"
+                    : "Buscar nesta coleção"}
+                  aria-expanded={searchOpen}
+                  onClick={() => {
+                    if (searchOpen) {
                       setQInput("");
                       setQ("");
-                      setSearchOpen(false);
                     }
+                    setSearchOpen((open) => !open);
                   }}
-                />
-              )}
+                >
+                  {searchOpen ? "Fechar" : "Buscar"}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {activeFilters.length > 0 && (
+            <div
+              class="esv-collection-bar-chips"
+              aria-label="Filtros aplicados"
+            >
+              {renderActiveChips()}
               <button
                 type="button"
-                class="esv-collection-bar-search-toggle"
-                aria-label={searchOpen ? "Fechar busca" : "Buscar nesta coleção"}
-                aria-expanded={searchOpen}
-                onClick={() => {
-                  if (searchOpen) {
-                    setQInput("");
-                    setQ("");
-                  }
-                  setSearchOpen((open) => !open);
-                }}
+                class="esv-collection-bar-clear"
+                onClick={clearAllFilters}
               >
-                {searchOpen ? "Fechar" : "Buscar"}
+                Limpar tudo
               </button>
             </div>
-          </div>
+          )}
         </div>
 
-        {activeFilters.length > 0 && (
-          <div class="esv-collection-bar-chips" aria-label="Filtros aplicados">
-            {renderActiveChips()}
+        {filterPhase !== "closed" && (
+          <button
+            type="button"
+            class={`esv-collection-drawer-backdrop is-${filterPhase}`}
+            aria-label="Fechar filtros"
+            tabIndex={-1}
+            onClick={() => setFiltersOpen(false)}
+          />
+        )}
+
+        <div
+          ref={drawerRef}
+          id="esv-collection-filters"
+          class={`esv-collection-drawer is-${filterPhase}`}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="esv-collection-filters-title"
+          hidden={filterPhase === "closed"}
+          onTransitionEnd={(event) => {
+            if (
+              filterPhase === "closing" &&
+              event.currentTarget === event.target &&
+              event.propertyName === "transform"
+            ) finalizeFilterClose();
+          }}
+        >
+          <div class="esv-collection-drawer-head">
+            <h2 id="esv-collection-filters-title">Filtrar</h2>
             <button
+              class="esv-collection-drawer-close"
               type="button"
-              class="esv-collection-bar-clear"
-              onClick={clearAllFilters}
+              aria-label="Fechar filtros"
+              onClick={() => setFiltersOpen(false)}
             >
-              Limpar tudo
+              Fechar <span aria-hidden="true">×</span>
             </button>
           </div>
-        )}
-      </div>
 
-      {filterPhase !== "closed" && (
-        <button
-          type="button"
-          class={`esv-collection-drawer-backdrop is-${filterPhase}`}
-          aria-label="Fechar filtros"
-          tabIndex={-1}
-          onClick={() => setFiltersOpen(false)}
-        />
-      )}
-
-      <div
-        ref={drawerRef}
-        id="esv-collection-filters"
-        class={`esv-collection-drawer is-${filterPhase}`}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="esv-collection-filters-title"
-        hidden={filterPhase === "closed"}
-        onTransitionEnd={(event) => {
-          if (
-            filterPhase === "closing" &&
-            event.currentTarget === event.target &&
-            event.propertyName === "transform"
-          ) finalizeFilterClose();
-        }}
-      >
-        <div class="esv-collection-drawer-head">
-          <h2 id="esv-collection-filters-title">Filtrar</h2>
-          <button
-            class="esv-collection-drawer-close"
-            type="button"
-            aria-label="Fechar filtros"
-            onClick={() => setFiltersOpen(false)}
-          >
-            Fechar <span aria-hidden="true">×</span>
-          </button>
-        </div>
-
-        <div class="esv-collection-drawer-fields">
-          {props.visibleFilters.includes("category") &&
-            props.categories.length > 0 && (
-            <div class="esv-collection-drawer-field">
-              <span class="esv-collection-drawer-legend">Categoria</span>
-              <div
-                class="esv-collection-drawer-options is-single"
-                role="group"
-                aria-label="Filtrar por categoria"
-              >
-                {[["", "Todas"] as const, ...props.categories.map((item) =>
-                  [item.slug, item.title] as const
-                )].map(([value, label]) => {
-                  const selected = category === value;
-                  return (
-                    <button
-                      type="button"
-                      key={value || "all"}
-                      class={selected ? "is-selected" : ""}
-                      aria-pressed={selected}
-                      onClick={() => setCategory(value)}
-                    >
-                      <span class="esv-collection-drawer-mark" aria-hidden="true" />
-                      <span class="esv-collection-drawer-label">{label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {props.visibleFilters.includes("material") &&
-            props.materials.length > 0 && (
-            <div class="esv-collection-drawer-field">
-              <span class="esv-collection-drawer-legend">Matéria</span>
-              <div
-                class="esv-collection-drawer-options"
-                role="group"
-                aria-label="Filtrar por matéria"
-              >
-                {props.materials.map((item) => {
-                  const selected = materials.includes(item.value);
-                  return (
-                    <button
-                      type="button"
-                      key={item.value}
-                      class={selected ? "is-selected" : ""}
-                      aria-pressed={selected}
-                      aria-label={`${item.label}, ${countLabel(item.count)}`}
-                      onClick={() => toggleMaterial(item.value)}
-                    >
-                      <span class="esv-collection-drawer-mark" aria-hidden="true" />
-                      <span class="esv-collection-drawer-label">{item.label}</span>
-                      <span class="esv-collection-drawer-count" aria-hidden="true">
-                        {item.count}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {props.visibleFilters.includes("availability") && (
-            <div class="esv-collection-drawer-field">
-              <span class="esv-collection-drawer-legend">Disponibilidade</span>
-              <div
-                class="esv-collection-drawer-options is-single"
-                role="group"
-                aria-label="Filtrar por disponibilidade"
-              >
-                {availabilityOptions.map(([value, label]) => {
-                  const selected = availability === value;
-                  return (
-                    <button
-                      type="button"
-                      key={value}
-                      class={selected ? "is-selected" : ""}
-                      aria-pressed={selected}
-                      onClick={() => setAvailability(selected ? "" : value)}
-                    >
-                      <span class="esv-collection-drawer-mark" aria-hidden="true" />
-                      <span class="esv-collection-drawer-label">{label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-        </div>
-
-        <div class="esv-collection-drawer-actions">
-          <button
-            type="button"
-            class="esv-collection-drawer-reset"
-            disabled={refinementCount === 0}
-            onClick={clearRefinements}
-          >
-            Limpar
-          </button>
-          <button
-            class="esv-collection-drawer-apply"
-            type="button"
-            onClick={() => setFiltersOpen(false)}
-          >
-            Ver {countLabel(totalDocs)}
-          </button>
-        </div>
-      </div>
-
-      {error && (
-        <div class="esv-collection-v2-error" role="alert">
-          <p>{error}</p>
-          <button
-            type="button"
-            onClick={() =>
-              void load(retryPage.current, retryNavigation.current)}
-          >
-            Tentar novamente
-          </button>
-          <a href={hrefForPage(retryPage.current)}>Abrir página completa</a>
-        </div>
-      )}
-
-      {items.length > 0
-        ? (
-          <div
-            id="esv-collection-results"
-            tabIndex={-1}
-            class={`esv-collection-v2-grid${replacing ? " is-updating" : ""}`}
-            role="list"
-          >
-            {items.map((item, index) => (
-              <Fragment key={item.id}>
-                {showTile && index === TILE_AFTER && props.tile && (
-                  <div class="esv-collection-tile" role="listitem">
-                    <a href={props.tile.href}>
-                      <span class="esv-collection-tile-media">
-                        <img
-                          src={props.tile.url}
-                          alt={props.tile.alt}
-                          width={1122}
-                          height={1402}
-                          loading="lazy"
-                          decoding="async"
+          <div class="esv-collection-drawer-fields">
+            {props.visibleFilters.includes("category") &&
+              props.categories.length > 0 && (
+              <div class="esv-collection-drawer-field">
+                <span class="esv-collection-drawer-legend">Categoria</span>
+                <div
+                  class="esv-collection-drawer-options is-single"
+                  role="group"
+                  aria-label="Filtrar por categoria"
+                >
+                  {[
+                    ["", "Todas"] as const,
+                    ...props.categories.map((item) =>
+                      [item.slug, item.title] as const
+                    ),
+                  ].map(([value, label]) => {
+                    const selected = category === value;
+                    return (
+                      <button
+                        type="button"
+                        key={value || "all"}
+                        class={selected ? "is-selected" : ""}
+                        aria-pressed={selected}
+                        onClick={() => setCategory(value)}
+                      >
+                        <span
+                          class="esv-collection-drawer-mark"
+                          aria-hidden="true"
                         />
-                      </span>
-                      <span class="esv-collection-tile-caption">
-                        <span>{props.tile.label}</span>
-                        <span class="esv-collection-tile-link">Ver peças</span>
-                      </span>
-                    </a>
-                  </div>
-                )}
-                <ObjectCard
-                  item={item}
-                  motionOrder={index % 4}
-                  priority={page === props.initialPage && index < 3}
-                />
-              </Fragment>
+                        <span class="esv-collection-drawer-label">{label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {props.visibleFilters.includes("material") &&
+              props.materials.length > 0 && (
+              <div class="esv-collection-drawer-field">
+                <span class="esv-collection-drawer-legend">Matéria</span>
+                <div
+                  class="esv-collection-drawer-options"
+                  role="group"
+                  aria-label="Filtrar por matéria"
+                >
+                  {props.materials.map((item) => {
+                    const selected = materials.includes(item.value);
+                    return (
+                      <button
+                        type="button"
+                        key={item.value}
+                        class={selected ? "is-selected" : ""}
+                        aria-pressed={selected}
+                        aria-label={`${item.label}, ${countLabel(item.count)}`}
+                        onClick={() => toggleMaterial(item.value)}
+                      >
+                        <span
+                          class="esv-collection-drawer-mark"
+                          aria-hidden="true"
+                        />
+                        <span class="esv-collection-drawer-label">
+                          {item.label}
+                        </span>
+                        <span
+                          class="esv-collection-drawer-count"
+                          aria-hidden="true"
+                        >
+                          {item.count}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {props.visibleFilters.includes("availability") && (
+              <div class="esv-collection-drawer-field">
+                <span class="esv-collection-drawer-legend">
+                  Disponibilidade
+                </span>
+                <div
+                  class="esv-collection-drawer-options is-single"
+                  role="group"
+                  aria-label="Filtrar por disponibilidade"
+                >
+                  {availabilityOptions.map(([value, label]) => {
+                    const selected = availability === value;
+                    return (
+                      <button
+                        type="button"
+                        key={value}
+                        class={selected ? "is-selected" : ""}
+                        aria-pressed={selected}
+                        onClick={() => setAvailability(selected ? "" : value)}
+                      >
+                        <span
+                          class="esv-collection-drawer-mark"
+                          aria-hidden="true"
+                        />
+                        <span class="esv-collection-drawer-label">{label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div class="esv-collection-drawer-actions">
+            <button
+              type="button"
+              class="esv-collection-drawer-reset"
+              disabled={refinementCount === 0}
+              onClick={clearRefinements}
+            >
+              Limpar
+            </button>
+            <button
+              class="esv-collection-drawer-apply"
+              type="button"
+              onClick={() => setFiltersOpen(false)}
+            >
+              Ver {countLabel(totalDocs)}
+            </button>
+          </div>
+        </div>
+
+        {error && (
+          <div class="esv-collection-v2-error" role="alert">
+            <p>{error}</p>
+            <button
+              type="button"
+              onClick={() =>
+                void load(retryPage.current, retryNavigation.current)}
+            >
+              Tentar novamente
+            </button>
+            <a href={hrefForPage(retryPage.current)}>Abrir página completa</a>
+          </div>
+        )}
+
+        {items.length > 0
+          ? (
+            <div
+              id="esv-collection-results"
+              tabIndex={-1}
+              class={`esv-collection-v2-grid${replacing ? " is-updating" : ""}`}
+              role="list"
+            >
+              {items.map((item, index) => (
+                <Fragment key={item.id}>
+                  {showTile && index === TILE_AFTER && props.tile && (
+                    <div class="esv-collection-tile" role="listitem">
+                      <a href={props.tile.href}>
+                        <span class="esv-collection-tile-media">
+                          <img
+                            src={props.tile.url}
+                            alt={props.tile.alt}
+                            width={1122}
+                            height={1402}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </span>
+                        <span class="esv-collection-tile-caption">
+                          <span>{props.tile.label}</span>
+                          <span class="esv-collection-tile-link">
+                            Ver peças
+                          </span>
+                        </span>
+                      </a>
+                    </div>
+                  )}
+                  <CollectionProductCard
+                    product={item}
+                    index={index}
+                    onQuick={openQuick}
+                  />
+                </Fragment>
+              ))}
+            </div>
+          )
+          : !loading && (
+            <div class="esv-collection-v2-empty" role="status">
+              <p>{props.emptyStateTitle}</p>
+              {props.emptyStateCopy && <p>{props.emptyStateCopy}</p>}
+            </div>
+          )}
+
+        {loading && items.length === 0 && (
+          <div
+            class="esv-collection-v2-grid esv-collection-v2-skeleton-grid"
+            aria-hidden="true"
+          >
+            {Array.from({ length: 8 }).map((_, index) => (
+              <div class="esv-collection-v2-skeleton" key={index}>
+                <span />
+                <i />
+                <i />
+              </div>
             ))}
           </div>
-        )
-        : !loading && (
-          <div class="esv-collection-v2-empty" role="status">
-            <p>{props.emptyStateTitle}</p>
-            {props.emptyStateCopy && <p>{props.emptyStateCopy}</p>}
-          </div>
         )}
 
-      {loading && items.length === 0 && (
-        <div
-          class="esv-collection-v2-grid esv-collection-v2-skeleton-grid"
-          aria-hidden="true"
-        >
-          {Array.from({ length: 8 }).map((_, index) => (
-            <div class="esv-collection-v2-skeleton" key={index}>
-              <span />
-              <i />
-              <i />
-            </div>
-          ))}
-        </div>
-      )}
-
-      {hasMore && totalDocs > SHOW_ALL_UP_TO && (
-        <div class="esv-collection-more">
-          <p class="esv-collection-more-count">
-            {items.length} de {countLabel(totalDocs)}
-          </p>
-          <span class="esv-collection-more-progress" aria-hidden="true">
-            <span
-              style={{
-                width: `${Math.round((items.length / totalDocs) * 100)}%`,
-              }}
-            />
-          </span>
-          <a
-            class="esv-collection-more-button"
-            href={hrefForPage(page + 1)}
-            onClick={loadMore}
-            aria-busy={loading ? "true" : "false"}
-          >
-            {loading ? "Carregando…" : "Ver mais peças"}
-          </a>
-        </div>
-      )}
-    </div>
+        {hasMore && totalDocs > SHOW_ALL_UP_TO && (
+          <div class="esv-collection-more">
+            <p class="esv-collection-more-count">
+              {items.length} de {countLabel(totalDocs)}
+            </p>
+            <span class="esv-collection-more-progress" aria-hidden="true">
+              <span
+                style={{
+                  width: `${Math.round((items.length / totalDocs) * 100)}%`,
+                }}
+              />
+            </span>
+            <a
+              class="esv-collection-more-button"
+              href={hrefForPage(page + 1)}
+              onClick={loadMore}
+              aria-busy={loading ? "true" : "false"}
+            >
+              {loading ? "Carregando…" : "Ver mais peças"}
+            </a>
+          </div>
+        )}
+      </div>
+      <QuickBuyPanel
+        request={quick}
+        inertSelectors={[".esv-header", "footer", ".esv-collection-v2"]}
+      />
+    </>
   );
 }

@@ -88,7 +88,8 @@
     margin-top: 44px;
   }
 
-  .esv-selected {
+  /* A seleção da home segue o --home-space das outras seções. */
+  .esv-selected:not(.esh-trio-section) {
     padding-block: 76px 88px !important;
   }
 
@@ -101,7 +102,8 @@
     margin-top: 16px;
   }
 
-  .esv-selected .esv-product-shelf {
+  /* Os Destaques da home usam a grade própria (.esh-grid). */
+  .esv-selected:not(.esh-trio-section) .esv-product-shelf {
     gap: 40px;
     margin-top: 40px;
   }

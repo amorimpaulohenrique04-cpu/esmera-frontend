@@ -13,6 +13,18 @@
         "rule": "design-system-font",
         "value": "albert sans",
         "createdAt": "2026-12-06T04:51:26.242Z"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-07T15:57:37.694Z",
+        "reason": "user confirmed: asked to adopt the prototype's fonts (Plus Jakarta Sans headings) in the fase-4 request"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-07T15:57:37.999Z",
+        "reason": "user confirmed: prototype fonts requested for fase-4; DESIGN.md update pending owner approval of the visual"
       }
     ]
   }

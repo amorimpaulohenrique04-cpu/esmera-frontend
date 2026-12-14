@@ -518,6 +518,10 @@
   padding-top: 4px;
 }
 
+html.esv-header-retracted .esv-privacy-nav {
+  top: 28px;
+}
+
 .esv-privacy-nav > p {
   margin: 0 0 18px;
   color: var(--ink);

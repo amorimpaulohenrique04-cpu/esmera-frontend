@@ -12,6 +12,13 @@ export interface Props {
   compact?: boolean;
   emphasized?: boolean;
   presentation?: "actions" | "media" | "title";
+  /**
+   * Endereço da peça. Com ele, capa e título viram links de verdade: o clique
+   * comum abre o modal e Ctrl/Cmd/botão do meio abrem a página da peça.
+   */
+  href?: string;
+  /** Seta do "Ver detalhes" compacto; a home usa "right" (→). */
+  arrow?: "diagonal" | "right";
 }
 
 type ProductDetailResponse = {
@@ -26,6 +33,7 @@ async function requestModalProduct(
   fallback: EsmeraObject,
 ): Promise<EsmeraObject | null> {
   try {
+    // deno-fmt-ignore
     const leanEndpoint =
       `/api/esmera-product-detail?slug=${encodeURIComponent(slug)}`;
     const params = new URLSearchParams({ slug });
@@ -97,6 +105,8 @@ export default function ProductActions(
     compact = false,
     emphasized = false,
     presentation = "actions",
+    arrow = "diagonal",
+    href,
   }: Props,
 ) {
   const findSourceImage = (trigger: HTMLElement) => {
@@ -149,6 +159,40 @@ export default function ProductActions(
     onFocus: warmDetailImage,
   };
 
+  const openFromLink = (event: MouseEvent) => {
+    if (
+      event.defaultPrevented || event.button !== 0 || event.metaKey ||
+      event.ctrlKey || event.shiftKey || event.altKey
+    ) return;
+    event.preventDefault();
+    void dispatch("esmera:open-product", event.currentTarget as HTMLElement);
+  };
+
+  if (presentation === "media" && href) {
+    return (
+      <a
+        class="esv-product-modal-trigger esv-product-modal-trigger-media"
+        href={href}
+        aria-label={`Ver detalhes de ${productTitle}`}
+        {...commonWarmup}
+        onClick={openFromLink}
+      />
+    );
+  }
+
+  if (presentation === "title" && href) {
+    return (
+      <a
+        class="esv-product-modal-trigger esv-product-modal-trigger-title"
+        href={href}
+        {...commonWarmup}
+        onClick={openFromLink}
+      >
+        {productTitle}
+      </a>
+    );
+  }
+
   if (presentation === "media") {
     return (
       <button
@@ -191,7 +235,7 @@ export default function ProductActions(
           onClick={(event) =>
             void dispatch("esmera:open-product", event.currentTarget)}
         >
-          Ver detalhes <Arrow size={14} />
+          Ver detalhes <Arrow size={14} direction={arrow} />
         </button>
       </div>
     );

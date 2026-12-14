@@ -157,6 +157,12 @@
   backdrop-filter: blur(12px);
 }
 
+/* Header recolhida: a barra encosta no topo.
+   O movimento junto com a header é animado em EsmeraHeader (FLIP). */
+html.esv-header-retracted .esv-collection-bar {
+  top: env(safe-area-inset-top);
+}
+
 .esv-collection-bar-line {
   position: relative;
   display: flex;

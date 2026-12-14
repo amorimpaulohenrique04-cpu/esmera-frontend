@@ -200,7 +200,7 @@ img {
 .esv-kicker {
   margin: 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
   line-height: 1.3;
   letter-spacing: .18em;
@@ -220,12 +220,11 @@ img {
   align-items: center;
   gap: 10px;
   min-height: 24px;
-  padding: 0 0 5px;
+  padding: 0;
   border: 0;
-  border-bottom: 1px solid currentColor;
   background: transparent;
   color: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: .15em;
@@ -317,7 +316,7 @@ img {
 .esv-search-results small,
 .esv-enquiry-list small {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .07em;
   text-transform: uppercase;
 }
@@ -367,7 +366,7 @@ img {
   border: 0;
   background: transparent;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -451,7 +450,7 @@ img {
   gap: 20px;
   padding: 12px 0;
   border-top: 1px solid var(--line);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: .06em;
   text-transform: uppercase;
 }
@@ -720,7 +719,7 @@ img {
 .esv-territory-copy small {
   display: block;
   color: rgba(243,240,232,.76);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .09em;
   text-transform: uppercase;
 }
@@ -834,7 +833,7 @@ img {
   gap: var(--space-4);
   padding: var(--space-3) 0;
   border-top: 1px solid var(--line);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -913,7 +912,7 @@ img {
 .esv-matter-interlude-meta {
   margin: 0 0 var(--space-6);
   color: var(--color-inverse);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: .10em;
   text-transform: uppercase;
 }
@@ -992,7 +991,7 @@ img {
 
 .esv-provenance-stage-copy small {
   color: var(--accent);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: .10em;
 }
@@ -1182,7 +1181,7 @@ img {
 .esv-footer-contact small,
 .esv-footer-bottom {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .06em;
   text-transform: uppercase;
 }
@@ -1359,7 +1358,7 @@ img {
   }
 
   .esv-kicker {
-    font-size: 11px;
+    font-size: 12px;
   }
 
 
@@ -1610,7 +1609,7 @@ img {
   align-self: start;
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: .10em;
@@ -1828,7 +1827,7 @@ img {
 }
 
 .esv-experience-pillars small {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.3;
 }
 
@@ -1861,7 +1860,7 @@ img {
 
 .esv-footer-contact .esv-kicker,
 .esv-footer-bottom .esv-kicker {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2315,72 +2314,111 @@ main {
   justify-content: flex-end;
 }
 
+/* Painéis do cabeçalho no desenho do protótipo: gaveta clara de 460 px
+ * (carrinho) e folha no topo (busca), título simples e "Fechar" em texto. */
 .esv-header-panel {
   position: relative;
   display: flex;
   flex-direction: column;
-  width: min(100%, 600px);
+  width: min(100%, 460px);
   height: 100dvh;
-  padding:
-    max(18px, env(safe-area-inset-top))
-    clamp(28px, 4.6vw, 64px)
-    max(28px, env(safe-area-inset-bottom));
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--bg);
+  background: var(--color-surface);
   color: var(--ink);
-  box-shadow: -24px 0 70px rgba(17, 18, 16, .12);
   animation: esv-panel-in-right 320ms var(--ease-esmera) both;
 }
 
 .esv-panel-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 4;
   display: flex;
   flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
-  min-height: 44px;
-  margin-bottom: clamp(38px, 7vh, 72px);
+  gap: 16px;
+  min-height: 68px;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--line);
+  background: var(--color-surface);
 }
 
-.esv-panel-wordmark {
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: .18em;
-  text-decoration: none;
+.esv-panel-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -.015em;
+}
+
+.esv-panel-count {
+  margin-left: 8px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
 }
 
 .esv-panel-close {
   position: static;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-right: -8px;
+  padding: 0 8px;
   border: 0;
   background: transparent;
-  color: var(--ink);
+  color: var(--muted);
+  font-size: 14px;
   cursor: pointer;
 }
 
 .esv-panel-close svg {
   display: block;
+  width: 14px;
+  height: 14px;
 }
 
-.esv-panel-intro {
-  flex: 0 0 auto;
+.esv-panel-close:hover {
+  color: var(--ink);
 }
 
-.esv-panel-intro h2 {
-  max-width: 10ch;
-  margin: 14px 0 0;
-  font-size: clamp(34px, 3.4vw, 52px);
-  font-weight: 300;
-  line-height: .98;
-  letter-spacing: -.04em;
+/* Busca: folha que desce do topo, na largura da página. */
+.esv-header-overlay-search {
+  align-items: flex-start;
+  justify-content: stretch;
+}
+
+.esv-header-panel-search {
+  width: 100%;
+  height: auto;
+  max-height: 100dvh;
+  animation-name: esv-panel-in-top;
+}
+
+.esv-header-panel-search .esv-panel-header {
+  min-height: 64px;
+  padding-inline: max(var(--page-x), calc((100% - var(--content-max)) / 2 + var(--page-x)));
+  border-bottom: 0;
+}
+
+.esv-header-panel-search .esv-panel-title {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+@keyframes esv-panel-in-top {
+  from { opacity: 0; transform: translate3d(0, -16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes esv-overlay-in {
@@ -2406,81 +2444,121 @@ main {
 
 .esv-header-search {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  min-height: 0;
+  width: 100%;
   margin: 0;
+  padding: 8px max(var(--page-x), calc((100% - var(--content-max)) / 2 + var(--page-x))) 56px;
 }
 
 .esv-search-field {
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 12px;
   align-items: center;
-  margin-top: 34px;
   border-bottom: 1px solid var(--ink);
 }
 
 .esv-search-field > svg {
-  color: var(--muted);
+  display: none;
 }
 
 .esv-search-field input {
   width: 100%;
   min-width: 0;
-  height: 58px;
-  padding: 0;
+  height: auto;
+  padding: 0 0 16px;
   border: 0;
   background: transparent;
   color: var(--ink);
-  font-size: clamp(18px, 2vw, 25px);
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 48px);
   font-weight: 300;
+  letter-spacing: -.03em;
   outline: none;
 }
 
 .esv-search-field input::placeholder {
-  color: var(--muted);
+  color: var(--color-ink-3);
   opacity: 1;
 }
 
 .esv-search-field button {
   min-height: 44px;
-  padding: 0;
+  padding: 0 0 16px;
   border: 0;
   background: transparent;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 14px;
   cursor: pointer;
 }
 
 .esv-search-status {
-  min-height: 38px;
-  padding-top: 12px;
+  padding-top: 20px;
 }
 
 .esv-search-status p,
 .esv-search-empty {
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
-  line-height: 1.45;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.esv-search-status .esv-search-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 24px;
+}
+
+.esv-search-summary a,
+.esv-cart-empty a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.esv-search-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+}
+
+.esv-search-suggestions span {
+  color: var(--color-ink-3);
+  font-size: 13px;
+}
+
+.esv-search-suggestions button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.esv-search-suggestions button:hover {
+  color: var(--ink);
 }
 
 .esv-search-results {
-  flex: 1;
-  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 32px 24px;
 }
 
 .esv-search-results > button {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
-  gap: 16px;
-  align-items: center;
-  width: 100%;
-  min-height: 112px;
-  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 0;
   border: 0;
-  border-bottom: 1px solid var(--line);
   background: transparent;
   color: var(--ink);
   text-align: left;
@@ -2488,9 +2566,11 @@ main {
 }
 
 .esv-search-results img {
-  width: 72px;
-  height: 88px;
-  background: var(--bg-alt);
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  background: var(--color-media);
   object-fit: cover;
 }
 
@@ -2498,33 +2578,48 @@ main {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 5px;
-}
-
-.esv-search-results small {
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: .07em;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
+  gap: 4px;
 }
 
 .esv-search-results strong {
-  font-size: 15px;
+  font-family: var(--font-display);
+  font-size: 14px;
   font-weight: 400;
-  line-height: 1.25;
+  line-height: 1.35;
 }
 
 .esv-search-results em {
-  color: var(--ink);
-  font-size: 11px;
+  color: var(--muted);
+  font-size: 13px;
   font-style: normal;
+  font-variant-numeric: tabular-nums;
 }
 
 .esv-search-results > .esv-search-empty {
-  padding-top: 24px;
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1023px) {
+  .esv-search-results {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .esv-search-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
+  }
+
+  .esv-panel-header,
+  .esv-cart-list,
+  .esv-cart-summary {
+    padding-inline: 24px;
+  }
+
+  .esv-enquiry-send.esv-cart-checkout {
+    margin-inline: 24px;
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2547,47 +2642,44 @@ main {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  padding-bottom: 12vh;
+  padding: 0 32px 12vh;
 }
 
 .esv-cart-empty p {
-  max-width: 30ch;
   margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.55;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: -.015em;
 }
 
 .esv-cart-empty a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 18px;
-  border-bottom: 1px solid currentColor;
-  color: var(--ink);
-  font-size: 12px;
-  text-decoration: none;
+  margin-top: 24px;
+  font-size: 15px;
 }
 
 .esv-cart-list {
-  margin-top: 26px;
+  flex: 1 1 auto;
+  padding: 4px 32px 0;
 }
 
-.esv-cart-item {
+.esv-cart-list > .esv-cart-item {
   display: grid;
-  grid-template-columns: 74px minmax(0, 1fr) auto;
-  gap: 15px;
-  align-items: center;
-  padding: 14px 0;
+  grid-template-columns: 84px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: start;
+  gap: 0 20px;
+  padding: 20px 0;
   border-bottom: 1px solid var(--line);
 }
 
 .esv-cart-item-media {
   display: block;
-  width: 74px;
-  height: 90px;
+  grid-row: span 2;
+  width: 84px;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--bg-alt);
+  background: var(--color-media);
 }
 
 .esv-cart-item-media img {
@@ -2596,48 +2688,54 @@ main {
   object-fit: cover;
 }
 
-.esv-cart-item-copy {
-  display: flex;
+.esv-cart-item > .esv-cart-item-actions {
+  grid-column: 2;
+}
+
+.esv-cart-item .esv-cart-item-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  row-gap: 4px;
   min-width: 0;
-  flex-direction: column;
-  gap: 5px;
 }
 
 .esv-cart-item-copy strong {
-  font-size: 14px;
+  font-family: var(--font-display);
+  font-size: 15px;
   font-weight: 400;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
-.esv-cart-item-copy small {
-  overflow: hidden;
+.esv-cart-item-copy small,
+.esv-cart-personalization {
+  grid-column: 1;
   color: var(--muted);
-  font-size: 9px;
-  letter-spacing: .07em;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
+  font-size: 13px;
 }
 
 .esv-cart-item-price {
+  grid-column: 2;
+  grid-row: 1;
   color: var(--ink);
-  font-size: 11px;
+  font-size: 14px;
   font-style: normal;
-  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .esv-cart-item-actions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  align-self: end;
+  margin-top: 16px;
 }
 
 .esv-cart-quantity {
   display: grid;
-  grid-template-columns: 30px 28px 30px;
+  grid-template-columns: 44px 24px 44px;
   align-items: center;
-  min-height: 32px;
   border: 1px solid var(--line);
 }
 
@@ -2645,8 +2743,8 @@ main {
   appearance: none;
   display: grid;
   place-items: center;
-  width: 30px;
-  min-height: 30px;
+  width: 44px;
+  min-height: 42px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -2658,62 +2756,95 @@ main {
 .esv-cart-quantity button:disabled {
   color: var(--muted);
   cursor: default;
-  opacity: .45;
+  opacity: .35;
 }
 
 .esv-cart-quantity span {
   display: block;
   color: var(--ink);
-  font-size: 11px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   text-align: center;
 }
 
 .esv-cart-remove {
   appearance: none;
-  min-height: 28px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: transparent;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
   cursor: pointer;
 }
 
 .esv-cart-summary {
   margin-top: auto;
-  padding-top: 24px;
+  padding: 20px 32px 0;
   border-top: 1px solid var(--line);
 }
 
 .esv-cart-summary > div {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: 20px;
-  font-size: 12px;
+  color: var(--muted);
+  font-size: 15px;
 }
 
 .esv-cart-summary strong {
-  font-weight: 500;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
 }
 
 .esv-cart-summary p {
-  max-width: 42ch;
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.45;
+  margin: 14px 0 0;
+  color: var(--color-ink-3);
+  font-size: 13px;
+  line-height: 1.55;
 }
 
-.esv-cart-checkout {
-  margin-top: 20px;
+/* Finalizar: o botão verde cheio, na largura do painel. */
+.esv-enquiry-send.esv-cart-checkout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: auto;
+  min-height: 48px;
+  margin: 20px 32px max(24px, env(safe-area-inset-bottom));
+  padding: 0 20px;
+  border: 0;
+  background: var(--color-accent);
+  color: var(--color-inverse);
+  font-size: 14px;
   font-weight: 500;
+  letter-spacing: .01em;
+  text-decoration: none;
+  text-transform: none;
+  transition: background-color 200ms ease, transform 160ms ease;
+}
+
+.esv-enquiry-send.esv-cart-checkout:hover {
+  background: var(--color-accent-hover);
+}
+
+.esv-enquiry-send.esv-cart-checkout:active {
+  transform: scale(.985);
 }
 
 .esv-cart-channel-unavailable {
-  margin: 20px 0 0;
+  margin: 20px 32px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2773,7 +2904,7 @@ main {
   transform: translate3d(5px, 0, 0);
   pointer-events: none;
   white-space: nowrap;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1;
   letter-spacing: .04em;
   transition:

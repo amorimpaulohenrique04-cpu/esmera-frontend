@@ -107,11 +107,29 @@ Deno.test("P1 category sanitization is wired into page and API queries", async (
     Deno.readTextFile("routes/colecao/index.tsx"),
     Deno.readTextFile("routes/api/esmera-collection.ts"),
   ]);
-  for (const source of [page, api]) {
-    if (!source.includes("catalogFacetCategories(chrome)")) {
-      throw new Error(
-        "collection category sanitization is not wired end-to-end",
-      );
-    }
+  if (!api.includes("catalogFacetCategories(chrome)")) {
+    throw new Error("collection API category sanitization is not wired");
+  }
+  // A página editorial valida o endereço contra as categorias reais do
+  // catálogo: valor desconhecido em ?category=/?pedra=/?categoria= é ignorado.
+  if (!page.includes("stateFromParams(url.searchParams, facets)")) {
+    throw new Error("collection page category sanitization is not wired");
+  }
+  const { stateFromParams } = await import(
+    "../../lib/esmera/collectionEditorial.ts"
+  );
+  const facets = [{ value: "colecao-jadeita", label: "Jadeíta", count: 1 }];
+  const state = stateFromParams(
+    new URLSearchParams("category=<script>&categoria=xss&pedra=nada"),
+    facets,
+  );
+  if (state.stone !== "todas" || state.category !== "todas") {
+    throw new Error("unknown categories must be ignored");
+  }
+  if (
+    stateFromParams(new URLSearchParams("category=colecao-jadeita"), facets)
+      .stone !== "colecao-jadeita"
+  ) {
+    throw new Error("legacy ?category= links must keep working");
   }
 });

@@ -7,6 +7,7 @@ import * as $_500 from "./routes/_500.tsx";
 import * as $_app from "./routes/_app.tsx";
 import * as $_middleware from "./routes/_middleware.ts";
 import * as $api_esmera_collection from "./routes/api/esmera-collection.ts";
+import * as $api_esmera_favorites_recovery from "./routes/api/esmera-favorites-recovery.ts";
 import * as $api_esmera_favorites from "./routes/api/esmera-favorites.ts";
 import * as $api_esmera_lead from "./routes/api/esmera-lead.ts";
 import * as $api_esmera_product_detail from "./routes/api/esmera-product-detail.ts";
@@ -28,18 +29,25 @@ import * as $sitemap_xml from "./routes/sitemap.xml.ts";
 import * as $sobre from "./routes/sobre.tsx";
 import * as $termos from "./routes/termos.tsx";
 import * as $BuyButton from "./islands/BuyButton.tsx";
+import * as $CollectionEditorial from "./islands/CollectionEditorial.tsx";
 import * as $CollectionExplorer from "./islands/CollectionExplorer.tsx";
 import * as $DynamicMenu from "./islands/DynamicMenu.tsx";
+import * as $EditorialProduct from "./islands/EditorialProduct.tsx";
 import * as $EsmeraHeader from "./islands/EsmeraHeader.tsx";
 import * as $EsmeraMotion from "./islands/EsmeraMotion.tsx";
+import * as $FavoritesCenter from "./islands/FavoritesCenter.tsx";
 import * as $FavoritesPage from "./islands/FavoritesPage.tsx";
+import * as $FooterColumns from "./islands/FooterColumns.tsx";
 import * as $FooterLeadForm from "./islands/FooterLeadForm.tsx";
 import * as $GiftCollectionPopup from "./islands/GiftCollectionPopup.tsx";
+import * as $GiftEdition from "./islands/GiftEdition.tsx";
 import * as $GiftLineSelector from "./islands/GiftLineSelector.tsx";
 import * as $HeroCarousel from "./islands/HeroCarousel.tsx";
 import * as $HomeDirectory from "./islands/HomeDirectory.tsx";
+import * as $HomeShelfTabs from "./islands/HomeShelfTabs.tsx";
 import * as $ProductActions from "./islands/ProductActions.tsx";
 import * as $ProductModal from "./islands/ProductModal.tsx";
+import * as $ProductPageNavigation from "./islands/ProductPageNavigation.tsx";
 import * as $ShareProductLink from "./islands/ShareProductLink.tsx";
 import * as $WishlistButton from "./islands/WishlistButton.tsx";
 import type { Manifest } from "$fresh/server.ts";
@@ -51,6 +59,7 @@ const manifest = {
     "./routes/_app.tsx": $_app,
     "./routes/_middleware.ts": $_middleware,
     "./routes/api/esmera-collection.ts": $api_esmera_collection,
+    "./routes/api/esmera-favorites-recovery.ts": $api_esmera_favorites_recovery,
     "./routes/api/esmera-favorites.ts": $api_esmera_favorites,
     "./routes/api/esmera-lead.ts": $api_esmera_lead,
     "./routes/api/esmera-product-detail.ts": $api_esmera_product_detail,
@@ -74,18 +83,25 @@ const manifest = {
   },
   islands: {
     "./islands/BuyButton.tsx": $BuyButton,
+    "./islands/CollectionEditorial.tsx": $CollectionEditorial,
     "./islands/CollectionExplorer.tsx": $CollectionExplorer,
     "./islands/DynamicMenu.tsx": $DynamicMenu,
+    "./islands/EditorialProduct.tsx": $EditorialProduct,
     "./islands/EsmeraHeader.tsx": $EsmeraHeader,
     "./islands/EsmeraMotion.tsx": $EsmeraMotion,
+    "./islands/FavoritesCenter.tsx": $FavoritesCenter,
     "./islands/FavoritesPage.tsx": $FavoritesPage,
+    "./islands/FooterColumns.tsx": $FooterColumns,
     "./islands/FooterLeadForm.tsx": $FooterLeadForm,
     "./islands/GiftCollectionPopup.tsx": $GiftCollectionPopup,
+    "./islands/GiftEdition.tsx": $GiftEdition,
     "./islands/GiftLineSelector.tsx": $GiftLineSelector,
     "./islands/HeroCarousel.tsx": $HeroCarousel,
     "./islands/HomeDirectory.tsx": $HomeDirectory,
+    "./islands/HomeShelfTabs.tsx": $HomeShelfTabs,
     "./islands/ProductActions.tsx": $ProductActions,
     "./islands/ProductModal.tsx": $ProductModal,
+    "./islands/ProductPageNavigation.tsx": $ProductPageNavigation,
     "./islands/ShareProductLink.tsx": $ShareProductLink,
     "./islands/WishlistButton.tsx": $WishlistButton,
   },
