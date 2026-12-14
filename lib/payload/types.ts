@@ -317,6 +317,7 @@ export interface EsmeraObject {
 export interface EsmeraPhysicalSpecs {
   heightMm?: number | null;
   widthMm?: number | null;
+  depthMm?: number | null;
 }
 
 export interface NavigationLink {

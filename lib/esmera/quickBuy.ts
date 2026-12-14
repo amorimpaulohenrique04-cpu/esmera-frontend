@@ -82,11 +82,18 @@ export function productDimensions(product: EsmeraObject): string {
   return product.attributes.find((item) => /dimens|medidas/i.test(item.label))
     ?.value ||
     product.description?.match(/Medidas:\s*([^\.]+)/i)?.[1]?.trim() ||
-    (product.physicalSpecs?.widthMm && product.physicalSpecs.heightMm
-      ? `${product.physicalSpecs.widthMm / 10} × ${
-        product.physicalSpecs.heightMm / 10
-      } cm`
-      : "");
+    measuredDimensions(product.physicalSpecs);
+}
+
+const cm = (mm: number) =>
+  (mm / 10).toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+
+/** Largura × altura (× profundidade) em cm, com vírgula decimal. */
+function measuredDimensions(specs: EsmeraObject["physicalSpecs"]): string {
+  if (!specs?.widthMm || !specs.heightMm) return "";
+  const sides = [specs.widthMm, specs.heightMm];
+  if (specs.depthMm) sides.push(specs.depthMm);
+  return `${sides.map(cm).join(" × ")} cm`;
 }
 
 export function requestCartAdd(

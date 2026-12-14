@@ -8,6 +8,7 @@ import {
   isFramePersonalizationProduct,
   maxFrameTextLength,
 } from "./framePersonalization.ts";
+import { productDimensions } from "./quickBuy.ts";
 
 const templateURL = new URL(
   "../../static/pdp/editorial-template.html",
@@ -181,15 +182,7 @@ export async function renderEditorialPdp(
   content("pdp-description", product.description || product.subtitle);
   content("mobile-bar-price tabular", price);
   content("mobile-bar-sub", installment);
-  const size =
-    product.attributes.find((item) => /dimens|medidas/i.test(item.label))
-      ?.value ||
-    product.description?.match(/Medidas:\s*([^\.]+)/i)?.[1] ||
-    (product.physicalSpecs?.heightMm && product.physicalSpecs?.widthMm
-      ? `${product.physicalSpecs.widthMm / 10} × ${
-        product.physicalSpecs.heightMm / 10
-      } cm`
-      : "");
+  const size = productDimensions(product);
   const specs = [
     product.code,
     product.category,

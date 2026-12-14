@@ -207,3 +207,26 @@ Deno.test("quickbuy only confirms when the existing cart acknowledges the single
     globalThis.removeEventListener("esmera:add-to-enquiry", listener);
   }
 });
+
+Deno.test("dimensions include depth with a decimal comma", () => {
+  assertEquals(
+    productDimensions(
+      product({ physicalSpecs: { widthMm: 125, heightMm: 300, depthMm: 80 } }),
+    ),
+    "12,5 × 30 × 8 cm",
+  );
+  assertEquals(
+    productDimensions(
+      product({ physicalSpecs: { widthMm: 125, heightMm: 300 } }),
+    ),
+    "12,5 × 30 cm",
+  );
+});
+
+Deno.test("PDP shows the measured dimensions in the spec list", async () => {
+  const html = await render(
+    product({ physicalSpecs: { widthMm: 125, heightMm: 300, depthMm: 80 } }),
+  );
+  assertStringIncludes(html, '<span class="spec-label">Dimensões</span>');
+  assertStringIncludes(html, "12,5 × 30 × 8 cm");
+});
