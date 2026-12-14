@@ -230,3 +230,12 @@ Deno.test("PDP shows the measured dimensions in the spec list", async () => {
   assertStringIncludes(html, '<span class="spec-label">Dimensões</span>');
   assertStringIncludes(html, "12,5 × 30 × 8 cm");
 });
+
+Deno.test("desktop PDP gives the photo the larger column", async () => {
+  const template = await Deno.readTextFile("static/pdp/editorial-template.html");
+  const desktop = template.match(/\.pdp-grid \{([^}]*)\}/)?.[1] ?? "";
+  assertStringIncludes(
+    desktop,
+    "grid-template-columns: minmax(0, 64fr) minmax(360px, 36fr)",
+  );
+});
