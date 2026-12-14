@@ -1,3 +1,4 @@
+import { assertEquals } from "@std/assert";
 import {
   heroFor,
   stateForSlug,
@@ -45,4 +46,17 @@ Deno.test("Dolomita laranja não usa o texto da Dolomita amarela", () => {
   if (hero.title !== "Dolomita laranja." || hero.desc !== "Texto do CMS") {
     throw new Error(JSON.stringify(hero));
   }
+});
+
+Deno.test("/colecao is named Todas as peças", async () => {
+  const { DEFAULT_HERO } = await import(
+    "../../lib/esmera/collectionEditorial.ts"
+  );
+  assertEquals(DEFAULT_HERO.title, "Todas as peças.");
+  assertEquals(DEFAULT_HERO.eyebrow, "Curadoria em pedra natural");
+  const island = await Deno.readTextFile("islands/CollectionEditorial.tsx");
+  const route = await Deno.readTextFile("routes/colecao/index.tsx");
+  assertEquals(island.match(/>\s*Coleção\s*</g), null);
+  assertEquals(island.match(/>\s*Todas as peças\s*</g)?.length, 2);
+  assertEquals(route.includes('catalog.title || "Todas as peças"'), true);
 });

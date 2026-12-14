@@ -46,7 +46,9 @@ export const handler: Handlers<Data> = {
         : null,
       chrome.settings,
     );
-    if (!catalog.seo?.title) seo.title = pageTitle(catalog.title || "Coleção");
+    if (!catalog.seo?.title) {
+      seo.title = pageTitle(catalog.title || "Todas as peças");
+    }
 
     return ctx.render({
       products: editorial.products,

@@ -282,7 +282,7 @@ export default function CollectionEditorial(
                 ? (
                   <>
                     <li>
-                      <a href={basePath}>Coleção</a>
+                      <a href={basePath}>Todas as peças</a>
                     </li>
                     <li class="breadcrumb-sep" aria-hidden="true">/</li>
                     <li class="breadcrumb-current" aria-current="page">
@@ -292,7 +292,7 @@ export default function CollectionEditorial(
                 )
                 : (
                   <li class="breadcrumb-current" aria-current="page">
-                    Coleção
+                    Todas as peças
                   </li>
                 )}
             </ol>

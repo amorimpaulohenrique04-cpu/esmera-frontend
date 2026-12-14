@@ -30,7 +30,7 @@ export const ALL = "todas";
 
 export const DEFAULT_HERO: HeroCopy = {
   eyebrow: "Curadoria em pedra natural",
-  title: "Objetos de presença singular.",
+  title: "Todas as peças.",
   desc:
     "Esculpidas uma a uma a partir de blocos brutos brasileiros, cada peça preserva a geologia irrepetível da rocha — unindo peso mineral, proporção arquitetônica e acabamento acetinado à mão.",
 };
