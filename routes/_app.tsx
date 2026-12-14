@@ -17,7 +17,7 @@ export default defineApp(async (_req, ctx) => {
   const revision = await Context.active().release?.revision();
   // Folhas em static/css/ (redesign, Fase 0). A ordem dos <link> abaixo é a
   // cascata; troque a revisão quando o CSS mudar para furar o cache da CDN.
-  const styleRevision = "2026-12-13-auditoria-2";
+  const styleRevision = "2026-12-14-auditoria-3";
   const css = (path: string) => asset(`/css/${path}?v=${styleRevision}`);
   const pathname = ctx.url.pathname;
   const isHome = pathname === "/";

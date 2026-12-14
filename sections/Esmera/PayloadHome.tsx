@@ -9,6 +9,7 @@ import HomeAmbients from "../../components/esmera/HomeAmbients.tsx";
 import HomeOrigin from "../../components/esmera/HomeOrigin.tsx";
 import HomeSignature from "../../components/esmera/HomeSignature.tsx";
 import HomeDirectory from "../../islands/HomeDirectory.tsx";
+import HomeAssurances from "../../components/esmera/HomeAssurances.tsx";
 import { type HomeStone, loadHomeStones } from "../../lib/esmera/homeStones.ts";
 import {
   type AmbientPools,
@@ -157,6 +158,7 @@ export default function PayloadHome(
           arrivals={freshArrivals}
         />
       )}
+      <HomeAssurances />
       {stones.length > 0 && (
         <section
           id="territory"
