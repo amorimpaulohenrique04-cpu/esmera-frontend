@@ -135,26 +135,4 @@ export default function ObjectCard(
   );
 }
 
-/**
- * Subtítulo de cada peça cujo nome se repete na lista: só essas ganham o
- * complemento no card ("· Com tampa", "· Sem tampa").
- */
-export function repeatedTitleDetails(
-  items: Array<StorefrontProductV2 | EsmeraObject>,
-): Map<string, string> {
-  const name = (item: StorefrontProductV2 | EsmeraObject) =>
-    (isEsmeraObject(item) ? item.title : item.identity?.name ?? item.title)
-      .trim().toLowerCase();
-  const counts = new Map<string, number>();
-  for (const item of items) {
-    counts.set(name(item), (counts.get(name(item)) ?? 0) + 1);
-  }
-  const details = new Map<string, string>();
-  for (const item of items) {
-    const subtitle = item.subtitle?.trim();
-    if (subtitle && (counts.get(name(item)) ?? 0) > 1) {
-      details.set(item.id, subtitle);
-    }
-  }
-  return details;
-}
+export { repeatedTitleDetails } from "../../lib/esmera/titleDetails.ts";

@@ -21,6 +21,7 @@ import {
 } from "../lib/esmera/collectionEditorial.ts";
 import CollectionProductCard from "../components/esmera/CollectionProductCard.tsx";
 import { useWhatsAppClearance } from "../lib/esmera/useWhatsAppClearance.ts";
+import { repeatedTitleDetails } from "../lib/esmera/titleDetails.ts";
 import { loadFullProduct } from "../lib/esmera/fullProduct.ts";
 import QuickBuyPanel, {
   type QuickBuyRequest,
@@ -95,6 +96,7 @@ export default function CollectionEditorial(
     () => filterProducts(products, state, newestRank),
     [products, state, newestRank],
   );
+  const details = useMemo(() => repeatedTitleDetails(items), [items]);
   const draftTotal = useMemo(
     () => filterProducts(products, draft, newestRank).length,
     [products, draft, newestRank],
@@ -469,6 +471,7 @@ export default function CollectionEditorial(
                     key={product.id}
                     product={product}
                     index={index}
+                    detail={details.get(product.id)}
                     onQuick={openQuick}
                   />
                 );

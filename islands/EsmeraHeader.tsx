@@ -20,6 +20,11 @@ import {
 } from "../lib/esmera/framePersonalization.ts";
 import { buildInstallmentFromPriceCents } from "../lib/esmera/productCard.ts";
 import { useMenuNavigationCoordinator } from "../lib/esmera/useMenuNavigationCoordinator.ts";
+import {
+  type StoredCartItem,
+  storedToProduct,
+} from "../lib/esmera/cartStorage.ts";
+import { repeatedTitleDetails } from "../lib/esmera/titleDetails.ts";
 
 type Overlay = "search" | "enquiry" | null;
 type OverlayPhase = "closed" | "opening" | "open" | "closing";
@@ -29,26 +34,6 @@ type CartItem = {
   quantity: number;
   variant?: EsmeraVariant;
   personalization?: FramePersonalization;
-};
-type StoredCartItem = {
-  id: string;
-  slug: string;
-  title: string;
-  image: string;
-  alt: string;
-  availability: EsmeraObject["availability"];
-  priceMode: "fixed" | "inquiry";
-  priceCents: number | null;
-  formattedPrice: string;
-  quantity: number;
-  personalization?: FramePersonalization;
-  variant?: {
-    sku: string;
-    label: string;
-    priceMode: "fixed" | "inquiry";
-    priceCents: number | null;
-    formattedPrice: string;
-  };
 };
 
 export interface Props {
@@ -70,30 +55,6 @@ const FOCUSABLE_SELECTOR = [
   "textarea:not([disabled])",
   '[tabindex]:not([tabindex="-1"])',
 ].join(",");
-
-const emptyProduct = (item: StoredCartItem): EsmeraObject => ({
-  id: item.id,
-  slug: item.slug,
-  code: "",
-  title: item.title,
-  image: item.image,
-  alt: item.alt,
-  gallery: [{
-    url: item.image,
-    alt: item.alt,
-    key: "cart",
-    role: "cover",
-  }],
-  availability: item.availability,
-  attributes: [],
-  priceMode: item.priceMode,
-  priceCents: item.priceCents,
-  formattedPrice: item.formattedPrice,
-  isInquiry: item.priceMode === "inquiry",
-  variants: [],
-  seo: { title: "", description: "", noindex: false },
-  price: item.formattedPrice,
-});
 
 const formatBRL = (cents: number) =>
   new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
@@ -452,7 +413,7 @@ export default function EsmeraHeader({
       if (Array.isArray(parsed)) {
         setCart(
           parsed.filter((item) => item.id && item.quantity > 0).map((item) => ({
-            product: emptyProduct(item),
+            product: storedToProduct(item),
             quantity: item.quantity,
             personalization: coerceFramePersonalization(item.personalization),
             variant: item.variant
@@ -481,6 +442,7 @@ export default function EsmeraHeader({
       id: product.id,
       slug: product.slug,
       title: product.title,
+      subtitle: product.subtitle,
       image: product.image,
       alt: product.alt,
       availability: product.availability,
@@ -623,6 +585,8 @@ export default function EsmeraHeader({
   const hasInquiry = cart.some((item) =>
     (item.variant?.priceMode ?? item.product.priceMode) === "inquiry"
   );
+  // Só na tela do carrinho; a mensagem do WhatsApp abaixo não muda.
+  const cartDetails = repeatedTitleDetails(cart.map((item) => item.product));
   const message = [
     "Olá, gostaria de finalizar este carrinho Esméra:",
     ...cart.map(({ product, quantity, variant, personalization }) => {
@@ -1031,6 +995,12 @@ export default function EsmeraHeader({
                                 <div class="esm-bag-item-top">
                                   <p class="esm-bag-item-name">
                                     {item.product.title}
+                                    {cartDetails.get(item.product.id) && (
+                                      <span class="esm-bag-item-detail">
+                                        <span class="esv-sr-only">,</span>{" "}
+                                        {cartDetails.get(item.product.id)}
+                                      </span>
+                                    )}
                                   </p>
                                   <button
                                     class="esv-cart-remove"

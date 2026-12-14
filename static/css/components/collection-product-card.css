@@ -16,6 +16,8 @@
 .collection-card-name { min-width: 0; margin: 0; font-size: 13px; font-weight: 400; line-height: 1.4; }
 .collection-card-name .esv-product-modal-trigger-title { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
 .collection-card-price { font-size: 13px; font-weight: 400; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Complemento do nome quando duas peças da mesma lista têm o mesmo nome. */
+.collection-card-title-detail { display: block; color: #726b63; }
 .collection-card-material { grid-column: 1 / -1; margin: 0; font-size: 10px; line-height: 1.5; letter-spacing: .09em; text-transform: uppercase; color: #726b63; overflow-wrap: anywhere; }
 .collection-card-add-mobile { display: none; }
 .collection-product-card button:focus-visible, .collection-product-card a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

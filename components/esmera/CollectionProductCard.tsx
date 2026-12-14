@@ -22,10 +22,12 @@ function isEsmeraObject(
 
 export default function CollectionProductCard<
   T extends StorefrontProductV2 | EsmeraObject,
->({ product, index = 0, onQuick, href }: {
+>({ product, index = 0, onQuick, href, detail }: {
   product: T;
   index?: number;
   href?: string;
+  /** Complemento para peças de mesmo nome na mesma lista ("Com tampa"). */
+  detail?: string;
   onQuick: (product: T, origin: HTMLElement) => Promise<void> | void;
 }) {
   const legacy = isEsmeraObject(product);
@@ -134,6 +136,11 @@ export default function CollectionProductCard<
                 href={productHref}
               />
             )}
+          {detail && (
+            <span class="collection-card-title-detail">
+              <span class="esv-sr-only">,</span> {detail}
+            </span>
+          )}
         </h3>
         {vm.price && <span class="collection-card-price">{vm.price}</span>}
         {vm.material && <p class="collection-card-material">{vm.material}</p>}

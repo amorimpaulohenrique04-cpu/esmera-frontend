@@ -7,6 +7,7 @@ import {
 import { useEffect, useRef, useState } from "preact/hooks";
 import CollectionProductCard from "../components/esmera/CollectionProductCard.tsx";
 import { useWhatsAppClearance } from "../lib/esmera/useWhatsAppClearance.ts";
+import { repeatedTitleDetails } from "../lib/esmera/titleDetails.ts";
 import type { EsmeraObject } from "../lib/payload/types.ts";
 import {
   type FramePersonalization,
@@ -54,6 +55,8 @@ export default function EditorialProduct({ product, related, markup }: Props) {
   const content = useRef<HTMLDivElement>(null);
   const relatedGrid = useRef<HTMLDivElement>(null);
   useWhatsAppClearance(relatedGrid);
+  const relatedItems = related.filter((p) => p.id !== product.id).slice(0, 4);
+  const relatedDetails = repeatedTitleDetails(relatedItems);
   const panel = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
   const drafts = useRef(new Map<string, QuickBuyDraft>());
@@ -548,10 +551,11 @@ export default function EditorialProduct({ product, related, markup }: Props) {
             </a>
           </div>
           <div class="products-grid" id="relatedGrid" ref={relatedGrid}>
-            {related.filter((p) => p.id !== product.id).slice(0, 4).map((p) => (
+            {relatedItems.map((p) => (
               <CollectionProductCard
                 key={p.id}
                 product={p}
+                detail={relatedDetails.get(p.id)}
                 onQuick={open}
                 href={`/produto/${encodeURIComponent(p.slug)}`}
               />
