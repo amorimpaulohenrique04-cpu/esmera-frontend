@@ -471,13 +471,9 @@ main .esh-feature .esv-product-actions button:focus-visible {
   }
 }
 
-/* Nome, pedra e preço empilhados, sempre na mesma ordem e alinhamento. */
+/* Mesma leitura do card da coleção: nome e preço na mesma linha, pedra
+ * embaixo (as áreas vêm de product-card.css). */
 .esh-grid > .esv-product-card .esv-product-card-copy {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas:
-    "title"
-    "material"
-    "price";
   row-gap: 6px;
   padding-top: 16px;
 }
@@ -501,10 +497,22 @@ main .esh-feature .esv-product-actions button:focus-visible {
 }
 
 .esh-grid > .esv-product-card .esv-card-price {
-  margin-top: 4px;
   color: var(--ink);
   font-size: 14px;
   letter-spacing: .02em;
+}
+
+/* No celular os cards ficam em duas colunas estreitas: como na coleção,
+ * o nome ocupa a linha inteira e o preço desce para baixo dele. */
+@media (max-width: 767px) {
+  .esh-grid > .esv-product-card .esv-product-card-copy {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "price"
+      "material";
+    row-gap: 4px;
+  }
 }
 
 /* ------------------------------------------------------------------ */

@@ -120,7 +120,6 @@ export default function ObjectCard(
       </div>
 
       <div class="esv-product-card-copy">
-        {vm.material && <p class="esv-card-material">{vm.material}</p>}
         <h3 class="esv-card-title">
           {vm.title}
           {detail && (
@@ -130,6 +129,7 @@ export default function ObjectCard(
           )}
         </h3>
         {vm.price && <p class="esv-card-price">{vm.price}</p>}
+        {vm.material && <p class="esv-card-material">{vm.material}</p>}
       </div>
     </div>
   );

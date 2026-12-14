@@ -141,3 +141,29 @@ Deno.test("product card stylesheet is the only owner of card presentation", asyn
   assertStringIncludes(supervisor, '"/api/esmera-product-detail?slug="');
   assertStringIncludes(card, ".esv-product-card-media-placeholder");
 });
+
+Deno.test("home card reads like the collection card: name and price, then material", async () => {
+  const card = await Deno.readTextFile("components/esmera/ObjectCard.tsx");
+  const home = await Deno.readTextFile("static/css/pages/home.css");
+  const title = card.indexOf('<h3 class="esv-card-title">');
+  const material = card.indexOf('<p class="esv-card-material">');
+  if (!(title > 0 && title < material)) {
+    throw new Error("o nome vem antes da matéria no card da home");
+  }
+  const copy = home.match(
+    /\.esh-grid > \.esv-product-card \.esv-product-card-copy \{([^}]*)\}/,
+  )?.[1] ?? "";
+  if (/"price"/.test(copy) || /"material"\s*"price"/.test(copy)) {
+    throw new Error("a home não empilha nome, matéria e preço");
+  }
+});
+
+Deno.test("on phones the home card stacks name, price and material like the collection", async () => {
+  const home = await Deno.readTextFile("static/css/pages/home.css");
+  const copy = home.match(
+    /@media \(max-width: 767px\) \{\s*\.esh-grid > \.esv-product-card \.esv-product-card-copy \{([^}]*)\}/,
+  )?.[1] ?? "";
+  if (!/"title"\s*"price"\s*"material"/.test(copy)) {
+    throw new Error("no celular: nome, preço e matéria empilhados");
+  }
+});
