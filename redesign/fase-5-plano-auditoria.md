@@ -60,7 +60,7 @@
 
 ---
 
-### Tarefa 0: Ponto de partida
+### Task 0: Ponto de partida
 
 Todo o trabalho desde a fase 4 está sem commit e mistura arquivos que as próximas tarefas vão tocar de novo; sem um ponto de partida, cada commit de tarefa arrastaria mudanças antigas.
 
@@ -68,7 +68,7 @@ Todo o trabalho desde a fase 4 está sem commit e mistura arquivos que as próxi
 - [ ] **Passo 2:** `git status` e conferir que `static/tailwind.css` não está na lista do `git add`.
 - [ ] **Passo 3:** commit único `redesign(fase-5): refino editorial, rodapé, carrinho, zoom e primeiros ajustes da auditoria` com todos os arquivos modificados e novos, menos `static/tailwind.css` e `.playwright-mcp/`.
 
-### Tarefa 1: Cards da home viram links
+### Task 1: Cards da home viram links
 
 **Files:**
 - Modify: `components/esmera/ObjectCard.tsx` (o `<ProductActions presentation="media">`)
@@ -84,7 +84,7 @@ Todo o trabalho desde a fase 4 está sem commit e mistura arquivos que as próxi
 - [ ] **Passo 4:** teste → PASS; `curl -s localhost:8000/ | grep -c 'href="/produto/'` > 0; no navegador, clique comum abre a peça e Ctrl+clique abre nova aba.
 - [ ] **Passo 5:** commit `redesign(fase-5): cards da home como links`.
 
-### Tarefa 2: Peças de mesmo nome ganham o complemento
+### Task 2: Peças de mesmo nome ganham o complemento
 
 **Files:**
 - Create: `lib/esmera/cartStorage.ts` — recebe o tipo `StoredCartItem` e o `emptyProduct` que hoje estão em `islands/EsmeraHeader.tsx` (~linhas 33 e 74). Fica fora do island porque o Fresh trata exportações de arquivos em `islands/` como islands.
@@ -107,7 +107,7 @@ Todo o trabalho desde a fase 4 está sem commit e mistura arquivos que as próxi
 - [ ] **Passo 4:** testes → PASS; no navegador, a ficha do Trio de Vasos em Bege Bahia mostra "Organizador de Lavabo em Bege Bahia · Com tampa" e o outro sem complemento ou com o seu; com os dois no carrinho, cada linha mostra o seu.
 - [ ] **Passo 5:** commit `redesign(fase-5): complemento para peças de mesmo nome`.
 
-### Tarefa 3: Medidas na ficha
+### Task 3: Medidas na ficha
 
 **Files:**
 - Modify: `lib/esmera/quickBuy.ts` (`productDimensions`), `lib/esmera/editorialPdp.ts` (~linhas 184–191: trocar a cópia local pela função)
@@ -128,7 +128,7 @@ Todo o trabalho desde a fase 4 está sem commit e mistura arquivos que as próxi
 
 As medidas só aparecem quando o CMS tiver `physicalSpecs` ou um atributo "Medidas"/"Dimensões" (Tarefa 9). Hoje os dois produtos consultados têm tudo `null`.
 
-### Tarefa 4: Um nome por coisa (depende de D1)
+### Task 4: Um nome por coisa (depende de D1)
 
 **Files:**
 - Modify: `islands/CollectionEditorial.tsx` (breadcrumb "Coleção", linhas ~283 e ~293), `routes/colecao/index.tsx:49` (título de reserva), `lib/esmera/collectionEditorial.ts` (`DEFAULT_HERO`)
@@ -142,7 +142,7 @@ As medidas só aparecem quando o CMS tiver `physicalSpecs` ou um atributo "Medid
 
 O título da aba hoje vem do SEO do catálogo no CMS ("Coleções"): trocar lá (Tarefa 9).
 
-### Tarefa 5: Faixa de garantias na home (depende de D2)
+### Task 5: Faixa de garantias na home (depende de D2)
 
 **Files:**
 - Create: `components/esmera/HomeAssurances.tsx`
@@ -158,7 +158,7 @@ O título da aba hoje vem do SEO do catálogo no CMS ("Coleções"): trocar lá 
 - [ ] **Passo 4:** teste → PASS; home em 375/820/1440 sem rolagem horizontal; a faixa não empurra a seção seguinte para debaixo do cabeçalho.
 - [ ] **Passo 5:** commit `redesign(fase-5): faixa de garantias na home`.
 
-### Tarefa 6: Mais peça na primeira tela da coleção no celular
+### Task 6: Mais peça na primeira tela da coleção no celular
 
 **Files:**
 - Modify: `static/css/pages/colecao-editorial.css` (bloco `@media (max-width: 767px)`, perto de `.hero-desc` ~linha 775)
@@ -170,7 +170,7 @@ O título da aba hoje vem do SEO do catálogo no CMS ("Coleções"): trocar lá 
 - [ ] **Passo 4:** teste → PASS; em 375×812 o topo do primeiro card fica em ≤ 480 px (hoje 603); em 820 o texto continua.
 - [ ] **Passo 5:** commit `redesign(fase-5): coleção mostra as peças antes no celular`.
 
-### Tarefa 7: Card da home na ordem da coleção (depende de D3)
+### Task 7: Card da home na ordem da coleção (depende de D3)
 
 **Files:**
 - Modify: `components/esmera/ObjectCard.tsx` (bloco `.esv-product-card-copy`), `static/css/components/product-card.css`
@@ -182,7 +182,7 @@ O título da aba hoje vem do SEO do catálogo no CMS ("Coleções"): trocar lá 
 - [ ] **Passo 4:** teste → PASS; home em 1440: os três cards da Seleção e os quatro de "Para cada ambiente" alinhados no mesmo baseline; em 375, título longo quebra sem empurrar o preço para fora.
 - [ ] **Passo 5:** commit `redesign(fase-5): card da home na mesma ordem da coleção`.
 
-### Tarefa 8: Foto maior na ficha (desktop)
+### Task 8: Foto maior na ficha (desktop)
 
 **Files:**
 - Modify: `static/pdp/editorial-template.html` (`.pdp-grid`, ~linha 466)
@@ -196,7 +196,7 @@ Medido em 13/12 a 1440: coluna da galeria 748 px, foto 644×483, painel de compr
 - [ ] **Passo 4:** teste → PASS; a 1440 a foto fica com ≥ 720 px de largura e o painel com ≥ 440 px; o botão "Adicionar ao carrinho" não quebra em duas linhas.
 - [ ] **Passo 5:** commit `redesign(fase-5): foto maior na ficha da peça`.
 
-### Tarefa 9: Conteúdo e CMS (com você)
+### Task 9: Conteúdo e CMS (com você)
 
 Sem código, salvo o último item.
 
@@ -207,7 +207,7 @@ Sem código, salvo o último item.
 - [ ] E-mail de contato com domínio próprio, se existir, nas configurações do site.
 - [ ] Texto de apoio da "Lista privada" dizendo o que é enviado. Com o texto em mãos: `islands/FooterLeadForm.tsx`, um `<p class="esv-ft-news-help">` logo abaixo do rótulo (~linha 75), estilo em `static/css/footer.css` com 13 px em `--ft-muted`; teste em `tests/editorial/footer_premium_contract_test.ts` que o texto aparece.
 
-### Tarefa 10: Verificação final
+### Task 10: Verificação final
 
 - [ ] `deno fmt` nos arquivos tocados, `deno lint`, `deno check main.ts dev.ts`, `deno test -A` → tudo verde.
 - [ ] Subir `styleRevision`.

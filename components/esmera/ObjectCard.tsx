@@ -67,6 +67,7 @@ export default function ObjectCard(
         productTitle={vm.title}
         product={modalProduct}
         presentation="media"
+        href={`/produto/${encodeURIComponent(vm.slug)}`}
       />
 
       {/* WebP gerado pelo CMS; o original fica como reserva em data-original-src. */}
