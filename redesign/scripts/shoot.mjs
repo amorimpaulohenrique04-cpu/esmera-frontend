@@ -87,7 +87,7 @@ for (const width of WIDTHS) {
   });
   // Pop-up de Presenteáveis suprimido nas capturas comuns.
   await context.addInitScript(() => {
-    try { sessionStorage.setItem("esmera:gift-popup-seen", "1"); } catch {}
+    try { sessionStorage.setItem("esmera:gift-popup-seen", "1"); } catch { /* armazenamento bloqueado: segue sem ele */ }
   });
   const page = await context.newPage();
   const errors = [];
