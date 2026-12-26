@@ -1,5 +1,10 @@
+import {
+  openFavorites,
+  readWishlistIds,
+  subscribeWishlist,
+} from "../lib/esmera/wishlist.ts";
 import { optimizePayloadMediaURL } from "../lib/esmera/mediaVariant.ts";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import DynamicMenu from "./DynamicMenu.tsx";
 import type { HeaderVariant } from "../lib/esmera/shellData.ts";
 import type { NavigationNode } from "../lib/payload/navigation.ts";
@@ -11,8 +16,15 @@ import {
   framePersonalizationKey,
   frameSizeLabel,
   isFramePersonalizationProduct,
+  validateFramePersonalization,
 } from "../lib/esmera/framePersonalization.ts";
+import { buildInstallmentFromPriceCents } from "../lib/esmera/productCard.ts";
 import { useMenuNavigationCoordinator } from "../lib/esmera/useMenuNavigationCoordinator.ts";
+import {
+  type StoredCartItem,
+  storedToProduct,
+} from "../lib/esmera/cartStorage.ts";
+import { repeatedTitleDetails } from "../lib/esmera/titleDetails.ts";
 
 type Overlay = "search" | "enquiry" | null;
 type OverlayPhase = "closed" | "opening" | "open" | "closing";
@@ -22,26 +34,6 @@ type CartItem = {
   quantity: number;
   variant?: EsmeraVariant;
   personalization?: FramePersonalization;
-};
-type StoredCartItem = {
-  id: string;
-  slug: string;
-  title: string;
-  image: string;
-  alt: string;
-  availability: EsmeraObject["availability"];
-  priceMode: "fixed" | "inquiry";
-  priceCents: number | null;
-  formattedPrice: string;
-  quantity: number;
-  personalization?: FramePersonalization;
-  variant?: {
-    sku: string;
-    label: string;
-    priceMode: "fixed" | "inquiry";
-    priceCents: number | null;
-    formattedPrice: string;
-  };
 };
 
 export interface Props {
@@ -63,30 +55,6 @@ const FOCUSABLE_SELECTOR = [
   "textarea:not([disabled])",
   '[tabindex]:not([tabindex="-1"])',
 ].join(",");
-
-const emptyProduct = (item: StoredCartItem): EsmeraObject => ({
-  id: item.id,
-  slug: item.slug,
-  code: "",
-  title: item.title,
-  image: item.image,
-  alt: item.alt,
-  gallery: [{
-    url: item.image,
-    alt: item.alt,
-    key: "cart",
-    role: "cover",
-  }],
-  availability: item.availability,
-  attributes: [],
-  priceMode: item.priceMode,
-  priceCents: item.priceCents,
-  formattedPrice: item.formattedPrice,
-  isInquiry: item.priceMode === "inquiry",
-  variants: [],
-  seo: { title: "", description: "", noindex: false },
-  price: item.formattedPrice,
-});
 
 const formatBRL = (cents: number) =>
   new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
@@ -168,6 +136,16 @@ function BagIcon() {
   );
 }
 
+/** Termos que existem no catálogo, sugeridos com a busca vazia. */
+const SEARCH_SUGGESTIONS = [
+  "Rocha de esmeralda",
+  "Bege Bahia",
+  "Serpentinita",
+  "Kit lavabo",
+  "Escultura",
+  "Bandeja",
+];
+
 function CloseIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
@@ -182,6 +160,24 @@ function CloseIcon() {
   );
 }
 
+/** Barras fixas que acompanham a header quando ela recolhe. */
+const HEADER_FOLLOWERS = [
+  ".esv-collection-bar",
+  ".esm-collection .utility-bar",
+  ".esm-gift .chapter-nav-bar",
+  ".esm-editorial .purchase-panel",
+  ".esv-privacy-nav",
+].join(", ");
+/** Mesmos tempos e curvas de `.esv-header` em shell.css. */
+const HEADER_HIDE_TIMING: KeyframeAnimationOptions = {
+  duration: 380,
+  easing: "cubic-bezier(.55, 0, .8, .2)",
+};
+const HEADER_SHOW_TIMING: KeyframeAnimationOptions = {
+  duration: 560,
+  easing: "cubic-bezier(.16, 1, .3, 1)",
+};
+
 export default function EsmeraHeader({
   logo,
   enquiryLabel,
@@ -195,6 +191,10 @@ export default function EsmeraHeader({
   const [overlayPhase, setOverlayPhase] = useState<OverlayPhase>("closed");
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartReady, setCartReady] = useState(false);
+  const [lastRemoved, setLastRemoved] = useState<
+    { item: CartItem; index: number } | null
+  >(null);
+  const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [wishlistCount, setWishlistCount] = useState(0);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<EsmeraObject[]>([]);
@@ -202,6 +202,9 @@ export default function EsmeraHeader({
     "idle" | "loading" | "ready" | "error"
   >("idle");
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isRetracted, setIsRetracted] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const keepHeaderRef = useRef(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [desktopMenuHovered, setDesktopMenuHovered] = useState(false);
   const searchInput = useRef<HTMLInputElement>(null);
@@ -251,7 +254,9 @@ export default function EsmeraHeader({
     product: EsmeraObject,
     variant?: EsmeraVariant,
     personalization?: FramePersonalization,
+    quantity = 1,
   ) => {
+    const amount = Math.max(1, Math.min(99, Math.floor(quantity) || 1));
     const key = [
       product.id,
       variant?.sku ?? "base",
@@ -260,11 +265,14 @@ export default function EsmeraHeader({
     setCart((current) => {
       const existing = current.find((item) => cartItemKey(item) === key);
       if (!existing) {
-        return [...current, { product, variant, personalization, quantity: 1 }];
+        return [
+          ...current,
+          { product, variant, personalization, quantity: amount },
+        ];
       }
       return current.map((item) =>
         cartItemKey(item) === key
-          ? { ...item, quantity: item.quantity + 1 }
+          ? { ...item, quantity: item.quantity + amount }
           : item
       );
     });
@@ -273,39 +281,33 @@ export default function EsmeraHeader({
   useEffect(() => () => clearOverlayExit(), []);
 
   useEffect(() => {
-    const updateWishlistCount = () => {
-      try {
-        const raw = globalThis.localStorage?.getItem("esmera:wishlist");
-        const parsed = raw ? JSON.parse(raw) : [];
-        setWishlistCount(
-          Array.isArray(parsed) ? new Set(parsed.map(String)).size : 0,
-        );
-      } catch {
-        setWishlistCount(0);
-      }
-    };
-
+    const updateWishlistCount = () =>
+      setWishlistCount(readWishlistIds().length);
     updateWishlistCount();
-    globalThis.addEventListener("esmera:wishlist-sync", updateWishlistCount);
-    globalThis.addEventListener("storage", updateWishlistCount);
-    return () => {
-      globalThis.removeEventListener(
-        "esmera:wishlist-sync",
-        updateWishlistCount,
-      );
-      globalThis.removeEventListener("storage", updateWishlistCount);
-    };
+    return subscribeWishlist(updateWishlistCount);
   }, []);
 
   useEffect(() => {
     let frame = 0;
+    let lastY = Math.max(0, globalThis.scrollY || 0);
     const update = () => {
       frame = 0;
       if (document.body.style.position === "fixed") return;
-      setIsScrolled((previous) => {
-        const y = globalThis.scrollY || 0;
-        return previous ? y > 8 : y > 24;
-      });
+      const y = Math.max(0, globalThis.scrollY || 0);
+      setIsScrolled((previous) => previous ? y > 8 : y > 24);
+      // Padrão das casas de luxo: rolar para baixo recolhe a header,
+      // qualquer gesto para cima a traz de volta.
+      const delta = y - lastY;
+      const header = headerRef.current;
+      const limit = header ? header.offsetHeight : 0;
+      if (y <= limit || keepHeaderRef.current) {
+        lastY = y;
+        setIsRetracted(false);
+        return;
+      }
+      if (Math.abs(delta) < 8) return;
+      lastY = y;
+      setIsRetracted(delta > 0 && !header?.contains(document.activeElement));
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -411,7 +413,7 @@ export default function EsmeraHeader({
       if (Array.isArray(parsed)) {
         setCart(
           parsed.filter((item) => item.id && item.quantity > 0).map((item) => ({
-            product: emptyProduct(item),
+            product: storedToProduct(item),
             quantity: item.quantity,
             personalization: coerceFramePersonalization(item.personalization),
             variant: item.variant
@@ -440,6 +442,7 @@ export default function EsmeraHeader({
       id: product.id,
       slug: product.slug,
       title: product.title,
+      subtitle: product.subtitle,
       image: product.image,
       alt: product.alt,
       availability: product.availability,
@@ -466,6 +469,11 @@ export default function EsmeraHeader({
     } catch {
       // Ignore quota/privacy errors.
     }
+    globalThis.dispatchEvent(
+      new CustomEvent("esmera:bag-sync", {
+        detail: { ids: cart.map((item) => item.product.id) },
+      }),
+    );
   }, [cart, cartReady]);
 
   useEffect(() => {
@@ -507,17 +515,26 @@ export default function EsmeraHeader({
     const add = (event: Event) => {
       const detail = (event as CustomEvent<{
         product?: EsmeraObject;
+        variant?: EsmeraVariant;
+        deferOpen?: boolean;
+        onAdded?: () => void;
         personalization?: unknown;
         trigger?: HTMLElement;
         handoff?: boolean;
+        /** Quantidade escolhida no modal da peça; padrão 1. */
+        quantity?: number;
       }>).detail;
       const product = detail?.product;
-      if (!product) return;
+      if (!product || product.availability === "archive") return;
 
       const personalization = coerceFramePersonalization(
         detail?.personalization,
       );
-      if (isFramePersonalizationProduct(product) && !personalization) {
+      if (
+        isFramePersonalizationProduct(product) &&
+        (!personalization || validateFramePersonalization(personalization))
+      ) {
+        if (detail?.deferOpen) return;
         globalThis.dispatchEvent(
           new CustomEvent("esmera:open-product", {
             detail: {
@@ -532,14 +549,29 @@ export default function EsmeraHeader({
 
       addToCart(
         product,
-        product.variants.find((variant) => !variant.disabled),
+        product.variants.find((variant) =>
+          variant.sku === detail?.variant?.sku && !variant.disabled
+        ) ?? product.variants.find((variant) => !variant.disabled),
         personalization,
+        detail?.quantity,
       );
-      overlayHandoffRef.current = Boolean(detail?.handoff);
-      openOverlay("enquiry");
+      if (typeof detail?.onAdded === "function") detail.onAdded();
+      if (!detail?.deferOpen) {
+        overlayHandoffRef.current = Boolean(detail?.handoff);
+        openOverlay("enquiry");
+      }
     };
+    const openBag = (event: Event) =>
+      openOverlay(
+        "enquiry",
+        (event as CustomEvent<{ trigger?: HTMLElement }>).detail?.trigger,
+      );
     globalThis.addEventListener("esmera:add-to-enquiry", add);
-    return () => globalThis.removeEventListener("esmera:add-to-enquiry", add);
+    globalThis.addEventListener("esmera:open-bag", openBag);
+    return () => {
+      globalThis.removeEventListener("esmera:add-to-enquiry", add);
+      globalThis.removeEventListener("esmera:open-bag", openBag);
+    };
   }, []);
 
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
@@ -553,6 +585,8 @@ export default function EsmeraHeader({
   const hasInquiry = cart.some((item) =>
     (item.variant?.priceMode ?? item.product.priceMode) === "inquiry"
   );
+  // Só na tela do carrinho; a mensagem do WhatsApp abaixo não muda.
+  const cartDetails = repeatedTitleDetails(cart.map((item) => item.product));
   const message = [
     "Olá, gostaria de finalizar este carrinho Esméra:",
     ...cart.map(({ product, quantity, variant, personalization }) => {
@@ -579,20 +613,104 @@ export default function EsmeraHeader({
     hasInquiry ? "Itens sob consulta serão confirmados pela curadoria." : "",
   ].filter(Boolean).join("\n");
   const sendHref = checkoutHref(whatsappHref, message);
+  const installment = buildInstallmentFromPriceCents(subtotal);
+  const subtotalInstallment = installment
+    ? `${installment.prefix}${installment.emphasis}${installment.suffix}`
+    : "";
+
+  const clearUndo = () => {
+    if (undoTimer.current !== null) {
+      globalThis.clearTimeout(undoTimer.current);
+      undoTimer.current = null;
+    }
+  };
+
+  const removeFromCart = (key: string) => {
+    const index = cart.findIndex((candidate) => cartItemKey(candidate) === key);
+    if (index < 0) return;
+    clearUndo();
+    setLastRemoved({ item: cart[index], index });
+    setCart((current) =>
+      current.filter((candidate) => cartItemKey(candidate) !== key)
+    );
+    undoTimer.current = globalThis.setTimeout(() => {
+      undoTimer.current = null;
+      setLastRemoved(null);
+    }, 4200);
+  };
+
+  const undoRemove = () => {
+    if (!lastRemoved) return;
+    clearUndo();
+    const { item, index } = lastRemoved;
+    setCart((current) => {
+      const next = [...current];
+      next.splice(Math.min(index, next.length), 0, item);
+      return next;
+    });
+    setLastRemoved(null);
+  };
   const headerSurface: HeaderSurface = megaOpen || desktopMenuHovered
     ? "mega"
     : variant === "solid" || isScrolled
     ? "solid"
     : "hero";
   const isSolid = headerSurface !== "hero";
-  const overlayTitle = overlay === "search" ? "Busca" : "Carrinho";
+
+  useEffect(() => {
+    keepHeaderRef.current = megaOpen || desktopMenuHovered;
+    if (keepHeaderRef.current) setIsRetracted(false);
+  }, [megaOpen, desktopMenuHovered]);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const reveal = () => setIsRetracted(false);
+    header.addEventListener("focusin", reveal);
+    return () => header.removeEventListener("focusin", reveal);
+  }, []);
+
+  // As barras fixas que encostam na header (filtros da coleção, capítulos dos
+  // presenteáveis, coluna de compra) trocam de `top` no mesmo quadro em que a
+  // header recolhe, e o deslocamento é animado com transform (FLIP), no mesmo
+  // tempo e curva da header. Assim as duas andam juntas, na GPU, e uma barra
+  // que ainda não está presa no topo não se mexe.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (root.classList.contains("esv-header-retracted") === isRetracted) {
+      return;
+    }
+    const followers = Array.from(
+      document.querySelectorAll<HTMLElement>(HEADER_FOLLOWERS),
+    );
+    const before = followers.map((el) => el.getBoundingClientRect().top);
+    for (const el of followers) {
+      for (const animation of el.getAnimations()) animation.cancel();
+    }
+    root.classList.toggle("esv-header-retracted", isRetracted);
+    if (globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    followers.forEach((el, index) => {
+      const delta = before[index] - el.getBoundingClientRect().top;
+      if (Math.abs(delta) < 0.5) return;
+      el.animate(
+        [
+          { transform: `translate3d(0, ${delta}px, 0)` },
+          { transform: "translate3d(0, 0, 0)" },
+        ],
+        isRetracted ? HEADER_HIDE_TIMING : HEADER_SHOW_TIMING,
+      );
+    });
+  }, [isRetracted]);
+  const overlayTitle = overlay === "search" ? "Buscar" : "Carrinho";
 
   useEffect(() => {
     const themeColor = document.querySelector<HTMLMetaElement>(
       'meta[name="theme-color"]',
     );
     if (!themeColor) return;
-    themeColor.content = headerSurface === "hero" ? "#111210" : "#F3F0E8";
+    themeColor.content = headerSurface === "hero" ? "#1B1A17" : "#F4F1EA";
   }, [headerSurface]);
 
   const openSearchProduct = (product: EsmeraObject) => {
@@ -608,13 +726,26 @@ export default function EsmeraHeader({
   return (
     <>
       <header
+        ref={headerRef}
         class={`esv-header${isSolid ? " is-solid" : ""}${
-          megaOpen ? " is-mega-open" : ""
-        }`}
+          isRetracted ? " is-retracted" : ""
+        }${megaOpen ? " is-mega-open" : ""}`}
         data-header-variant={variant}
         data-header-state={isSolid ? "solid" : "transparent"}
         data-header-surface={headerSurface}
       >
+        <a class="esv-wordmark" aria-label={`${logo} — início`} href="/">
+          <img
+            class="esv-brand-image esv-header-logo-image"
+            src="/esmera-wordmark.png"
+            alt=""
+            width="1222"
+            height="288"
+            loading="eager"
+            decoding="async"
+            style={isSolid ? undefined : "filter:brightness(0) invert(1)"}
+          />
+        </a>
         <DynamicMenu
           items={menu}
           whatsappHref={whatsappHref}
@@ -622,18 +753,6 @@ export default function EsmeraHeader({
           onMegaChange={setMegaOpen}
           onDesktopHoverChange={setDesktopMenuHovered}
         />
-        <a class="esv-wordmark" aria-label={`${logo} — início`} href="/">
-          <img
-            class="esv-brand-image esv-header-logo-image"
-            src="/esmera-logo.png"
-            alt=""
-            width="1225"
-            height="369"
-            loading="eager"
-            decoding="async"
-            style={isSolid ? undefined : "filter:brightness(0) invert(1)"}
-          />
-        </a>
         <div class="esv-header-actions">
           <button
             class="esv-header-icon esv-search-trigger"
@@ -643,10 +762,18 @@ export default function EsmeraHeader({
             onClick={(event) => openOverlay("search", event.currentTarget)}
           >
             <SearchIcon />
+            <span class="esv-header-text" aria-hidden="true">Buscar</span>
           </button>
           <a
             class="esv-header-icon esv-wishlist-header-link"
             href="/favoritos"
+            aria-haspopup="dialog"
+            onClick={(event) => {
+              // A gaveta "Meus Favoritos" abre no lugar; /favoritos fica
+              // como página para quem chega sem JavaScript.
+              event.preventDefault();
+              openFavorites();
+            }}
             aria-label={wishlistCount > 0
               ? `Meus favoritos, ${wishlistCount} ${
                 wishlistCount === 1 ? "peça" : "peças"
@@ -655,6 +782,7 @@ export default function EsmeraHeader({
             title="Meus favoritos"
           >
             <HeartIcon filled={wishlistCount > 0} />
+            <span class="esv-header-text" aria-hidden="true">Favoritos</span>
             {wishlistCount > 0 && (
               <sup key={wishlistCount} aria-live="polite">{wishlistCount}</sup>
             )}
@@ -700,40 +828,29 @@ export default function EsmeraHeader({
               }
             }}
           >
+            {/* Protótipo: título simples à esquerda, "Fechar" em texto. */}
             <div class="esv-panel-header">
-              <a
-                class="esv-panel-wordmark"
-                href="/"
-                aria-label={`${logo} — início`}
-              >
-                <img
-                  class="esv-brand-image esv-panel-logo-image"
-                  src="/esmera-logo.png"
-                  alt=""
-                  width="1225"
-                  height="369"
-                  decoding="async"
-                />
-              </a>
-              <span id="esv-overlay-title" class="esv-sr-only">
+              <h2 id="esv-overlay-title" class="esv-panel-title">
                 {overlayTitle}
-              </span>
+                {overlay === "enquiry" && cartCount > 0 && (
+                  <span class="esv-panel-count">
+                    {cartCount === 1 ? "1 peça" : `${cartCount} peças`}
+                  </span>
+                )}
+              </h2>
               <button
                 class="esv-panel-close"
                 type="button"
                 aria-label={`Fechar ${overlayTitle.toLowerCase()}`}
                 onClick={() => closeAll()}
               >
+                <span aria-hidden="true">Fechar</span>
                 <CloseIcon />
               </button>
             </div>
 
             {overlay === "search" && (
               <div class="esv-header-search" role="search">
-                <div class="esv-panel-intro">
-                  <p class="esv-kicker">Busca</p>
-                  <h2>Encontrar um objeto</h2>
-                </div>
                 <label class="esv-sr-only" for="esv-search-input">
                   Buscar por nome, código ou material
                 </label>
@@ -747,7 +864,7 @@ export default function EsmeraHeader({
                       setQuery(event.currentTarget.value)}
                     autocomplete="off"
                     inputmode="search"
-                    placeholder="Nome, código ou material"
+                    placeholder="O que você procura?"
                     data-autofocus="true"
                   />
                   {query && (
@@ -765,10 +882,34 @@ export default function EsmeraHeader({
                   {searchState === "error" && (
                     <p role="alert">Não foi possível buscar agora.</p>
                   )}
-                  {searchState === "idle" && (
+                  {searchState === "idle" && query.trim().length > 0 && (
                     <p>Digite ao menos dois caracteres.</p>
                   )}
+                  {searchState === "ready" && results.length > 0 && (
+                    <p class="esv-search-summary">
+                      <span>Peças para “{query.trim()}”</span>
+                      <a
+                        href={`/colecao?q=${encodeURIComponent(query.trim())}`}
+                      >
+                        Ver todos os resultados
+                      </a>
+                    </p>
+                  )}
                 </div>
+                {query.trim().length === 0 && (
+                  <div class="esv-search-suggestions">
+                    <span>Mais procurados</span>
+                    {SEARCH_SUGGESTIONS.map((term) => (
+                      <button
+                        key={term}
+                        type="button"
+                        onClick={() => setQuery(term)}
+                      >
+                        {term}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <div class="esv-search-results">
                   {results.map((item) => (
                     <button
@@ -779,11 +920,10 @@ export default function EsmeraHeader({
                       <img
                         src={optimizePayloadMediaURL(item.image, 480)}
                         alt=""
-                        width="72"
-                        height="88"
+                        width="240"
+                        height="300"
                       />
                       <span>
-                        <small>{item.material || item.code}</small>
                         <strong>{item.title}</strong>
                         <em>{item.formattedPrice}</em>
                       </span>
@@ -797,23 +937,44 @@ export default function EsmeraHeader({
             )}
 
             {overlay === "enquiry" && (
-              <div class="esv-enquiry-panel esv-cart-panel">
-                <div class="esv-panel-intro">
-                  <p class="esv-kicker">Carrinho</p>
-                  <h2>Seleção atual</h2>
-                </div>
-                {cart.length === 0
-                  ? (
-                    <div class="esv-cart-empty">
-                      <p>Seu carrinho está vazio.</p>
-                      <a href="/colecao">Explorar objetos</a>
-                    </div>
-                  )
-                  : (
-                    <>
+              <div class="esv-enquiry-panel esv-cart-panel esm-bag">
+                <div class="esm-bag-scroll">
+                  {cart.length === 0
+                    ? (
+                      <div class="esv-cart-empty esm-bag-empty">
+                        <div class="esm-bag-empty-icon" aria-hidden="true">
+                          <BagIcon />
+                        </div>
+                        <p class="esm-bag-empty-title">
+                          Seu carrinho está vazio.
+                        </p>
+                        <a class="esm-bag-outline" href="/colecao">
+                          Explorar coleção
+                        </a>
+                      </div>
+                    )
+                    : (
                       <div class="esv-enquiry-list esv-cart-list">
                         {cart.map((item) => {
                           const key = cartItemKey(item);
+                          const unitCents = item.variant?.priceCents ??
+                            item.product.priceCents;
+                          const unitLabel = item.variant?.formattedPrice ??
+                            item.product.formattedPrice;
+                          const lineLabel = typeof unitCents === "number" &&
+                              unitCents > 0
+                            ? formatBRL(unitCents * item.quantity)
+                            : unitLabel;
+                          const meta = [
+                            item.variant?.label,
+                            item.personalization
+                              ? `${
+                                frameSizeLabel(item.personalization.size)
+                              } · ${
+                                frameFinishLabel(item.personalization.finish)
+                              }`
+                              : null,
+                          ].filter(Boolean).join(" · ");
                           return (
                             <div class="esv-cart-item" key={key}>
                               <a
@@ -826,125 +987,155 @@ export default function EsmeraHeader({
                                     480,
                                   )}
                                   alt=""
-                                  width="74"
-                                  height="90"
+                                  width="100"
+                                  height="75"
                                 />
                               </a>
-                              <span class="esv-cart-item-copy">
-                                <strong>{item.product.title}</strong>
-                                {item.variant?.label && (
-                                  <small>{item.variant.label}</small>
-                                )}
-                                {item.personalization && (
-                                  <span class="esv-cart-personalization">
-                                    <small>
-                                      {frameSizeLabel(
-                                        item.personalization.size,
-                                      )} · {frameFinishLabel(
-                                        item.personalization.finish,
-                                      )}
-                                    </small>
-                                    <span>“{item.personalization.text}”</span>
-                                  </span>
-                                )}
-                                <em class="esv-cart-item-price">
-                                  {item.variant?.formattedPrice ??
-                                    item.product.formattedPrice}
-                                </em>
-                              </span>
-                              <div class="esv-cart-item-actions">
-                                <div
-                                  class="esv-cart-quantity"
-                                  aria-label="Quantidade"
-                                >
+                              <div class="esm-bag-item-body">
+                                <div class="esm-bag-item-top">
+                                  <p class="esm-bag-item-name">
+                                    {item.product.title}
+                                    {cartDetails.get(item.product.id) && (
+                                      <span class="esm-bag-item-detail">
+                                        <span class="esv-sr-only">,</span>{" "}
+                                        {cartDetails.get(item.product.id)}
+                                      </span>
+                                    )}
+                                  </p>
                                   <button
+                                    class="esv-cart-remove"
                                     type="button"
-                                    aria-label={`Diminuir quantidade de ${item.product.title}`}
-                                    disabled={item.quantity <= 1}
-                                    onClick={() =>
-                                      setCart((current) =>
-                                        current.map((candidate) =>
-                                          cartItemKey(candidate) === key
-                                            ? {
-                                              ...candidate,
-                                              quantity: Math.max(
-                                                1,
-                                                candidate.quantity - 1,
-                                              ),
-                                            }
-                                            : candidate
-                                        )
-                                      )}
+                                    aria-label={`Remover ${item.product.title}`}
+                                    onClick={() => removeFromCart(key)}
                                   >
-                                    −
-                                  </button>
-                                  <span>{item.quantity}</span>
-                                  <button
-                                    type="button"
-                                    aria-label={`Aumentar quantidade de ${item.product.title}`}
-                                    onClick={() =>
-                                      setCart((current) =>
-                                        current.map((candidate) =>
-                                          cartItemKey(candidate) === key
-                                            ? {
-                                              ...candidate,
-                                              quantity: candidate.quantity + 1,
-                                            }
-                                            : candidate
-                                        )
-                                      )}
-                                  >
-                                    +
+                                    Remover
                                   </button>
                                 </div>
-                                <button
-                                  class="esv-cart-remove"
-                                  type="button"
-                                  onClick={() =>
-                                    setCart((current) =>
-                                      current.filter((candidate) =>
-                                        cartItemKey(candidate) !== key
-                                      )
+                                {meta && (
+                                  <p class="esm-bag-item-meta">{meta}</p>
+                                )}
+                                {item.personalization && (
+                                  <div class="esv-cart-personalization esm-bag-custom">
+                                    <span class="esm-bag-custom-label">
+                                      {item.personalization.mode === "custom"
+                                        ? "Frase personalizada"
+                                        : "Frase pronta"}
+                                    </span>
+                                    <span class="esm-bag-custom-text">
+                                      “{item.personalization.text}”
+                                    </span>
+                                  </div>
+                                )}
+                                <div class="esm-bag-item-bottom">
+                                  <div
+                                    class="esv-cart-quantity"
+                                    aria-label="Quantidade"
+                                  >
+                                    <button
+                                      type="button"
+                                      aria-label={`Diminuir quantidade de ${item.product.title}`}
+                                      disabled={item.quantity <= 1}
+                                      onClick={() =>
+                                        setCart((current) =>
+                                          current.map((candidate) =>
+                                            cartItemKey(candidate) === key
+                                              ? {
+                                                ...candidate,
+                                                quantity: Math.max(
+                                                  1,
+                                                  candidate.quantity - 1,
+                                                ),
+                                              }
+                                              : candidate
+                                          )
+                                        )}
+                                    >
+                                      −
+                                    </button>
+                                    <span>{item.quantity}</span>
+                                    <button
+                                      type="button"
+                                      aria-label={`Aumentar quantidade de ${item.product.title}`}
+                                      onClick={() =>
+                                        setCart((current) =>
+                                          current.map((candidate) =>
+                                            cartItemKey(candidate) === key
+                                              ? {
+                                                ...candidate,
+                                                quantity: candidate.quantity +
+                                                  1,
+                                              }
+                                              : candidate
+                                          )
+                                        )}
+                                    >
+                                      +
+                                    </button>
+                                  </div>
+                                  <em class="esv-cart-item-price esm-bag-item-price">
+                                    {lineLabel}
+                                    {item.quantity > 1 && unitLabel && (
+                                      <small>{unitLabel} cada</small>
                                     )}
-                                >
-                                  Remover
-                                </button>
+                                  </em>
+                                </div>
                               </div>
                             </div>
                           );
                         })}
                       </div>
-                      <div class="esv-cart-summary">
-                        {subtotal > 0 && (
-                          <div>
-                            <span>Subtotal estimado</span>
-                            <strong>{formatBRL(subtotal)}</strong>
+                    )}
+                </div>
+
+                {cart.length > 0 && (
+                  <div class="esv-cart-summary esm-bag-footer">
+                    {subtotal > 0 && (
+                      <div class="esm-bag-subtotal">
+                        <span class="esm-bag-subtotal-label">Subtotal</span>
+                        <div>
+                          <div class="esm-bag-subtotal-value">
+                            {formatBRL(subtotal)}
                           </div>
-                        )}
-                        <p>
-                          A disponibilidade e os detalhes finais são confirmados
-                          pela curadoria.
-                        </p>
+                          {subtotalInstallment && (
+                            <div class="esm-bag-installments">
+                              {subtotalInstallment}
+                            </div>
+                          )}
+                        </div>
                       </div>
-                      {sendHref
-                        ? (
-                          <a
-                            class="esv-enquiry-send esv-cart-checkout"
-                            href={sendHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            Finalizar pelo WhatsApp
-                            <span aria-hidden="true">↗</span>
-                          </a>
-                        )
-                        : (
-                          <p class="esv-cart-channel-unavailable">
-                            Canal de atendimento temporariamente indisponível.
-                          </p>
-                        )}
-                    </>
-                  )}
+                    )}
+                    {sendHref
+                      ? (
+                        <a
+                          class="esv-enquiry-send esv-cart-checkout"
+                          href={sendHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Finalizar pelo WhatsApp
+                          <span aria-hidden="true">→</span>
+                        </a>
+                      )
+                      : (
+                        <p class="esv-cart-channel-unavailable">
+                          Canal de atendimento temporariamente indisponível.
+                        </p>
+                      )}
+                    <p class="esm-bag-micro">
+                      A disponibilidade e os detalhes finais são confirmados
+                      pela curadoria.
+                    </p>
+                  </div>
+                )}
+
+                {lastRemoved && (
+                  <div class="esm-bag-toast" role="status">
+                    <span>“{lastRemoved.item.product.title}” removido</span>
+                    <button type="button" onClick={undoRemove}>
+                      Desfazer
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </aside>

@@ -1,8 +1,8 @@
 import { asset, Head } from "$fresh/runtime.ts";
 import { defineApp } from "$fresh/server.ts";
+import { getPayloadBaseURL } from "../lib/payload/client.ts";
 import Theme from "../sections/Theme/Theme.tsx";
 import { Context } from "@deco/deco";
-import { isGiftLinePath } from "../lib/esmera/giftLine.ts";
 
 // Só coleções: os cards de produto abrem popup, que já antecipa os próprios dados.
 const SPECULATION_RULES = JSON.stringify({
@@ -16,29 +16,15 @@ const SPECULATION_RULES = JSON.stringify({
 
 export default defineApp(async (_req, ctx) => {
   const revision = await Context.active().release?.revision();
-  // Preserve the stable storefront token for unchanged CSS contracts and bump
-  // only the layers that own new visual behavior.
-  const storefrontStyleRevision = "2026-11-09-product-description-v38";
-  const productCardStyleRevision = "original-fallback-v6-20261008";
-  const collectionPaginationStyleRevision =
-    "explicit-page-navigation-v2-20261008";
-  const framePersonalizationStyleRevision = "2026-10-07-frame-v2";
-  const aboutStyleRevision = "2026-09-23-privacy-editorial-v2";
-  const homeStyleRevision = "2026-09-23-motion-handoff-v38";
-  const footerStyleRevision = "2026-08-15-footer-whatsapp-form-v3";
-  const homeArtDirectionRevision = "2026-10-07-home-card-ownership-v5";
-  const homeLengthRevision =
-    "2026-09-23-home-length-refinement-v5-tablet-section6";
-  const mobileRecoveryRevision = "2026-09-23-mobile-recovery-v5";
-  const shellCroRevision = "2026-09-23-shell-cro-v2";
-  const giftLineStyleRevision = "2026-11-09-gift-line-v2";
-  const giftPopupStyleRevision = "2026-11-09-gift-popup-v1";
+  // Folhas em static/css/ (redesign, Fase 0). A ordem dos <link> abaixo é a
+  // cascata; troque a revisão quando o CSS mudar para furar o cache da CDN.
+  const styleRevision = "2026-12-26-publicacao-2";
+  const css = (path: string) => asset(`/css/${path}?v=${styleRevision}`);
   const pathname = ctx.url.pathname;
   const isHome = pathname === "/";
   const isCatalog = pathname === "/colecao" || pathname.startsWith("/colecao/");
   const isAbout = pathname === "/sobre" || pathname === "/pagina/a-esmera";
   const isFavorites = pathname === "/favoritos";
-  const isGiftLine = isGiftLinePath(pathname);
   const hasProductCards = isHome || isCatalog || isFavorites;
   return (
     <>
@@ -63,93 +49,41 @@ export default defineApp(async (_req, ctx) => {
           href="https://cdn.jsdelivr.net/fontsource/fonts/inter@5.3.0/latin-300-normal.woff2"
         />
         <link
+          rel="preload"
+          as="font"
+          type="font/woff2"
+          crossorigin=""
+          href="https://cdn.jsdelivr.net/fontsource/fonts/plus-jakarta-sans@5.2.8/latin-300-normal.woff2"
+        />
+        <link
           rel="preconnect"
-          href="https://esmeracms-green.vercel.app"
+          href={getPayloadBaseURL()}
           crossorigin=""
         />
-        <link
-          rel="stylesheet"
-          href={asset(`/esmera-master.css?v=${storefrontStyleRevision}`)}
-        />
-        <link rel="stylesheet" href={asset("/esmera-finish.css")} />
-        <link
-          rel="stylesheet"
-          href={asset("/esmera-commerce-refine.css")}
-        />
+        <link rel="stylesheet" href={css("tokens.css")} />
+        <link rel="stylesheet" href={css("base.css")} />
         <link
           rel="preload"
           as="style"
-          href={asset(
-            `/esmera-product-modal.css?v=${storefrontStyleRevision}`,
-          )}
+          href={css("components/product-modal.css")}
         />
         <meta
           name="esmera-product-modal-css"
-          content={asset(
-            `/esmera-product-modal.css?v=${storefrontStyleRevision}`,
-          )}
+          content={css("components/product-modal.css")}
         />
 
-        {isHome && (
-          <>
-            <link
-              rel="stylesheet"
-              href={asset(
-                `/esmera-matter-interaction.css?v=${homeStyleRevision}`,
-              )}
-            />
-            <link
-              rel="stylesheet"
-              href={asset(
-                `/esmera-home-art-direction-v2.css?v=${homeArtDirectionRevision}`,
-              )}
-            />
-            <link
-              rel="stylesheet"
-              href={asset(
-                `/esmera-home-length-refinement-v3.css?v=${homeLengthRevision}`,
-              )}
-            />
-          </>
-        )}
+        {isHome && <link rel="stylesheet" href={css("pages/home.css")} />}
+        {isCatalog && <link rel="stylesheet" href={css("pages/colecao.css")} />}
         {isCatalog && (
-          <>
-            <link
-              rel="stylesheet"
-              href={asset(
-                `/esmera-catalog-v2.css?v=${storefrontStyleRevision}`,
-              )}
-            />
-            <link
-              rel="stylesheet"
-              href={asset(
-                `/esmera-collection-filter-v3.css?v=${storefrontStyleRevision}`,
-              )}
-            />
-            <link
-              rel="stylesheet"
-              href={asset(
-                `/esmera-collection-pagination.css?v=${collectionPaginationStyleRevision}`,
-              )}
-            />
-          </>
-        )}
-
-        <link
-          rel="stylesheet"
-          href={asset(`/esmera-header.css?v=${storefrontStyleRevision}`)}
-        />
-        <link
-          rel="stylesheet"
-          href={asset(`/esmera-shell-cro-v1.css?v=${shellCroRevision}`)}
-        />
-        {hasProductCards && (
           <link
             rel="stylesheet"
-            href={asset(
-              `/esmera-product-card.css?v=${productCardStyleRevision}`,
-            )}
+            href={css("components/collection-product-card.css")}
           />
+        )}
+
+        <link rel="stylesheet" href={css("shell.css")} />
+        {hasProductCards && (
+          <link rel="stylesheet" href={css("components/product-card.css")} />
         )}
         <script
           type="speculationrules"
@@ -159,53 +93,22 @@ export default defineApp(async (_req, ctx) => {
         {hasProductCards && (
           <script
             defer
-            src={asset(
-              `/esmera-card-image-health.js?v=${productCardStyleRevision}`,
-            )}
+            src={asset(`/esmera-card-image-health.js?v=${styleRevision}`)}
           />
         )}
         <link
           rel="stylesheet"
-          href={asset(
-            `/esmera-frame-personalization.css?v=${framePersonalizationStyleRevision}`,
-          )}
+          href={css("components/frame-personalization.css")}
         />
-        <link
-          rel="stylesheet"
-          href={asset(`/esmera-motion-v2.css?v=${homeStyleRevision}`)}
-        />
-        <link
-          rel="stylesheet"
-          href={asset("/esmera-accessibility-p1-v1.css")}
-        />
-        {isAbout && (
-          <link
-            rel="stylesheet"
-            href={asset(`/esmera-about-page.css?v=${aboutStyleRevision}`)}
-          />
+        <link rel="stylesheet" href={css("motion.css")} />
+        {isAbout && <link rel="stylesheet" href={css("pages/a-esmera.css")} />}
+        {isFavorites && (
+          <link rel="stylesheet" href={css("pages/favoritos.css")} />
         )}
-        <link
-          rel="stylesheet"
-          href={asset(`/esmera-footer.css?v=${footerStyleRevision}`)}
-        />
-        <link
-          rel="stylesheet"
-          href={asset(
-            `/esmera-mobile-recovery-v4.css?v=${mobileRecoveryRevision}`,
-          )}
-        />
-        {isGiftLine && (
-          <link
-            rel="stylesheet"
-            href={asset(
-              `/esmera-gift-line.css?v=${giftLineStyleRevision}`,
-            )}
-          />
-        )}
-        <link
-          rel="stylesheet"
-          href={asset(`/esmera-gift-popup.css?v=${giftPopupStyleRevision}`)}
-        />
+        <link rel="stylesheet" href={css("footer.css")} />
+        <link rel="stylesheet" href={css("mobile.css")} />
+        <link rel="stylesheet" href={css("components/esm-drawers.css")} />
+        <link rel="stylesheet" href={css("components/esm-favorites.css")} />
 
         <meta
           name="viewport"
@@ -219,7 +122,7 @@ export default defineApp(async (_req, ctx) => {
           href={asset("/favicon-esmera.svg?v=20260822")}
         />
         <link rel="apple-touch-icon" href={asset("/apple-touch-icon.png")} />
-        <meta name="theme-color" content="#111210" />
+        <meta name="theme-color" content="#F4F1EA" />
       </Head>
 
       <ctx.Component />

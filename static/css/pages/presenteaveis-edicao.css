@@ -1,0 +1,1122 @@
+/* ESMÉRA — Presenteáveis · Edição Cápsula de Natal
+ * Modelo: esm_ra_cole_o_de_natal_edi_o_editorial.html, integralmente, dentro
+ * de @scope (.esm-gift). O cabeçalho, a sacola, a compra rápida e o rodapé
+ * são os do site; aqui ficam a abertura, os capítulos, o índice e o gesto.
+ */
+
+@scope (.esm-gift) {
+    :scope {
+      --bg-sand: #F6F4EF;
+      --bg-sand-deep: #EFECE4;
+      --surface-white: #FFFFFF;
+      --emerald: #163326;
+      --emerald-deep: #10261C;
+      --emerald-hover: #0C1E16;
+      --champagne: #C9AE7B;
+      --ink: #1E1E1C;
+      --ink-muted: #52504A; /* WCAG AA >= 4.5:1 */
+      --ink-on-dark: #F6F4EF;
+      --ink-on-dark-muted: rgba(246, 244, 239, 0.76);
+      --line: rgba(30, 30, 28, 0.10);
+      --line-strong: rgba(30, 30, 28, 0.24);
+      --line-on-dark: rgba(246, 244, 239, 0.14);
+      --max-w: 1440px;
+      --container-px: 40px;
+      --ease: var(--ease-esmera);
+    }
+
+
+    :scope {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-sand);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :where(*, *::before, *::after) {
+      box-sizing: border-box;
+    }
+
+    /* Especificidade zero: as margens das classes do modelo prevalecem. */
+    :where(h1, h2, h3, p) {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 1.5px solid var(--emerald);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-left: var(--container-px);
+      padding-right: var(--container-px);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .eyebrow-light {
+      color: var(--ink-on-dark-muted);
+    }
+
+    .chapter-title {
+      font-size: clamp(30px, 3.2vw, 44px);
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .chapter-desc {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      max-width: 480px;
+    }
+
+    /* Botões Padrão */
+    .btn-emerald {
+      height: 46px;
+      padding: 0 24px;
+      background-color: var(--emerald);
+      color: var(--bg-sand);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .btn-emerald:hover {
+      background-color: var(--emerald-hover);
+    }
+
+    .btn-ghost {
+      height: 46px;
+      padding: 0 20px;
+      border: 1px solid var(--line-strong);
+      background-color: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      background-color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* ==========================================================================
+       5. ABERTURA IMERSIVA (CÁPSULA EM VERDE ESMERALDA PROFUNDO)
+       ========================================================================== */
+    .capsule-hero {
+      background:
+        radial-gradient(circle at 74% 38%, rgba(201, 174, 123, 0.16) 0%, rgba(22, 51, 38, 0) 48%),
+        linear-gradient(135deg, #163326 0%, #10261C 100%);
+      color: var(--ink-on-dark);
+      padding: 56px 0 68px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 64px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 4.4vw, 58px);
+      font-weight: 300;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--ink-on-dark);
+      margin-top: 16px;
+      margin-bottom: 22px;
+    }
+
+    .hero-lead {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.72;
+      color: var(--ink-on-dark-muted);
+      max-width: 470px;
+      margin-bottom: 36px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .btn-sand {
+      height: 46px;
+      padding: 0 26px;
+      background-color: var(--bg-sand);
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-sand:hover {
+      background-color: #FFFFFF;
+    }
+
+    .hero-index-link {
+      font-size: 12px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-on-dark);
+      border-bottom: 1px solid rgba(246, 244, 239, 0.35);
+      padding-bottom: 4px;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .hero-index-link:hover {
+      border-color: var(--champagne);
+      opacity: 0.85;
+    }
+
+    .hero-artwork {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border: 1px solid var(--line-on-dark);
+      overflow: hidden;
+      position: relative;
+      background-color: #0E2219;
+    }
+
+    .hero-artwork svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ==========================================================================
+       6. FAIXA STICKY DE CAPÍTULOS (SINCRONIZADA COM --header-h)
+       ========================================================================== */
+    .chapter-nav-bar {
+      position: sticky;
+      top: var(--header-h);
+      z-index: 35;
+      background-color: rgba(246, 244, 239, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chapter-nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--container-px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .chapter-nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chapter-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .chapter-link {
+      position: relative;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 16px 0;
+      font-size: 12px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .chapter-link-num {
+      font-size: 12px;
+      color: var(--emerald);
+      opacity: 0.8;
+    }
+
+    .chapter-link:hover,
+    .chapter-link.is-active {
+      color: var(--ink);
+    }
+
+    .chapter-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background-color: var(--emerald);
+      transform: scaleX(0);
+      transition: transform 0.25s var(--ease);
+    }
+
+    .chapter-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .chapter-meta-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       7. CAPÍTULOS EDITORIAIS & RITMO DE FUNDO
+       ========================================================================== */
+    .chapter-section {
+      padding: 96px 0;
+      scroll-margin-top: calc(var(--header-h) + 52px);
+      border-top: 1px solid var(--line);
+    }
+
+    .chapter-section.no-border {
+      border-top: none;
+    }
+
+    .chapter-section.bg-sand {
+      background-color: var(--bg-sand);
+    }
+
+    .chapter-section.bg-deep {
+      background-color: var(--bg-sand-deep);
+    }
+
+    /* Reveal sutil no scroll */
+    .chapter-section.reveal-ready {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease), transform var(--motion-image) var(--ease-esmera);
+    }
+
+    .chapter-section.reveal-ready.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chapter-head-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 52px;
+    }
+
+    .chapter-head-split .chapter-title {
+      margin-top: 12px;
+    }
+
+    .chapter-head-split .chapter-desc {
+      justify-self: end;
+    }
+
+    .chapter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       8. CAPÍTULO 01 — SÉRIE LUZ (PALCO INTERATIVO P · M · G + DIA / MEIA-LUZ)
+       ========================================================================== */
+    .luz-spread {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 64px;
+      align-items: center;
+    }
+
+    .luz-stage-wrap {
+      width: 100%;
+    }
+
+    .luz-stage {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-sand-deep);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .luz-stage-view {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      animation: softReveal 0.42s var(--ease);
+    }
+
+    @keyframes softReveal {
+      from { opacity: 0.45; transform: scale(1.015); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .luz-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transition: opacity 0.48s var(--ease), transform var(--motion-image) var(--ease-esmera);
+    }
+
+    .luz-layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .luz-layer.secondary {
+      opacity: 0;
+    }
+
+    .luz-stage:hover .luz-layer.secondary,
+    .luz-stage.is-night .luz-layer.secondary {
+      opacity: 1;
+    }
+
+    .luz-stage:hover .luz-layer.primary {
+      transform: scale(1.02);
+    }
+
+    .light-mode-toggle {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 3;
+      display: inline-flex;
+      background-color: rgba(246, 244, 239, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .light-mode-btn {
+      padding: 6px 12px;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .light-mode-btn.is-active {
+      background-color: var(--emerald);
+      color: var(--bg-sand);
+    }
+
+    .luz-stage-caption {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .luz-copy .chapter-title {
+      margin-top: 12px;
+      margin-bottom: 16px;
+    }
+
+    .luz-copy .chapter-desc {
+      margin-bottom: 30px;
+    }
+
+    /* Seletor de escalas P · M · G (zero layout shift no estado ativo) */
+    .scale-selector {
+      border-top: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+
+    .scale-row {
+      width: 100%;
+      padding: 18px 16px;
+      border-bottom: 1px solid var(--line);
+      border-left: 2px solid transparent;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      transition: background-color 0.22s ease, border-left-color 0.22s ease;
+    }
+
+    .scale-row:hover {
+      background-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .scale-row.is-active {
+      background-color: var(--surface-white);
+      border-left-color: var(--emerald);
+    }
+
+    .scale-badge {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .scale-row.is-active .scale-badge {
+      background-color: var(--emerald);
+      border-color: var(--emerald);
+      color: var(--bg-sand);
+    }
+
+    .scale-name {
+      display: block;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .scale-note {
+      display: block;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .scale-price-col {
+      text-align: right;
+    }
+
+    .scale-price {
+      display: block;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .scale-inst {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       9. CAPÍTULO 02 — PALAVRA DE LUZ (DUETO ASSIMÉTRICO) & CAPÍTULO 03 — BRISA
+       ========================================================================== */
+    .duet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px;
+      align-items: start;
+    }
+
+    .duet-card.is-offset {
+      margin-top: 64px;
+    }
+
+    .editorial-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-sand);
+      overflow: hidden;
+      margin-bottom: 22px;
+      cursor: pointer;
+    }
+
+    .view-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transition: opacity 0.48s var(--ease), transform var(--motion-image) var(--ease-esmera);
+    }
+
+    .view-layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .view-layer.secondary {
+      opacity: 0;
+    }
+
+    .editorial-media:hover .view-layer.primary {
+      transform: scale(1.03);
+    }
+
+    .editorial-media:hover .view-layer.secondary {
+      opacity: 1;
+    }
+
+    .duet-info {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .duet-size-tag {
+      font-size: 12px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+
+    .duet-name {
+      font-size: 24px;
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .duet-price-box {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .duet-price {
+      display: block;
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .duet-installments {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .duet-desc {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+      max-width: 460px;
+    }
+
+    /* Capítulo 03 — Brisa */
+    .brisa-spread {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 64px;
+      align-items: center;
+    }
+
+    .brisa-specs {
+      border-top: 1px solid var(--line);
+      margin: 28px 0;
+    }
+
+    .brisa-spec-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .brisa-spec-label {
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .brisa-price-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .brisa-price {
+      font-size: 26px;
+      font-weight: 300;
+      color: var(--ink);
+    }
+
+    .brisa-inst {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       10. CAPÍTULO 04 — ÍNDICE DOS 6 PRESENTES + O GESTO DE PRESENTEAR
+       ========================================================================== */
+    .index-list {
+      border-top: 1px solid var(--line);
+      margin-top: 32px;
+    }
+
+    .index-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1.2fr) minmax(0, 0.9fr) auto auto;
+      align-items: center;
+      gap: 24px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .index-thumb {
+      width: 92px;
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-sand);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .index-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .index-name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .index-name {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink);
+      cursor: pointer;
+      transition: color 0.18s ease;
+    }
+
+    .index-name:hover {
+      color: var(--emerald);
+    }
+
+    .index-in-bag {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--emerald);
+      background-color: rgba(22, 51, 38, 0.09);
+      padding: 2px 9px;
+    }
+
+    .index-series {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .index-mobile-price {
+      display: none;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    .index-inst {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--ink-muted);
+    }
+
+    .index-price {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .index-add-btn {
+      height: 38px;
+      padding: 0 18px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface-white);
+      font-size: 12px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .index-add-btn:hover {
+      background-color: var(--emerald);
+      border-color: var(--emerald);
+      color: var(--bg-sand);
+    }
+
+    /* 3 Pilares de Presentear */
+    .gift-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px;
+      margin-top: 56px;
+      padding-top: 44px;
+      border-top: 1px solid var(--line);
+    }
+
+    .pillar-num {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--emerald);
+      margin-bottom: 10px;
+    }
+
+    .pillar-title {
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .pillar-text {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       14. RESPONSIVIDADE (1023px e 767px)
+       ========================================================================== */
+    @media (max-width: 1023px) {
+      :scope {
+        --container-px: 24px;
+      }
+
+
+
+      .chapter-meta-note {
+        display: none;
+      }
+
+      .hero-grid,
+      .luz-spread,
+      .chapter-head-split,
+      .duet-grid,
+      .brisa-spread {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .chapter-head-split .chapter-desc {
+        justify-self: start;
+      }
+
+      .duet-card.is-offset {
+        margin-top: 0;
+      }
+
+      .brisa-spread .editorial-media {
+        order: -1;
+      }
+
+      /* Índice no Tablet/Mobile: mantém o preço visível abaixo do nome */
+      .index-row {
+        grid-template-columns: 76px minmax(0, 1fr) auto;
+        gap: 16px;
+      }
+
+      .index-thumb {
+        width: 76px;
+      }
+
+      .index-inst,
+      .index-price {
+        display: none;
+      }
+
+      .index-mobile-price {
+        display: block;
+      }
+
+      .gift-pillars {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+    }
+
+    @media (max-width: 767px) {
+      :scope {
+        --container-px: 16px;
+      }
+
+
+
+      .capsule-hero {
+        padding: 36px 0 48px;
+      }
+
+      .chapter-section {
+        padding: 64px 0;
+      }
+
+      .chapter-links {
+        gap: 22px;
+      }
+
+      .luz-stage-caption {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+
+    /* ==========================================================================
+       AJUSTES AO SITE
+       ========================================================================== */
+    :scope {
+      padding-top: calc(var(--header-h) + env(safe-area-inset-top));
+    }
+
+    /* A faixa de capítulos encosta no cabeçalho real e sobe junto quando ele
+       some (o modelo usava 105px fixos). */
+    .chapter-nav-bar {
+      top: calc(var(--header-h) + env(safe-area-inset-top));
+    }
+
+    .chapter-section {
+      scroll-margin-top: calc(var(--header-h) + env(safe-area-inset-top) + 52px);
+    }
+
+    .chapter-link.is-active,
+    .chapter-link[aria-current="location"] {
+      color: var(--ink);
+    }
+
+    /* Abertura: foto real da embalagem no lugar da ilustração. */
+    .hero-artwork img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* As fotos das peças são 3:2: a moldura segue a foto, que entra inteira. */
+    .luz-stage,
+    .editorial-media,
+    .index-thumb {
+      aspect-ratio: 3 / 2;
+    }
+
+    .luz-stage-view {
+      position: absolute;
+      inset: 0;
+    }
+
+    .luz-layer,
+    .view-layer {
+      object-fit: cover;
+      display: block;
+    }
+
+    .index-thumb {
+      position: relative;
+      cursor: default;
+    }
+
+    .index-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .editorial-media.is-flush {
+      margin-bottom: 0;
+    }
+
+    .brisa-spread.is-mirrored > :first-child {
+      order: 2;
+    }
+
+    .brisa-title {
+      margin-top: 12px;
+      margin-bottom: 16px;
+    }
+
+    .chapter-head-split.is-compact {
+      margin-bottom: 16px;
+    }
+
+    .chapter-head-split.is-flush {
+      margin-bottom: 0;
+    }
+
+    .gesto-desc {
+      margin-bottom: 24px;
+    }
+
+    .gift-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px 28px;
+    }
+
+    /* A foto abre a ficha da peça (o modal do site). */
+    .esv-product-modal-trigger-media {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .light-mode-toggle {
+      z-index: 3;
+    }
+
+    .btn-emerald[aria-busy="true"],
+    .index-add-btn[aria-busy="true"] {
+      cursor: progress;
+      opacity: .8;
+    }
+
+    @media (max-width: 1023px) {
+      .gift-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .brisa-spread.is-mirrored > :first-child {
+        order: 0;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .gift-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-actions > * {
+        flex: 1 1 auto;
+      }
+
+      .index-add-btn {
+        padding: 0 14px;
+      }
+
+      /* As frases reais são mais longas que as do modelo: no celular o preço
+         desce para baixo do nome e a frase usa a largura toda. */
+      .scale-row {
+        grid-template-columns: 44px minmax(0, 1fr);
+        row-gap: 8px;
+      }
+
+      .scale-price-col {
+        grid-column: 2;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        text-align: left;
+      }
+
+      .scale-price,
+      .scale-inst {
+        display: inline;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .chapter-section.reveal-ready,
+      .luz-stage-view,
+      .luz-layer,
+      .view-layer {
+        animation: none;
+        transition: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+}
+
+html.esv-header-retracted .esm-gift .chapter-nav-bar {
+  top: env(safe-area-inset-top);
+}
+/* O movimento junto com a header é animado em EsmeraHeader (FLIP). */

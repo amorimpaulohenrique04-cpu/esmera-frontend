@@ -9,7 +9,7 @@ export interface Props {
 }
 
 export default function Context({
-  eyebrow = "07 — Objeto em contexto",
+  eyebrow = "Objeto em contexto",
   title = "Presença em escala real.",
   text =
     "O ambiente existe para tornar escala, luz e proporção legíveis. A peça permanece o foco; o espaço apenas revela como ela ocupa o mundo.",

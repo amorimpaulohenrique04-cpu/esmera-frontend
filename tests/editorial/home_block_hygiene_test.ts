@@ -44,9 +44,9 @@ Deno.test("Home has no legacy scroll-scene coordinator or scene hooks", async ()
     "sections/Esmera/MatterInterlude.tsx",
   );
   const freshManifest = await Deno.readTextFile("fresh.gen.ts");
-  const motion = await Deno.readTextFile("static/esmera-motion-v2.css");
+  const motion = await Deno.readTextFile("static/css/motion.css");
   const matterStyles = await Deno.readTextFile(
-    "static/esmera-matter-interaction.css",
+    "static/css/pages/home.css",
   );
   const app = await Deno.readTextFile("routes/_app.tsx");
 
@@ -68,15 +68,14 @@ Deno.test("Home has no legacy scroll-scene coordinator or scene hooks", async ()
   assertEquals(matterStyles.includes("is-active"), false);
   assertEquals(app.includes("esmera-structure-guard.css"), false);
 
-  assertStringIncludes(app, 'const storefrontStyleRevision = "');
-  assertStringIncludes(app, 'const homeStyleRevision = "');
+  assertStringIncludes(app, 'const styleRevision = "');
   assertStringIncludes(
     app,
-    "/esmera-motion-v2.css?v=${homeStyleRevision}",
+    'css("motion.css")',
   );
   assertStringIncludes(
     app,
-    "/esmera-matter-interaction.css?v=${homeStyleRevision}",
+    'css("pages/home.css")',
   );
 });
 
@@ -106,7 +105,7 @@ Deno.test("P2 accessibility keeps collection headings, landmarks and WhatsApp af
   const header = await Deno.readTextFile("sections/Esmera/Header.tsx");
   const footer = await Deno.readTextFile("sections/Esmera/Footer.tsx");
   const accessibilityCss = await Deno.readTextFile(
-    "static/esmera-accessibility-p1-v1.css",
+    "static/css/motion.css",
   );
 
   const h1 = collection.indexOf('<h1 id="esv-collection-title">');

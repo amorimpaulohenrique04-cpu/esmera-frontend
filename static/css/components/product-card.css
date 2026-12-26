@@ -1,0 +1,960 @@
+/*
+ * Product card v11 (redesign Fase 2) — foto horizontal 3:2, matéria, nome e
+ * preço. As capas do catálogo são 3:2, então a peça aparece inteira; por peça,
+ * o foco (--card-focus) ou a foto inteira (.is-fit-contain) vêm de
+ * lib/esmera/cardFocus.ts, para as poucas capas fora desse formato.
+ * O card inteiro abre o modal; o favorito é o único controle por cima.
+ */
+:root {
+  --product-card-ground: var(--color-media);
+  --product-card-text: var(--color-ink);
+  --product-card-muted: var(--color-ink-2);
+  --product-card-cta: var(--color-action);
+}
+
+.esv-product-card,
+.esv-collection-v2-grid > .esv-product-card,
+.esv-product-shelf > .esv-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--product-card-text);
+  font-family: "Inter", sans-serif;
+  cursor: pointer;
+}
+
+.esv-collection-v2-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 52px 22px;
+}
+
+/* Fase 4 (protótipo): 4 colunas nas telas largas. */
+@media (min-width: 1280px) {
+  .esv-collection-v2-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.esv-product-card .esv-product-media-wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--product-card-ground);
+}
+
+.esv-product-card .esv-product-media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--product-card-ground);
+}
+
+.esv-product-card .esv-product-media > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--card-focus, 50% 50%);
+  transition:
+    opacity 240ms var(--ease-esmera),
+    transform var(--motion-image) var(--ease-esmera);
+}
+
+/* Aproximação lenta da foto no hover: a peça "respira", sem pular. */
+@media (hover: hover) and (pointer: fine) {
+  .esv-product-card:hover .esv-product-media > img {
+    transform: scale(1.045);
+  }
+}
+
+/* Capa fora do formato que o recorte cortaria: foto inteira. */
+.esv-product-card.is-fit-contain .esv-product-media > img {
+  object-fit: contain;
+}
+
+.esv-product-card .esv-product-image-static,
+.esv-product-card .esv-product-image-primary {
+  opacity: 1;
+}
+
+.esv-product-card .esv-product-image-detail {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esv-product-card.has-detail.is-hover-ready:hover .esv-product-image-primary,
+  .esv-product-card.has-detail.is-hover-ready:has(:focus-visible) .esv-product-image-primary {
+    opacity: 0;
+  }
+
+  .esv-product-card.has-detail.is-hover-ready:hover .esv-product-image-detail,
+  .esv-product-card.has-detail.is-hover-ready:has(:focus-visible) .esv-product-image-detail {
+    opacity: 1;
+  }
+}
+
+.esv-product-card .esv-product-card-media-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  color: var(--product-card-muted);
+  font-size: 12px;
+  letter-spacing: .04em;
+  line-height: 1.5;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* O botão do modal cobre o card inteiro (foto e texto). */
+.esv-product-card .esv-product-modal-trigger-media {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.esv-product-card .esv-product-modal-trigger-media:focus-visible {
+  outline: 1px solid var(--product-card-text);
+  outline-offset: 4px;
+}
+
+.esv-card-status {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  max-width: calc(100% - 64px);
+  overflow: hidden;
+  padding: 5px 9px;
+  background: rgba(250, 248, 244, .94);
+  color: var(--product-card-text);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Favorito: só o ícone, sem círculo. No desktop aparece no hover/foco. */
+.esv-card-wishlist {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--product-card-text);
+  cursor: pointer;
+  transition: opacity 160ms ease, color 160ms ease;
+}
+
+.esv-card-wishlist[data-favorited="true"] {
+  color: var(--product-card-cta);
+}
+
+.esv-card-wishlist:focus-visible {
+  outline: 1px solid var(--product-card-cta);
+  outline-offset: -4px;
+}
+
+.esv-card-wishlist svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esv-card-wishlist {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .esv-product-card:hover .esv-card-wishlist,
+  .esv-product-card:has(:focus-visible) .esv-card-wishlist,
+  .esv-card-wishlist[data-favorited="true"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Texto: matéria, nome e preço. Fica abaixo do botão do modal. */
+.esv-product-card-copy,
+.esv-collection-v2-grid .esv-product-card-copy,
+.esv-product-shelf .esv-product-card-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title price"
+    "material material";
+  column-gap: 12px;
+  row-gap: 4px;
+  align-items: baseline;
+  padding: 14px 0 0;
+  pointer-events: none;
+}
+
+/* Protótipo: nome em caixa alta e preço na mesma linha; matéria embaixo. */
+/* Nome e matéria sempre inteiros: quebram linha, nunca recortam. */
+.esv-card-material {
+  grid-area: material;
+  margin: 0;
+  color: var(--product-card-muted);
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* Caixa mista, como nos cards da home: o nome da peça lê como nome,
+ * não como etiqueta. */
+.esv-card-title {
+  grid-area: title;
+  display: block;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.esv-card-price {
+  grid-area: price;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Botão de compra compacto (BuyButton). */
+.esv-card-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 1px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--product-card-muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.esv-card-cta svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.25;
+  transition: transform 160ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.esv-card-cta:hover {
+  background: transparent;
+  color: var(--product-card-cta);
+}
+
+.esv-card-cta:hover svg {
+  transform: translateX(4px);
+}
+
+.esv-card-cta:focus-visible {
+  outline: 1px solid var(--product-card-cta);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+  .esv-collection-v2-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px clamp(12px, 2.4vw, 24px);
+  }
+}
+
+/* Foto horizontal: no celular, uma peça por linha para a foto ter tamanho. */
+@media (max-width: 639px) {
+  .esv-collection-v2-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .esv-product-card-copy,
+  .esv-collection-v2-grid .esv-product-card-copy,
+  .esv-product-shelf .esv-product-card-copy {
+    padding-top: 10px;
+  }
+
+  .esv-card-title {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esv-product-card .esv-product-media > img,
+  .esv-card-wishlist,
+  .esv-card-cta,
+  .esv-card-cta svg {
+    transition: none;
+  }
+
+  .esv-card-cta:hover svg {
+    transform: none;
+  }
+}
+
+/* Transaction feedback remains global because it is emitted by the card CTA. */
+.esv-buy-flow {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 60;
+  max-width: min(92vw, 420px);
+  transform: translateX(-50%);
+}
+
+.esv-buy-flow-msg {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--product-card-text);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24);
+  color: var(--product-card-bone);
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+}
+
+.esv-buy-flow-msg.is-success {
+  background: var(--product-card-cta);
+}
+
+.esv-buy-flow-msg.is-sold {
+  background: #6f2a22;
+}
+
+.esv-buy-flow-msg.is-error {
+  background: #5a554e;
+}
+
+.esv-buy-flow-close {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.esv-buy-flow-close:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 2px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Wishlist lead capture                                                      */
+/* -------------------------------------------------------------------------- */
+
+.esv-wishlist-dialog {
+  width: min(92vw, 500px);
+  max-width: 500px;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--product-card-text);
+}
+
+.esv-wishlist-dialog::backdrop {
+  background: rgba(17, 18, 16, 0.52);
+  backdrop-filter: blur(4px);
+}
+
+.esv-wishlist-dialog-card {
+  position: relative;
+  padding: clamp(30px, 4vw, 46px);
+  border: 1px solid rgba(17, 18, 16, 0.1);
+  background: var(--color-bg);
+  box-shadow: 0 22px 70px rgba(17, 18, 16, 0.16);
+}
+
+.esv-wishlist-dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(17, 18, 16, 0.66);
+  font-size: 25px;
+  font-weight: 300;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.esv-wishlist-dialog-card > .esv-kicker {
+  margin: 0 0 18px;
+}
+
+.esv-wishlist-dialog-card h2 {
+  max-width: 11ch;
+  margin: 0;
+  font-size: clamp(31px, 4vw, 42px);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.esv-wishlist-dialog-copy {
+  max-width: 40ch;
+  margin: 18px 0 28px;
+  color: var(--color-ink-2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.esv-wishlist-dialog-card label {
+  display: block;
+  margin-top: 17px;
+}
+
+.esv-wishlist-dialog-card label > span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.esv-wishlist-dialog-card input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 0 8px;
+  border: 0;
+  border-bottom: 1px solid rgba(17, 18, 16, 0.22);
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--black);
+  font: inherit;
+  font-size: 15px;
+  transition: border-color 160ms ease;
+}
+
+.esv-wishlist-dialog-card input::placeholder {
+  color: var(--color-ink-2);
+}
+
+.esv-wishlist-dialog-card input:focus {
+  border-bottom-color: var(--black);
+}
+
+.esv-wishlist-dialog-feedback {
+  margin: 14px 0 0;
+  color: #8a3f35;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.esv-wishlist-dialog-submit {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 26px;
+  padding: 0 20px;
+  border: 1px solid var(--color-action);
+  background: var(--color-action);
+  color: var(--color-bg);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esv-wishlist-dialog-submit:hover {
+    background: transparent;
+    color: var(--color-action);
+  }
+
+  .esv-wishlist-dialog-close:hover {
+    color: var(--black);
+  }
+}
+
+@media (max-width: 767px) {
+  .esv-card-wishlist {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .esv-wishlist-dialog {
+    width: calc(100vw - 28px);
+  }
+
+  .esv-wishlist-dialog-card {
+    padding: 34px 24px 26px;
+  }
+
+  .esv-wishlist-dialog-card h2 {
+    font-size: clamp(30px, 9vw, 38px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esv-wishlist-dialog-card input,
+  .esv-wishlist-dialog-submit,
+  .esv-wishlist-dialog-close {
+    transition: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Favorites workspace                                                        */
+/* -------------------------------------------------------------------------- */
+
+.esv-favorites-page {
+  min-height: 72svh;
+  padding: clamp(142px, 14vw, 190px) 0 clamp(96px, 10vw, 150px);
+  background: var(--bg);
+  color: var(--product-card-text);
+}
+
+.esv-favorites-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  padding-bottom: clamp(54px, 6vw, 82px);
+  border-bottom: 1px solid var(--product-card-line);
+}
+
+.esv-favorites-head > .esv-kicker {
+  grid-column: 1 / span 3;
+  margin: 7px 0 0;
+}
+
+.esv-favorites-head h1 {
+  grid-column: 4 / span 6;
+  margin: 0;
+  font-size: clamp(54px, 6vw, 86px);
+  font-weight: 300;
+  line-height: .92;
+  letter-spacing: -.055em;
+}
+
+.esv-favorites-head > p:last-child {
+  grid-column: 10 / -1;
+  align-self: end;
+  max-width: 32ch;
+  margin: 0 0 5px;
+  color: var(--product-card-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.esv-favorites-body {
+  padding-top: clamp(46px, 5vw, 70px);
+}
+
+.esv-favorites-toolbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 34px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--product-card-line);
+}
+
+.esv-favorites-toolbar p {
+  margin: 0;
+  color: var(--product-card-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.esv-favorites-toolbar strong {
+  color: var(--product-card-text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.esv-favorites-grid {
+  display: grid;
+  gap: 0;
+}
+
+.esv-favorite-item {
+  display: grid;
+  grid-template-columns: minmax(220px, 34%) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 62px);
+  padding: clamp(30px, 4vw, 52px) 0;
+  border-bottom: 1px solid var(--product-card-line);
+}
+
+.esv-favorite-item:first-child {
+  padding-top: 0;
+}
+
+.esv-favorite-media {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: 0;
+  background: var(--product-card-ground);
+  cursor: pointer;
+}
+
+.esv-favorite-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.esv-favorite-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto;
+  gap: 24px 34px;
+  align-items: start;
+  min-width: 0;
+  padding: 5px 0 2px;
+}
+
+.esv-favorite-meta,
+.esv-favorite-availability {
+  margin: 0;
+  color: var(--product-card-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.esv-favorite-copy h2 {
+  max-width: 18ch;
+  margin: 10px 0 12px;
+  font-size: clamp(26px, 2.7vw, 40px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+
+.esv-favorite-copy h2 button {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.esv-favorite-value {
+  justify-self: end;
+  color: var(--product-card-text);
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.esv-favorite-value strong {
+  font-weight: 400;
+}
+
+.esv-favorite-value span {
+  color: var(--product-card-muted);
+}
+
+.esv-favorite-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  align-items: center;
+}
+
+.esv-favorite-actions a,
+.esv-favorite-actions button {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--product-card-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: .09em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    opacity 160ms ease;
+}
+
+.esv-favorite-actions .esv-favorite-remove {
+  margin-left: auto;
+  color: var(--product-card-muted);
+}
+
+.esv-favorite-actions button:disabled {
+  cursor: wait;
+  opacity: .48;
+}
+
+.esv-favorites-feedback {
+  margin: -14px 0 30px;
+  color: #8a3f35;
+  font-size: 12px;
+}
+
+.esv-favorites-state,
+.esv-favorites-empty {
+  min-height: 320px;
+  padding: clamp(52px, 7vw, 92px) 0;
+}
+
+.esv-favorites-state {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.esv-favorites-state p,
+.esv-favorites-empty > p:not(.esv-kicker) {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--product-card-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.esv-favorites-state button,
+.esv-favorites-empty a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  margin-top: 20px;
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: var(--product-card-text);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Link com seta: sem fio fixo, a seta já indica o clique. */
+.esv-favorites-empty a {
+  gap: 10px;
+  padding: 0;
+  border-bottom: 0;
+}
+
+.esv-favorites-empty h2 {
+  max-width: 10ch;
+  margin: 14px 0 20px;
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 300;
+  line-height: .98;
+  letter-spacing: -.04em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esv-favorite-actions a:hover,
+  .esv-favorite-actions button:hover,
+  .esv-favorite-copy h2 button:hover,
+  .esv-favorites-empty a:hover,
+  .esv-favorites-state button:hover {
+    color: var(--product-card-cta);
+    border-bottom-color: currentColor;
+  }
+
+  .esv-favorite-media img {
+    transition: transform 320ms cubic-bezier(.22, .61, .36, 1);
+  }
+
+  .esv-favorite-media:hover img {
+    transform: scale(1.012);
+  }
+}
+
+@media (max-width: 1023px) {
+  .esv-favorites-head > .esv-kicker {
+    grid-column: 1 / span 2;
+  }
+
+  .esv-favorites-head h1 {
+    grid-column: 3 / -1;
+    font-size: clamp(48px, 7vw, 68px);
+  }
+
+  .esv-favorites-head > p:last-child {
+    grid-column: 3 / span 5;
+    margin-top: 22px;
+  }
+
+  .esv-favorite-item {
+    grid-template-columns: minmax(210px, 40%) minmax(0, 1fr);
+  }
+
+  .esv-favorite-copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .esv-favorite-value {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .esv-favorites-page {
+    padding: 110px 0 84px;
+  }
+
+  .esv-favorites-head {
+    display: block;
+    padding-bottom: 42px;
+  }
+
+  .esv-favorites-head h1 {
+    margin-top: 16px;
+    font-size: clamp(44px, 13vw, 58px);
+  }
+
+  .esv-favorites-head > p:last-child {
+    max-width: 36ch;
+    margin-top: 22px;
+  }
+
+  .esv-favorites-body {
+    padding-top: 34px;
+  }
+
+  .esv-favorites-toolbar {
+    display: block;
+    margin-bottom: 28px;
+  }
+
+  .esv-favorites-toolbar p + p {
+    margin-top: 6px;
+  }
+
+  .esv-favorite-item {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 34px 0;
+  }
+
+  .esv-favorite-copy {
+    gap: 16px;
+    padding: 0;
+  }
+
+  .esv-favorite-copy h2 {
+    font-size: 28px;
+  }
+
+  .esv-favorite-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+    margin-top: 4px;
+  }
+
+  .esv-favorite-actions .esv-favorite-remove {
+    margin-left: 0;
+  }
+
+  .esv-favorite-actions a,
+  .esv-favorite-actions button {
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esv-favorite-media img,
+  .esv-favorite-actions a,
+  .esv-favorite-actions button {
+    transition: none;
+  }
+
+  .esv-favorite-media:hover img {
+    transform: none;
+  }
+}
+
+
+/* Complemento do nome quando duas peças da mesma vitrine têm o mesmo nome
+ * (vem do subtítulo do cadastro: "Com tampa", "Sem tampa"). */
+.esv-card-title-detail {
+  display: block;
+  color: var(--muted);
+}

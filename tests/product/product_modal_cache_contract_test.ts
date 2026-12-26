@@ -2,12 +2,14 @@ import { assertFalse, assertStringIncludes } from "@std/assert";
 
 Deno.test("product modal has one revisioned stylesheet with no override layers", async () => {
   const app = await Deno.readTextFile("routes/_app.tsx");
-  const css = await Deno.readTextFile("static/esmera-product-modal.css");
+  const css = await Deno.readTextFile(
+    "static/css/components/product-modal.css",
+  );
 
-  assertStringIncludes(app, 'const storefrontStyleRevision = "');
+  assertStringIncludes(app, 'const styleRevision = "');
   assertStringIncludes(
     app,
-    "/esmera-product-modal.css?v=${storefrontStyleRevision}",
+    'css("components/product-modal.css")',
   );
   assertFalse(app.includes("esmera-product-modal-v2.css"));
   assertFalse(app.includes("esmera-product-modal-frame-fix.css"));
@@ -15,10 +17,8 @@ Deno.test("product modal has one revisioned stylesheet with no override layers",
   assertFalse(app.includes("esmera-hotfix-product-modal.css"));
   assertFalse(css.includes("!important"));
   assertFalse(css.includes("--esv-modal-gallery-ratio"));
-  assertStringIncludes(css, "aspect-ratio: 3 / 2;");
-  assertStringIncludes(css, "aspect-ratio: 1 / 1;");
-  assertStringIncludes(css, "--esv-stage-inset:");
-  assertStringIncludes(css, "--esv-gallery-pair-gap: 0px;");
-  assertStringIncludes(css, ".esv-product-viewer-stage");
+  // Fase 5: a vitrine do modal tem o zoom embutido; não há visualizador à parte.
+  assertFalse(css.includes(".esv-product-viewer-stage"));
+  assertStringIncludes(css, ".esv-stage-viewport");
   assertStringIncludes(css, "touch-action: none;");
 });

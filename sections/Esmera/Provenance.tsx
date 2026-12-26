@@ -51,80 +51,72 @@ export default function Provenance(
   return (
     <section
       id="provenance"
-      class="esv-provenance"
+      class="esh-process-section"
       aria-labelledby="esv-provenance-title"
     >
-      <div class="esv-shell esv-provenance-intro-grid">
-        {eyebrow && (
-          <p class="esv-kicker" data-motion="reveal" data-motion-order="0">
-            {eyebrow}
-          </p>
+      <div class="esv-shell">
+        <div class="esh-section-bar">
+          <h2 id="esv-provenance-title">
+            {[eyebrow, title].filter(Boolean).join(" · ")}
+          </h2>
+          {cta && <a class="esv-text-link" href={cta.href}>{cta.label}</a>}
+        </div>
+        {text && <p class="esh-process-intro">{text}</p>}
+        {image && visibleStages.length === 0 && (
+          <figure class="esh-process-wide" data-motion="media-reveal">
+            <EsmeraImage
+              src={image}
+              alt={imageAlt}
+              loading="lazy"
+              decoding="async"
+              width={1800}
+              height={1100}
+              sizes="100vw"
+            />
+          </figure>
         )}
-        <div
-          class="esv-provenance-intro-copy"
-          data-motion="reveal"
-          data-motion-order="1"
-        >
-          {title && <h2 id="esv-provenance-title">{title}</h2>}
-          {text && <p>{text}</p>}
-        </div>
-      </div>
-      {image && (
-        <figure class="esv-shell" data-motion="media-reveal">
-          <EsmeraImage
-            src={image}
-            alt={imageAlt}
-            loading="lazy"
-            decoding="async"
-            width={1800}
-            height={1100}
-            sizes="(max-width: 767px) calc(100vw - 36px), 90vw"
-          />
-        </figure>
-      )}
-      <div class="esv-shell esv-provenance-stages">
-        {visibleStages.map((stage, index) => (
-          <article
-            key={`${stage.title}-${index}`}
-            class={`esv-provenance-stage esv-provenance-stage-${
-              index === 0 ? "origin" : index === 1 ? "transform" : "register"
-            }`}
-          >
-            <figure
-              class="esv-provenance-stage-media"
-              data-motion="media-reveal"
-              data-motion-order="0"
+        <ol class="esh-process">
+          {visibleStages.map((stage, index) => (
+            <li
+              key={`${stage.title}-${index}`}
+              class="esh-process-step"
+              data-motion="reveal"
+              data-motion-order={String(index)}
             >
-              <EsmeraImage
-                src={stage.image}
-                alt={stage.alt}
-                loading="lazy"
-                decoding="async"
-                width={1600}
-                height={1200}
-                sizes="(max-width: 429px) calc(100vw - 36px), (max-width: 767px) calc(100vw - 44px), (max-width: 1023px) 62vw, 58vw"
-              />
-            </figure>
-            <div class="esv-provenance-stage-copy">
-              <small data-motion="reveal" data-motion-order="1">
-                {String(index + 1).padStart(2, "0")}
-              </small>
-              <h3 data-motion="reveal" data-motion-order="2">{stage.title}</h3>
-              <p data-motion="reveal" data-motion-order="3">{stage.text}</p>
-              {stage.linkLabel && stage.linkHref && (
-                <a class="esv-text-link" href={stage.linkHref}>
-                  {stage.linkLabel}
-                </a>
-              )}
-            </div>
-          </article>
-        ))}
+              <figure class="esh-process-media">
+                <EsmeraImage
+                  src={stage.image}
+                  alt={stage.alt}
+                  loading="lazy"
+                  decoding="async"
+                  width={1200}
+                  height={900}
+                  sizes="(max-width: 899px) 100vw, 33vw"
+                />
+              </figure>
+              <div class="esh-process-copy">
+                <span class="esh-process-num">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3>{stage.title}</h3>
+                <p>{stage.text}</p>
+                {stage.linkLabel && stage.linkHref && (
+                  <a class="esv-text-link" href={stage.linkHref}>
+                    {stage.linkLabel}
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <aside class="esh-process-note" data-motion="reveal">
+          <p class="esv-kicker">Assinatura da pedra</p>
+          <p class="esh-process-note-text">
+            Cada peça é única. Os veios, a cor e o desenho mudam de pedra para
+            pedra, então nenhuma peça repete a outra, mesmo numa edição.
+          </p>
+        </aside>
       </div>
-      {cta && (
-        <div class="esv-shell esv-collection-end">
-          <a class="esv-text-link" href={cta.href}>{cta.label}</a>
-        </div>
-      )}
     </section>
   );
 }

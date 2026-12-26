@@ -16,10 +16,10 @@ on:
       - "islands/EsmeraMotion.tsx"
       - "fresh.gen.ts"
       - "routes/_app.tsx"
-      - "static/esmera-master.css"
-      - "static/esmera-finish.css"
-      - "static/esmera-motion-v2.css"
-      - "static/esmera-matter-interaction.css"
+      - "static/css/base.css"
+      - "static/css/base.css"
+      - "static/css/motion.css"
+      - "static/css/pages/home.css"
       - "tests/editorial/home_block_hygiene_test.ts"
       - "scripts/ci/home-hygiene.mjs"
       - ".github/workflows/home-hygiene-validation.yml"
@@ -32,10 +32,10 @@ on:
       - "islands/EsmeraMotion.tsx"
       - "fresh.gen.ts"
       - "routes/_app.tsx"
-      - "static/esmera-master.css"
-      - "static/esmera-finish.css"
-      - "static/esmera-motion-v2.css"
-      - "static/esmera-matter-interaction.css"
+      - "static/css/base.css"
+      - "static/css/base.css"
+      - "static/css/motion.css"
+      - "static/css/pages/home.css"
       - "tests/editorial/home_block_hygiene_test.ts"
       - "scripts/ci/home-hygiene.mjs"
       - ".github/workflows/home-hygiene-validation.yml"
@@ -48,7 +48,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      PAYLOAD_API_URL: https://esmeracms-green.vercel.app
+      PAYLOAD_API_URL: https://esmera-cms-production.up.railway.app
       PORT: "8000"
     steps:
       - uses: actions/checkout@v6
@@ -72,8 +72,8 @@ jobs:
           sections/Esmera/PayloadHome.tsx
           sections/Esmera/SignatureObject.tsx
           islands/HeroCarousel.tsx
-          static/esmera-motion-v2.css
-          static/esmera-matter-interaction.css
+          static/css/motion.css
+          static/css/pages/home.css
           routes/_app.tsx
           tests/editorial/home_block_hygiene_test.ts
 

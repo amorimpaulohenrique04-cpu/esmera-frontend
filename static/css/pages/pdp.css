@@ -1,0 +1,26 @@
+/* Confined to the editorial PDP. The home keeps its existing card treatment. */
+.esm-editorial { background:#F4F1EA; color:#1B1A17; font-family:Inter,sans-serif; padding-top:calc(var(--header-h) + env(safe-area-inset-top)); }
+/* O cabeçalho do site é fixo e some ao rolar: a coluna de compra acompanha a altura dele. */
+.esm-editorial .purchase-panel { top:calc(var(--header-h) + env(safe-area-inset-top) + 24px); }
+html.esv-header-retracted .esm-editorial .purchase-panel { top:calc(env(safe-area-inset-top) + 24px); }
+/* Foto ampliada: arrastar com o dedo desloca a foto em vez de rolar a página. */
+.esm-editorial .stage-frame.is-zoomed { touch-action: none; }
+@scope (.esm-editorial) {
+  :scope { --bg-sand:#F4F1EA; --bg-sand-deep:#EAE5DC; --surface-white:#FAF8F4; --emerald:#163026; --ink:#1B1A17; --ink-secondary:#68645D; font-family:Inter,sans-serif; }
+  .pdp-title,.section-title { font-family:"Plus Jakarta Sans",sans-serif; }
+  .pdp-options label { display:grid; gap:5px; }
+  .pdp-options select,.pdp-options textarea { padding:10px; border:1px solid #DCD6CA; background:transparent; width:100%; font:inherit; }
+  [hidden] { display:none!important; }
+  .esm-lightbox { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; width:100%; height:100%; padding:24px; background:#F4F1EA; }
+  .esm-lightbox > button { align-self:flex-end; padding:10px; }
+  .esm-lightbox img { width:100%; max-width:1000px; height:70%; object-fit:contain; }
+  .esm-lightbox > div { display:flex; gap:24px; font-size:12px; }
+  #pdpFeedback { font-size:12px; margin:12px 0; color:#163026; }
+  .mobile-sticky-bar { padding-bottom:max(12px,env(safe-area-inset-bottom)); }
+  @media(max-width:960px) {
+    :scope { padding-bottom:76px; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+  }
+}

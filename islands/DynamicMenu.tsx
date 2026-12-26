@@ -1,3 +1,8 @@
+import {
+  openFavorites,
+  readWishlistIds,
+  subscribeWishlist,
+} from "../lib/esmera/wishlist.ts";
 import { optimizePayloadMediaURL } from "../lib/esmera/mediaVariant.ts";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import {
@@ -5,6 +10,11 @@ import {
   type MenuNavigationRequestDetail,
 } from "../lib/esmera/navigationMotion.ts";
 import type { NavigationNode } from "../lib/payload/navigation.ts";
+import Arrow from "../components/esmera/Arrow.tsx";
+import {
+  displayLabel,
+  stoneSwatch,
+} from "../lib/esmera/collectionEditorial.ts";
 
 type CreatePortal = typeof import("preact/compat").createPortal;
 type MenuPhase = "closed" | "opening" | "open" | "closing";
@@ -25,9 +35,11 @@ const FOCUSABLE = [
 ].join(",");
 
 const MEGA_EXIT_FALLBACK_MS = 180;
-const DESKTOP_OPEN_INTENT_MS = 320;
-const DESKTOP_CLOSE_GRACE_MS = 450;
+const DESKTOP_OPEN_INTENT_MS = 140;
+const DESKTOP_CLOSE_GRACE_MS = 200;
 const DRAWER_EXIT_FALLBACK_MS = 180;
+const GIFT_HREF = "/colecao/presenteaveis";
+const STONES_HREF = "/colecao/colecoes";
 
 function Chevron({ direction = "right" }: { direction?: "left" | "right" }) {
   return (
@@ -72,13 +84,43 @@ function CloseGlyph() {
   );
 }
 
-function findNode(items: NavigationNode[], id: string): NavigationNode | null {
-  for (const item of items) {
-    if (item.id === id) return item;
-    const nested = findNode(item.children, id);
-    if (nested) return nested;
-  }
-  return null;
+function HeartGlyph() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15">
+      <path
+        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+        fill="none"
+        stroke="currentColor"
+        stroke-linejoin="round"
+        stroke-width="1.4"
+      />
+    </svg>
+  );
+}
+
+function BagGlyph() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15">
+      <path
+        d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"
+        fill="none"
+        stroke="currentColor"
+        stroke-linejoin="round"
+        stroke-width="1.4"
+      />
+    </svg>
+  );
+}
+
+/* Rótulos do menu principal trocados na exibição. "A Esméra" ao lado do
+ * logo repetia o nome da marca; o cadastro pode continuar com o rótulo
+ * antigo. */
+const ROOT_LABELS: Record<string, string> = { "a esmera": "Sobre" };
+
+function rootLabel(label: string): string {
+  const key = label.normalize("NFD").replace(/\p{M}/gu, "")
+    .trim().toLowerCase();
+  return ROOT_LABELS[key] ?? label;
 }
 
 function filterByVisibility(
@@ -118,7 +160,7 @@ export default function DynamicMenu(
   {
     items,
     whatsappHref = "",
-    instagramHref = "",
+    instagramHref: _instagramHref = "",
     onMegaChange,
     onDesktopHoverChange,
   }: Props,
@@ -129,6 +171,13 @@ export default function DynamicMenu(
   const [mobileOpen, setMobileOpen] = useState(false);
   const [drawerPhase, setDrawerPhase] = useState<MenuPhase>("closed");
   const [path, setPath] = useState<string[]>([]);
+  const [lastSubId, setLastSubId] = useState<string | null>(null);
+  const [wishlistCount, setWishlistCount] = useState(0);
+  useEffect(() => {
+    const update = () => setWishlistCount(readWishlistIds().length);
+    update();
+    return subscribeWishlist(update);
+  }, []);
   const [pathname, setPathname] = useState("");
   const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
   const [createPortalFn, setCreatePortalFn] = useState<CreatePortal | null>(
@@ -156,11 +205,19 @@ export default function DynamicMenu(
   const drawerAfterClose = useRef<(() => void) | null>(null);
 
   const desktopItems = useMemo(
-    () => filterByVisibility(items, "desktop"),
+    () =>
+      filterByVisibility(items, "desktop").map((item) => ({
+        ...item,
+        label: rootLabel(item.label),
+      })),
     [items],
   );
   const mobileRootItems = useMemo(
-    () => filterByVisibility(items, "mobile"),
+    () =>
+      filterByVisibility(items, "mobile").map((item) => ({
+        ...item,
+        label: rootLabel(item.label),
+      })),
     [items],
   );
   const activeDesktop = useMemo(
@@ -172,10 +229,6 @@ export default function DynamicMenu(
       activeDesktop.children.length > 0 &&
       megaPhase !== "closed",
   );
-  const activeMobile = path.length > 0
-    ? findNode(mobileRootItems, path[path.length - 1])
-    : null;
-  const mobileItems = activeMobile?.children ?? mobileRootItems;
 
   const cancelDesktopOpen = () => {
     if (openTimer.current) globalThis.clearTimeout(openTimer.current);
@@ -290,6 +343,7 @@ export default function DynamicMenu(
     }
     drawerAfterClose.current = null;
     setPath([]);
+    setWishlistCount(readWishlistIds().length);
     setMobileOpen(true);
     setDrawerPhase("opening");
     requestAnimationFrame(() => setDrawerPhase("open"));
@@ -381,7 +435,9 @@ export default function DynamicMenu(
     const drawer = drawerRef.current;
     const focusables = () =>
       Array.from(drawer?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])
-        .filter((element) => element.offsetParent !== null);
+        .filter((element) =>
+          element.offsetParent !== null && !element.closest("[inert]")
+        );
     const frame = requestAnimationFrame(() =>
       (focusables()[0] ?? drawerRef.current)?.focus()
     );
@@ -451,6 +507,35 @@ export default function DynamicMenu(
     return () => document.removeEventListener("focusin", onFocusIn);
   }, [desktopOpen, megaPhase]);
 
+  // Grupos com filhos viram colunas com título; itens soltos (as pedras de
+  // Coleções) viram uma lista corrida em três colunas.
+  const megaGroups =
+    activeDesktop?.children.filter((group) => group.children.length > 0) ?? [];
+  const megaLinks =
+    activeDesktop?.children.filter((group) => group.children.length === 0) ??
+      [];
+  // Cartão editorial à direita: só aparece com imagem cadastrada no CMS.
+  const megaHighlight = activeDesktop?.highlights[0];
+  const megaFeature = megaHighlight
+    ? {
+      href: megaHighlight.href || activeDesktop?.href,
+      external: megaHighlight.external,
+      image: megaHighlight.image
+        ? optimizePayloadMediaURL(megaHighlight.image, 800)
+        : "",
+      alt: megaHighlight.alt ?? "",
+      title: megaHighlight.title,
+    }
+    : activeDesktop?.image
+    ? {
+      href: activeDesktop.href,
+      external: false,
+      image: optimizePayloadMediaURL(activeDesktop.image.url, 800),
+      alt: activeDesktop.image.alt,
+      title: activeDesktop.label,
+    }
+    : null;
+
   const mega = portalRoot && createPortalFn && megaMounted && activeDesktop
     ? createPortalFn(
       <>
@@ -478,72 +563,80 @@ export default function DynamicMenu(
             key={activeDesktop.id}
             class="esv-mega-v2-inner esv-mega-v2-content"
           >
-            <div class="esv-mega-v2-heading">
-              <p class="esv-kicker">{activeDesktop.label}</p>
-              {activeDesktop.description && <p>{activeDesktop.description}</p>}
+            <div class="esv-mega-v2-body">
+              <div class="esv-mega-v2-columns">
+                {megaLinks.length > 0 && (
+                  <div
+                    class="esv-mega-v2-column esv-mega-v2-list"
+                    style={`--mega-rows:${Math.ceil(megaLinks.length / 3)}`}
+                  >
+                    <p class="esv-mega-v2-eyebrow">{activeDesktop.label}</p>
+                    <ul>
+                      {megaLinks.map((link) => (
+                        <li key={link.id}>
+                          <a
+                            href={link.href || undefined}
+                            target={link.external ? "_blank" : undefined}
+                            rel={link.external
+                              ? "noopener noreferrer"
+                              : undefined}
+                          >
+                            {link.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {megaGroups.map((group) => (
+                  <div class="esv-mega-v2-column" key={group.id}>
+                    <a
+                      class="esv-mega-v2-column-title esv-mega-v2-eyebrow"
+                      href={group.href || undefined}
+                      target={group.external ? "_blank" : undefined}
+                      rel={group.external ? "noopener noreferrer" : undefined}
+                    >
+                      {group.label}
+                    </a>
+                    {group.children.map((child) => (
+                      <a
+                        key={child.id}
+                        href={child.href || undefined}
+                        target={child.external ? "_blank" : undefined}
+                        rel={child.external ? "noopener noreferrer" : undefined}
+                      >
+                        {child.label}
+                      </a>
+                    ))}
+                  </div>
+                ))}
+              </div>
               {activeDesktop.href && (
-                <a href={activeDesktop.href}>
-                  Ver tudo <span>↗</span>
+                <a class="esv-mega-v2-all" href={activeDesktop.href}>
+                  Ver tudo em {activeDesktop.label}
+                  <span>
+                    <Arrow size={13} direction="right" />
+                  </span>
                 </a>
               )}
             </div>
-            <div class="esv-mega-v2-columns">
-              {activeDesktop.children.map((group) => (
-                <div class="esv-mega-v2-column" key={group.id}>
-                  <a
-                    class="esv-mega-v2-column-title"
-                    href={group.href || undefined}
-                    target={group.external ? "_blank" : undefined}
-                    rel={group.external ? "noopener noreferrer" : undefined}
-                  >
-                    {group.label}
-                  </a>
-                  {group.children.map((child) => (
-                    <a
-                      key={child.id}
-                      href={child.href || undefined}
-                      target={child.external ? "_blank" : undefined}
-                      rel={child.external ? "noopener noreferrer" : undefined}
-                    >
-                      {child.label}
-                    </a>
-                  ))}
-                </div>
-              ))}
-            </div>
-            {(activeDesktop.highlights.length > 0 || activeDesktop.image) && (
-              <div class="esv-mega-v2-editorial">
-                {activeDesktop.highlights.slice(0, 1).map((highlight) => (
-                  <a
-                    key={highlight.title}
-                    href={highlight.href || activeDesktop.href || undefined}
-                    target={highlight.external ? "_blank" : undefined}
-                    rel={highlight.external ? "noopener noreferrer" : undefined}
-                  >
-                    {highlight.image && (
-                      <img
-                        src={optimizePayloadMediaURL(highlight.image, 800)}
-                        alt={highlight.alt ?? ""}
-                      />
-                    )}
-                    <strong>{highlight.title}</strong>
-                    {highlight.copy && <span>{highlight.copy}</span>}
-                  </a>
-                ))}
-                {activeDesktop.highlights.length === 0 && activeDesktop.image &&
-                  (
-                    <a href={activeDesktop.href || undefined}>
-                      <img
-                        src={optimizePayloadMediaURL(
-                          activeDesktop.image.url,
-                          800,
-                        )}
-                        alt={activeDesktop.image.alt}
-                      />
-                      <strong>{activeDesktop.label}</strong>
-                    </a>
+            {megaFeature && (
+              <a
+                class="esv-mega-v2-feature"
+                href={megaFeature.href || undefined}
+                target={megaFeature.external ? "_blank" : undefined}
+                rel={megaFeature.external ? "noopener noreferrer" : undefined}
+              >
+                <span class="esv-mega-v2-feature-media">
+                  {megaFeature.image && (
+                    <img src={megaFeature.image} alt={megaFeature.alt} />
                   )}
-              </div>
+                </span>
+                <span class="esv-mega-v2-feature-caption">
+                  {activeDesktop.label}
+                </span>
+                <strong>{megaFeature.title}</strong>
+              </a>
             )}
           </div>
         </div>
@@ -552,17 +645,128 @@ export default function DynamicMenu(
     )
     : null;
 
+  const mobileTop = mobileRootItems.filter((item) =>
+    normalizedPath(item.href) !== "/"
+  );
+  const giftNode =
+    mobileTop.find((item) => normalizedPath(item.href) === GIFT_HREF) ?? null;
+  const subId = path[0] ?? lastSubId;
+  const subNode = subId
+    ? mobileTop.find((item) => item.id === subId) ?? null
+    : null;
+  const subOpen = path.length > 0 && subNode !== null;
+
+  const openSub = (id: string) => {
+    setLastSubId(id);
+    setPath([id]);
+  };
+
+  const currentAttr = (href: string, external = false) =>
+    !external && isCurrentPath(href, pathname) ? "page" : undefined;
+
+  const subLink = (node: NavigationNode, stone = false) => (
+    <li key={node.id}>
+      <a
+        class="esm-menu-sublink"
+        href={node.href || undefined}
+        target={node.external ? "_blank" : undefined}
+        rel={node.external ? "noopener noreferrer" : undefined}
+        aria-current={currentAttr(node.href, node.external)}
+        onClick={() => requestMobileClose()}
+      >
+        {stone
+          ? (
+            <span class="esm-menu-stone">
+              <span
+                class={`esm-menu-swatch is-${
+                  stoneSwatch(node.href.split("/").pop() ?? "")
+                }`}
+                aria-hidden="true"
+              />
+              {displayLabel(node.label)}
+            </span>
+          )
+          : <span>{displayLabel(node.label)}</span>}
+      </a>
+    </li>
+  );
+
+  const renderSubmenu = (node: NavigationNode) => {
+    const isStones = normalizedPath(node.href) === STONES_HREF;
+    const grouped = node.children.some((child) => child.children.length > 0);
+    const singles = node.children.filter((child) =>
+      child.children.length === 0
+    );
+    return (
+      <>
+        <h2 class="esm-menu-subtitle">{displayLabel(node.label)}</h2>
+        {grouped
+          ? (
+            <>
+              {node.children.filter((child) => child.children.length > 0)
+                .map((group) => (
+                  <div class="esm-menu-group" key={group.id}>
+                    <a
+                      class="esm-menu-eyebrow"
+                      href={group.href || undefined}
+                      aria-current={currentAttr(group.href, group.external)}
+                      onClick={() => requestMobileClose()}
+                    >
+                      {displayLabel(group.label)}
+                      <span aria-hidden="true">→</span>
+                    </a>
+                    <ul class="esm-menu-sublist">
+                      {group.children.map((child) => subLink(child))}
+                    </ul>
+                  </div>
+                ))}
+              {singles.length > 0 && (
+                <div class="esm-menu-group">
+                  <p class="esm-menu-eyebrow is-static">Mais</p>
+                  <ul class="esm-menu-sublist">
+                    {singles.map((child) => subLink(child))}
+                  </ul>
+                </div>
+              )}
+            </>
+          )
+          : (
+            <div class="esm-menu-group">
+              {isStones && (
+                <p class="esm-menu-eyebrow is-static">Por pedra natural</p>
+              )}
+              <ul class="esm-menu-sublist">
+                {node.children.map((child) => subLink(child, isStones))}
+              </ul>
+            </div>
+          )}
+        {node.href && (
+          <a
+            class="esm-menu-all"
+            href={node.href}
+            onClick={() => requestMobileClose()}
+          >
+            {isStones
+              ? "Explorar todas as pedras"
+              : `Ver tudo em ${displayLabel(node.label)}`}
+            <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </>
+    );
+  };
+
   const drawer = portalRoot && createPortalFn && mobileOpen
     ? createPortalFn(
       <div
-        class={`esv-nav-v2-backdrop${
+        class={`esv-nav-v2-backdrop esm-menu-backdrop${
           drawerPhase === "closing" ? " is-closing" : ""
         }`}
         onClick={() => requestMobileClose()}
       >
         <aside
           ref={drawerRef}
-          class="esv-nav-v2-drawer"
+          class="esv-nav-v2-drawer esm-menu"
           role="dialog"
           aria-modal="true"
           aria-label="Menu principal"
@@ -577,97 +781,154 @@ export default function DynamicMenu(
             }
           }}
         >
-          <header class="esv-nav-v2-drawer-header">
-            {activeMobile
-              ? (
-                <button
-                  type="button"
-                  class="esv-nav-v2-back"
-                  onClick={() => setPath((current) => current.slice(0, -1))}
-                >
-                  <Chevron direction="left" /> Voltar
-                </button>
-              )
-              : <span class="esv-nav-v2-drawer-title">Menu</span>}
+          <div class="esm-menu-top">
+            {subOpen && (
+              <button
+                type="button"
+                class="esm-menu-back"
+                onClick={() => setPath([])}
+              >
+                <Chevron direction="left" />
+                <span>Voltar</span>
+              </button>
+            )}
             <button
               type="button"
+              class="esm-menu-close"
               aria-label="Fechar menu"
               onClick={() => requestMobileClose()}
             >
               <CloseGlyph />
             </button>
-          </header>
+          </div>
 
-          <div class="esv-nav-v2-mobile-level">
-            {activeMobile && (
-              <div class="esv-nav-v2-level-heading">
-                <p class="esv-kicker">{activeMobile.label}</p>
-                {activeMobile.description && <p>{activeMobile.description}</p>}
-                {activeMobile.href && <a href={activeMobile.href}>Ver tudo</a>}
-              </div>
-            )}
-            <div class="esv-nav-v2-mobile-links">
-              {mobileItems.map((item) => (
-                <div class="esv-nav-v2-mobile-row" key={item.id}>
-                  <a
-                    href={item.href || undefined}
-                    target={item.external ? "_blank" : undefined}
-                    rel={item.external ? "noopener noreferrer" : undefined}
-                    aria-current={!item.external &&
-                        isCurrentPath(item.href, pathname)
-                      ? "page"
-                      : undefined}
-                    onClick={() => {
-                      if (item.children.length === 0) {
-                        requestMobileClose();
-                      }
-                    }}
-                  >
-                    {item.label}
-                  </a>
-                  {item.children.length > 0 && (
-                    <button
-                      type="button"
-                      aria-label={`Abrir ${item.label}`}
-                      onClick={() =>
-                        setPath((current) => [...current, item.id])}
-                    >
-                      <Chevron />
-                    </button>
-                  )}
-                </div>
-              ))}
+          <div class="esm-menu-viewport">
+            <nav
+              class={`esm-menu-pane is-level-1${subOpen ? " is-behind" : ""}`}
+              aria-label="Categorias principais"
+              inert={subOpen}
+            >
+              <ul class="esm-menu-primary">
+                {mobileTop.map((item) => {
+                  const isGift = item === giftNode;
+                  const label = (
+                    <span class="esm-menu-primary-label">
+                      {displayLabel(item.label)}
+                      {isGift && <span class="esm-menu-tag">Natal</span>}
+                    </span>
+                  );
+                  return (
+                    <li key={item.id}>
+                      {item.children.length > 0
+                        ? (
+                          <button
+                            type="button"
+                            class="esm-menu-primary-row"
+                            aria-haspopup="true"
+                            onClick={() => openSub(item.id)}
+                          >
+                            {label}
+                            <Chevron />
+                          </button>
+                        )
+                        : (
+                          <a
+                            class="esm-menu-primary-row"
+                            href={item.href || undefined}
+                            target={item.external ? "_blank" : undefined}
+                            rel={item.external
+                              ? "noopener noreferrer"
+                              : undefined}
+                            aria-current={currentAttr(
+                              item.href,
+                              item.external,
+                            )}
+                            onClick={() => requestMobileClose()}
+                          >
+                            {label}
+                          </a>
+                        )}
+                    </li>
+                  );
+                })}
+              </ul>
+
+              {giftNode && (
+                <a
+                  class="esm-menu-capsule"
+                  href={giftNode.href}
+                  onClick={() => requestMobileClose()}
+                >
+                  <span class="esm-menu-capsule-thumb">
+                    <img
+                      src="/presenteaveis-capa-menu.webp"
+                      alt=""
+                      width="384"
+                      height="288"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <span>
+                    <span class="esm-menu-capsule-eyebrow">Edição Cápsula</span>
+                    <span class="esm-menu-capsule-title">
+                      Presentes de luz que permanecem.
+                    </span>
+                    <span class="esm-menu-capsule-cta">Explorar →</span>
+                  </span>
+                </a>
+              )}
+            </nav>
+
+            <div
+              class={`esm-menu-pane is-level-2${subOpen ? " is-active" : ""}`}
+              inert={!subOpen}
+            >
+              {subNode && renderSubmenu(subNode)}
             </div>
           </div>
 
-          <footer class="esv-nav-v2-drawer-footer">
-            <button
-              type="button"
-              onClick={() =>
-                requestMobileClose(() =>
-                  openHeaderControl(".esv-search-trigger")
-                )}
-            >
-              Buscar
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                requestMobileClose(() => openHeaderControl(".esv-cart-link"))}
-            >
-              Carrinho
-            </button>
+          <div class="esm-menu-footer">
+            <div class="esm-menu-util">
+              <a
+                class="esm-menu-util-btn"
+                href="/favoritos"
+                aria-haspopup="dialog"
+                data-menu-dialog
+                onClick={(event) => {
+                  event.preventDefault();
+                  requestMobileClose(openFavorites);
+                }}
+              >
+                <HeartGlyph />
+                <span>
+                  Favoritos
+                  {wishlistCount > 0 && (
+                    <span class="esm-menu-count">({wishlistCount})</span>
+                  )}
+                </span>
+              </a>
+              <button
+                type="button"
+                class="esm-menu-util-btn"
+                onClick={() =>
+                  requestMobileClose(() => openHeaderControl(".esv-cart-link"))}
+              >
+                <BagGlyph />
+                <span>Carrinho</span>
+              </button>
+            </div>
             {whatsappHref && (
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                WhatsApp
+              <a
+                class="esm-menu-whatsapp"
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Atendimento via WhatsApp
               </a>
             )}
-            {instagramHref && (
-              <a href={instagramHref} target="_blank" rel="noopener noreferrer">
-                Instagram
-              </a>
-            )}
-          </footer>
+          </div>
         </aside>
       </div>,
       portalRoot,
@@ -736,6 +997,15 @@ export default function DynamicMenu(
               }}
             >
               {item.label}
+              {item.children.length > 0 && (
+                <svg
+                  class="esv-nav-v2-caret"
+                  viewBox="0 0 12 12"
+                  aria-hidden="true"
+                >
+                  <path d="M2.5 4.5 6 8l3.5-3.5" />
+                </svg>
+              )}
             </a>
           ))}
         </nav>

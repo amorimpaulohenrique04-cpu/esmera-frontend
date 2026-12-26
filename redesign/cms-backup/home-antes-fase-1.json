@@ -1,0 +1,4392 @@
+{
+  "id": 1,
+  "disabledSections": [],
+  "heroMode": "single",
+  "heroSlides": [
+    {
+      "id": "6a77a333bfda3183a9c37906",
+      "statement": "Matéria rara. Forma destinada a permanecer.",
+      "active": true,
+      "desktopImage": {
+        "image": {
+          "id": 523,
+          "alt": "Capa esmera",
+          "caption": null,
+          "credit": null,
+          "sourceSha256": null,
+          "updatedAt": "2026-08-20T15:21:16.913Z",
+          "createdAt": "2026-08-20T15:21:16.264Z",
+          "_status": "published",
+          "url": "https://esmeracms-green.vercel.app/api/media/file/7ee116cd-005c-493d-914a-af0c83c73654.png",
+          "thumbnailURL": null,
+          "filename": "7ee116cd-005c-493d-914a-af0c83c73654.png",
+          "mimeType": "image/png",
+          "filesize": 2032234,
+          "width": 1448,
+          "height": 1086,
+          "focalX": 50,
+          "focalY": 50,
+          "sizes": {
+            "thumb": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/7ee116cd-005c-493d-914a-af0c83c73654-320x320.png",
+              "width": 320,
+              "height": 320,
+              "mimeType": "image/png",
+              "filesize": 194314,
+              "filename": "7ee116cd-005c-493d-914a-af0c83c73654-320x320.png"
+            },
+            "productCard": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/7ee116cd-005c-493d-914a-af0c83c73654-900x1200.png",
+              "width": 900,
+              "height": 1200,
+              "mimeType": "image/png",
+              "filesize": 1956286,
+              "filename": "7ee116cd-005c-493d-914a-af0c83c73654-900x1200.png"
+            },
+            "card": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/7ee116cd-005c-493d-914a-af0c83c73654-900x1125.png",
+              "width": 900,
+              "height": 1125,
+              "mimeType": "image/png",
+              "filesize": 1839392,
+              "filename": "7ee116cd-005c-493d-914a-af0c83c73654-900x1125.png"
+            },
+            "wide": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "gallery": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "territory": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/7ee116cd-005c-493d-914a-af0c83c73654-1200x2160.png",
+              "width": 1200,
+              "height": 2160,
+              "mimeType": "image/png",
+              "filesize": 3979796,
+              "filename": "7ee116cd-005c-493d-914a-af0c83c73654-1200x2160.png"
+            }
+          }
+        },
+        "alt": "Mesa Origem",
+        "caption": "Matéria rara. Forma destinada a permanecer"
+      },
+      "mobileImage": {
+        "image": {
+          "id": 525,
+          "alt": "hero mobile",
+          "caption": null,
+          "credit": null,
+          "sourceSha256": null,
+          "updatedAt": "2026-08-23T00:23:45.196Z",
+          "createdAt": "2026-08-23T00:23:44.887Z",
+          "_status": "published",
+          "url": "https://esmeracms-green.vercel.app/api/media/file/7ee116cd-005c-493d-914a-af0c83c73654-1.jpg",
+          "thumbnailURL": null,
+          "filename": "7ee116cd-005c-493d-914a-af0c83c73654-1.jpg",
+          "mimeType": "image/jpeg",
+          "filesize": 352791,
+          "width": 575,
+          "height": 1020,
+          "focalX": 50,
+          "focalY": 50,
+          "sizes": {
+            "thumb": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/7ee116cd-005c-493d-914a-af0c83c73654-1-320x320.jpg",
+              "width": 320,
+              "height": 320,
+              "mimeType": "image/jpeg",
+              "filesize": 20430,
+              "filename": "7ee116cd-005c-493d-914a-af0c83c73654-1-320x320.jpg"
+            },
+            "productCard": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "card": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "wide": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "gallery": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "territory": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            }
+          }
+        },
+        "alt": "Mesa Origem",
+        "caption": "Matéria rara. Forma destinada a permanecer"
+      },
+      "callToAction": {
+        "label": "Descobrir Coleção",
+        "destinationType": "internal",
+        "path": "/colecao",
+        "url": null
+      }
+    }
+  ],
+  "autoplay": false,
+  "autoplaySeconds": null,
+  "manifestoEyebrow": "DESIGN & MATÉRIA MINERAL",
+  "manifestoTitle": "Peças para permanecer",
+  "manifestoCopy": {
+    "root": {
+      "type": "root",
+      "format": "",
+      "indent": 0,
+      "version": 1,
+      "children": [
+        {
+          "type": "paragraph",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "children": [
+            {
+              "mode": "normal",
+              "text": "Uma seleção de criações autorais em pedras naturais, onde cada matéria revela uma forma, um desenho e uma história própria.",
+              "type": "text",
+              "style": "",
+              "detail": 0,
+              "format": 0,
+              "version": 1
+            }
+          ],
+          "direction": null,
+          "textStyle": "",
+          "textFormat": 0
+        },
+        {
+          "type": "paragraph",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "children": [
+            {
+              "mode": "normal",
+              "text": "Objetos para compor espaços, guardar histórias e permanecer.",
+              "type": "text",
+              "style": "",
+              "detail": 0,
+              "format": 0,
+              "version": 1
+            }
+          ],
+          "direction": null,
+          "textStyle": "",
+          "textFormat": 0
+        }
+      ],
+      "direction": null
+    }
+  },
+  "manifestoPrimaryImage": {
+    "image": {
+      "id": 784,
+      "alt": "Alma Leve",
+      "caption": null,
+      "credit": null,
+      "sourceSha256": "f6aa49dbf91d0c205ebbfddb0912cca275ae467b97813f6624d1e037d04f16b4",
+      "updatedAt": "2026-09-05T00:09:52.732Z",
+      "createdAt": "2026-09-05T00:09:52.289Z",
+      "_status": "published",
+      "url": "https://esmeracms-green.vercel.app/api/media/file/1XklmH4Zao-LR5qDgGouXzuAeiGBT3N6e-w1600",
+      "thumbnailURL": null,
+      "filename": "1XklmH4Zao-LR5qDgGouXzuAeiGBT3N6e-w1600",
+      "mimeType": "image/jpeg",
+      "filesize": 148130,
+      "width": 1600,
+      "height": 1067,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumb": {
+          "url": "https://esmeracms-green.vercel.app/api/media/file/1XklmH4Zao-LR5qDgGouXzuAeiGBT3N6e-w1600-320x320.jpg",
+          "width": 320,
+          "height": 320,
+          "mimeType": "image/jpeg",
+          "filesize": 7209,
+          "filename": "1XklmH4Zao-LR5qDgGouXzuAeiGBT3N6e-w1600-320x320.jpg"
+        },
+        "productCard": {
+          "url": "https://esmeracms-green.vercel.app/api/media/file/1XklmH4Zao-LR5qDgGouXzuAeiGBT3N6e-w1600-900x1200.jpg",
+          "width": 900,
+          "height": 1200,
+          "mimeType": "image/jpeg",
+          "filesize": 69639,
+          "filename": "1XklmH4Zao-LR5qDgGouXzuAeiGBT3N6e-w1600-900x1200.jpg"
+        },
+        "card": {
+          "url": "https://esmeracms-green.vercel.app/api/media/file/1XklmH4Zao-LR5qDgGouXzuAeiGBT3N6e-w1600-900x1125.jpg",
+          "width": 900,
+          "height": 1125,
+          "mimeType": "image/jpeg",
+          "filesize": 63999,
+          "filename": "1XklmH4Zao-LR5qDgGouXzuAeiGBT3N6e-w1600-900x1125.jpg"
+        },
+        "wide": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "gallery": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "territory": {
+          "url": "https://esmeracms-green.vercel.app/api/media/file/1XklmH4Zao-LR5qDgGouXzuAeiGBT3N6e-w1600-1200x2160.jpg",
+          "width": 1200,
+          "height": 2160,
+          "mimeType": "image/jpeg",
+          "filesize": 176192,
+          "filename": "1XklmH4Zao-LR5qDgGouXzuAeiGBT3N6e-w1600-1200x2160.jpg"
+        }
+      }
+    },
+    "alt": null,
+    "caption": null
+  },
+  "manifestoSecondaryImage": {
+    "image": {
+      "id": 835,
+      "alt": "detalhe",
+      "caption": null,
+      "credit": null,
+      "sourceSha256": null,
+      "updatedAt": "2026-09-05T00:21:48.955Z",
+      "createdAt": "2026-09-05T00:21:48.318Z",
+      "_status": "published",
+      "url": "https://esmeracms-green.vercel.app/api/media/file/IMG_3628_resultado.jpg",
+      "thumbnailURL": null,
+      "filename": "IMG_3628_resultado.jpg",
+      "mimeType": "image/jpeg",
+      "filesize": 5841432,
+      "width": 6000,
+      "height": 4000,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumb": {
+          "url": "https://esmeracms-green.vercel.app/api/media/file/IMG_3628_resultado-320x320.jpg",
+          "width": 320,
+          "height": 320,
+          "mimeType": "image/jpeg",
+          "filesize": 8381,
+          "filename": "IMG_3628_resultado-320x320.jpg"
+        },
+        "productCard": {
+          "url": "https://esmeracms-green.vercel.app/api/media/file/IMG_3628_resultado-900x1200.jpg",
+          "width": 900,
+          "height": 1200,
+          "mimeType": "image/jpeg",
+          "filesize": 78421,
+          "filename": "IMG_3628_resultado-900x1200.jpg"
+        },
+        "card": {
+          "url": "https://esmeracms-green.vercel.app/api/media/file/IMG_3628_resultado-900x1125.jpg",
+          "width": 900,
+          "height": 1125,
+          "mimeType": "image/jpeg",
+          "filesize": 71515,
+          "filename": "IMG_3628_resultado-900x1125.jpg"
+        },
+        "wide": {
+          "url": "https://esmeracms-green.vercel.app/api/media/file/IMG_3628_resultado-1800x1200.jpg",
+          "width": 1800,
+          "height": 1200,
+          "mimeType": "image/jpeg",
+          "filesize": 129158,
+          "filename": "IMG_3628_resultado-1800x1200.jpg"
+        },
+        "gallery": {
+          "url": "https://esmeracms-green.vercel.app/api/media/file/IMG_3628_resultado-1800x1200.jpg",
+          "width": 1800,
+          "height": 1200,
+          "mimeType": "image/jpeg",
+          "filesize": 130094,
+          "filename": "IMG_3628_resultado-1800x1200.jpg"
+        },
+        "territory": {
+          "url": "https://esmeracms-green.vercel.app/api/media/file/IMG_3628_resultado-1200x2160.jpg",
+          "width": 1200,
+          "height": 2160,
+          "mimeType": "image/jpeg",
+          "filesize": 293913,
+          "filename": "IMG_3628_resultado-1200x2160.jpg"
+        }
+      }
+    },
+    "alt": null,
+    "caption": null
+  },
+  "selectedProducts": [
+    {
+      "id": 687,
+      "order": 4200,
+      "title": "Trio de Vasos em Rocha de Esmeralda",
+      "subtitle": null,
+      "slug": "conjunto-de-vasos-esmeralda",
+      "code": "ESM-CE-CV-001",
+      "catalogStatus": "active",
+      "categories": [
+        {
+          "id": 2,
+          "title": "PEÇAS",
+          "slug": "pecas",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "navigation",
+          "parent": null,
+          "description": null,
+          "order": 100,
+          "menu": {
+            "showInMenu": true,
+            "label": "PEÇAS",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "descendants",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": null,
+          "publicationContractVersion": null,
+          "titleNormalized": "pecas",
+          "updatedAt": "2026-08-07T06:00:55.638Z",
+          "createdAt": "2026-08-07T04:12:46.076Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        },
+        {
+          "id": 17,
+          "title": "VASOS & CENTROS",
+          "slug": "vasos-e-centros",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "piece_type",
+          "parent": 2,
+          "description": null,
+          "order": 2600,
+          "menu": {
+            "showInMenu": true,
+            "label": "VASOS & CENTROS",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "descendants",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": "c90815b5a31b81d2a1d234ff5b09c68eea005850b69613811b47a6473a7645f9",
+          "publicationContractVersion": "1",
+          "titleNormalized": "vasos & centros",
+          "updatedAt": "2026-09-05T01:34:48.742Z",
+          "createdAt": "2026-08-07T04:13:24.515Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        },
+        {
+          "id": 37,
+          "title": "Conjuntos de vasos",
+          "slug": "conjuntos-de-vasos",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "piece_type",
+          "parent": 17,
+          "description": null,
+          "order": 2700,
+          "menu": {
+            "showInMenu": true,
+            "label": "Conjuntos de vasos",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "assigned",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": "bb997d6b2bf68d070c7107397fd710c536bbb5d875d5e27fa838be0721ccd725",
+          "publicationContractVersion": "1",
+          "titleNormalized": "conjuntos de vasos",
+          "updatedAt": "2026-09-05T01:34:49.983Z",
+          "createdAt": "2026-08-07T04:14:29.870Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        },
+        {
+          "id": 3,
+          "title": "COLEÇÕES",
+          "slug": "colecoes",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "navigation",
+          "parent": null,
+          "description": null,
+          "order": 3900,
+          "menu": {
+            "showInMenu": true,
+            "label": "COLEÇÕES",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "descendants",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": "23fb18c8905f5da67ef4bbb979f131d94be8cb45a54c6f6aa9626d57fa7d5474",
+          "publicationContractVersion": "1",
+          "titleNormalized": "colecoes",
+          "updatedAt": "2026-09-05T01:35:04.300Z",
+          "createdAt": "2026-08-07T04:12:48.142Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        },
+        {
+          "id": 8,
+          "title": "Rocha de esmeralda",
+          "slug": "colecao-rocha-de-esmeralda",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "collection",
+          "parent": 3,
+          "description": null,
+          "order": 4000,
+          "menu": {
+            "showInMenu": true,
+            "label": "Rocha de esmeralda",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "assigned",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": "4482e7f91ba7ef34937ff23006a806786004502a2dc040650cbc56e6a030d427",
+          "publicationContractVersion": "1",
+          "titleNormalized": "rocha de esmeralda",
+          "updatedAt": "2026-09-05T11:19:25.098Z",
+          "createdAt": "2026-08-07T04:12:59.941Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        }
+      ],
+      "material": "Rocha de esmeralda natural",
+      "description": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "children": [
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "Conjunto formado por Vaso Pilar, Vaso Orb e Centro Horizon.",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": "ltr"
+            }
+          ],
+          "direction": "ltr"
+        }
+      },
+      "edition": null,
+      "attributes": [],
+      "gallery": [
+        {
+          "id": "6a9c32ff43cb9e0004cbfe56",
+          "image": {
+            "id": 1032,
+            "alt": "Conjunto de Vasos Esmeralda",
+            "caption": null,
+            "credit": null,
+            "sourceSha256": "ad86ff7245a42df43761f11e269a433d7652905bd7cd48eacead2d9a6a206c3b",
+            "updatedAt": "2026-09-05T15:19:21.335Z",
+            "createdAt": "2026-09-05T15:19:20.901Z",
+            "_status": "published",
+            "url": "https://esmeracms-green.vercel.app/api/media/file/1xVasAUgybFZvUbi5tB-YxSCrnfjUDipl-w1200",
+            "thumbnailURL": null,
+            "filename": "1xVasAUgybFZvUbi5tB-YxSCrnfjUDipl-w1200",
+            "mimeType": "image/jpeg",
+            "filesize": 157926,
+            "width": 1200,
+            "height": 800,
+            "focalX": 50,
+            "focalY": 50,
+            "sizes": {
+              "thumb": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1xVasAUgybFZvUbi5tB-YxSCrnfjUDipl-w1200-320x320.jpg",
+                "width": 320,
+                "height": 320,
+                "mimeType": "image/jpeg",
+                "filesize": 18689,
+                "filename": "1xVasAUgybFZvUbi5tB-YxSCrnfjUDipl-w1200-320x320.jpg"
+              },
+              "productCard": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1xVasAUgybFZvUbi5tB-YxSCrnfjUDipl-w1200-900x1200.jpg",
+                "width": 900,
+                "height": 1200,
+                "mimeType": "image/jpeg",
+                "filesize": 114203,
+                "filename": "1xVasAUgybFZvUbi5tB-YxSCrnfjUDipl-w1200-900x1200.jpg"
+              },
+              "card": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1xVasAUgybFZvUbi5tB-YxSCrnfjUDipl-w1200-900x1125.jpg",
+                "width": 900,
+                "height": 1125,
+                "mimeType": "image/jpeg",
+                "filesize": 113070,
+                "filename": "1xVasAUgybFZvUbi5tB-YxSCrnfjUDipl-w1200-900x1125.jpg"
+              },
+              "wide": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "gallery": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "territory": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1xVasAUgybFZvUbi5tB-YxSCrnfjUDipl-w1200-1200x2160.jpg",
+                "width": 1200,
+                "height": 2160,
+                "mimeType": "image/jpeg",
+                "filesize": 194247,
+                "filename": "1xVasAUgybFZvUbi5tB-YxSCrnfjUDipl-w1200-1200x2160.jpg"
+              }
+            }
+          },
+          "mediaKey": "img-2",
+          "role": "cover",
+          "alt": "Conjunto de Vasos Esmeralda"
+        },
+        {
+          "id": "6a9c32ff43cb9e0004cbfe57",
+          "image": {
+            "id": 1033,
+            "alt": "Conjunto de Vasos Esmeralda",
+            "caption": null,
+            "credit": null,
+            "sourceSha256": "60d9a2b8747d4a3e3ad34558f4a8df41ff76fb28a1688b7ce6dd731d7e6cd928",
+            "updatedAt": "2026-09-05T15:19:22.871Z",
+            "createdAt": "2026-09-05T15:19:22.474Z",
+            "_status": "published",
+            "url": "https://esmeracms-green.vercel.app/api/media/file/179h_S4mbslYrPT1h7Kz9lFQ7ST-ANtl5-w1200",
+            "thumbnailURL": null,
+            "filename": "179h_S4mbslYrPT1h7Kz9lFQ7ST-ANtl5-w1200",
+            "mimeType": "image/jpeg",
+            "filesize": 161625,
+            "width": 1200,
+            "height": 800,
+            "focalX": 50,
+            "focalY": 50,
+            "sizes": {
+              "thumb": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/179h_S4mbslYrPT1h7Kz9lFQ7ST-ANtl5-w1200-320x320.jpg",
+                "width": 320,
+                "height": 320,
+                "mimeType": "image/jpeg",
+                "filesize": 21090,
+                "filename": "179h_S4mbslYrPT1h7Kz9lFQ7ST-ANtl5-w1200-320x320.jpg"
+              },
+              "productCard": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/179h_S4mbslYrPT1h7Kz9lFQ7ST-ANtl5-w1200-900x1200.jpg",
+                "width": 900,
+                "height": 1200,
+                "mimeType": "image/jpeg",
+                "filesize": 134163,
+                "filename": "179h_S4mbslYrPT1h7Kz9lFQ7ST-ANtl5-w1200-900x1200.jpg"
+              },
+              "card": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/179h_S4mbslYrPT1h7Kz9lFQ7ST-ANtl5-w1200-900x1125.jpg",
+                "width": 900,
+                "height": 1125,
+                "mimeType": "image/jpeg",
+                "filesize": 130338,
+                "filename": "179h_S4mbslYrPT1h7Kz9lFQ7ST-ANtl5-w1200-900x1125.jpg"
+              },
+              "wide": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "gallery": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "territory": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/179h_S4mbslYrPT1h7Kz9lFQ7ST-ANtl5-w1200-1200x2160.jpg",
+                "width": 1200,
+                "height": 2160,
+                "mimeType": "image/jpeg",
+                "filesize": 231479,
+                "filename": "179h_S4mbslYrPT1h7Kz9lFQ7ST-ANtl5-w1200-1200x2160.jpg"
+              }
+            }
+          },
+          "mediaKey": "img-3",
+          "role": "detail",
+          "alt": "Conjunto de Vasos Esmeralda"
+        },
+        {
+          "id": "6a9c32ff43cb9e0004cbfe58",
+          "image": {
+            "id": 1034,
+            "alt": "Conjunto de Vasos Esmeralda",
+            "caption": null,
+            "credit": null,
+            "sourceSha256": "05112d4980128e5c52ed717bc29d7d2c264f869ad39167ab9a9f9dfcdd6d29db",
+            "updatedAt": "2026-09-05T15:19:24.371Z",
+            "createdAt": "2026-09-05T15:19:23.934Z",
+            "_status": "published",
+            "url": "https://esmeracms-green.vercel.app/api/media/file/1lSLMtk_5ut-dNj94jqlLO3_cHSU_eLPO-w1200",
+            "thumbnailURL": null,
+            "filename": "1lSLMtk_5ut-dNj94jqlLO3_cHSU_eLPO-w1200",
+            "mimeType": "image/jpeg",
+            "filesize": 130987,
+            "width": 1200,
+            "height": 800,
+            "focalX": 50,
+            "focalY": 50,
+            "sizes": {
+              "thumb": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1lSLMtk_5ut-dNj94jqlLO3_cHSU_eLPO-w1200-320x320.jpg",
+                "width": 320,
+                "height": 320,
+                "mimeType": "image/jpeg",
+                "filesize": 15497,
+                "filename": "1lSLMtk_5ut-dNj94jqlLO3_cHSU_eLPO-w1200-320x320.jpg"
+              },
+              "productCard": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1lSLMtk_5ut-dNj94jqlLO3_cHSU_eLPO-w1200-900x1200.jpg",
+                "width": 900,
+                "height": 1200,
+                "mimeType": "image/jpeg",
+                "filesize": 102196,
+                "filename": "1lSLMtk_5ut-dNj94jqlLO3_cHSU_eLPO-w1200-900x1200.jpg"
+              },
+              "card": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1lSLMtk_5ut-dNj94jqlLO3_cHSU_eLPO-w1200-900x1125.jpg",
+                "width": 900,
+                "height": 1125,
+                "mimeType": "image/jpeg",
+                "filesize": 97005,
+                "filename": "1lSLMtk_5ut-dNj94jqlLO3_cHSU_eLPO-w1200-900x1125.jpg"
+              },
+              "wide": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "gallery": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "territory": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1lSLMtk_5ut-dNj94jqlLO3_cHSU_eLPO-w1200-1200x2160.jpg",
+                "width": 1200,
+                "height": 2160,
+                "mimeType": "image/jpeg",
+                "filesize": 195489,
+                "filename": "1lSLMtk_5ut-dNj94jqlLO3_cHSU_eLPO-w1200-1200x2160.jpg"
+              }
+            }
+          },
+          "mediaKey": "img-4",
+          "role": "detail",
+          "alt": "Conjunto de Vasos Esmeralda"
+        },
+        {
+          "id": "6a9c32ff43cb9e0004cbfe59",
+          "image": {
+            "id": 1035,
+            "alt": "Conjunto de Vasos Esmeralda",
+            "caption": null,
+            "credit": null,
+            "sourceSha256": "d9773b0317184cb15427d0970ff902741d3c56a21b9a19b00e67bb5573342f1c",
+            "updatedAt": "2026-09-05T15:19:25.872Z",
+            "createdAt": "2026-09-05T15:19:25.444Z",
+            "_status": "published",
+            "url": "https://esmeracms-green.vercel.app/api/media/file/1aBCDR9wBtVSe1aX1drvx1MitcjvedloO-w1200",
+            "thumbnailURL": null,
+            "filename": "1aBCDR9wBtVSe1aX1drvx1MitcjvedloO-w1200",
+            "mimeType": "image/jpeg",
+            "filesize": 153061,
+            "width": 1200,
+            "height": 800,
+            "focalX": 50,
+            "focalY": 50,
+            "sizes": {
+              "thumb": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1aBCDR9wBtVSe1aX1drvx1MitcjvedloO-w1200-320x320.jpg",
+                "width": 320,
+                "height": 320,
+                "mimeType": "image/jpeg",
+                "filesize": 14661,
+                "filename": "1aBCDR9wBtVSe1aX1drvx1MitcjvedloO-w1200-320x320.jpg"
+              },
+              "productCard": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1aBCDR9wBtVSe1aX1drvx1MitcjvedloO-w1200-900x1200.jpg",
+                "width": 900,
+                "height": 1200,
+                "mimeType": "image/jpeg",
+                "filesize": 91132,
+                "filename": "1aBCDR9wBtVSe1aX1drvx1MitcjvedloO-w1200-900x1200.jpg"
+              },
+              "card": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1aBCDR9wBtVSe1aX1drvx1MitcjvedloO-w1200-900x1125.jpg",
+                "width": 900,
+                "height": 1125,
+                "mimeType": "image/jpeg",
+                "filesize": 86830,
+                "filename": "1aBCDR9wBtVSe1aX1drvx1MitcjvedloO-w1200-900x1125.jpg"
+              },
+              "wide": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "gallery": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "territory": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1aBCDR9wBtVSe1aX1drvx1MitcjvedloO-w1200-1200x2160.jpg",
+                "width": 1200,
+                "height": 2160,
+                "mimeType": "image/jpeg",
+                "filesize": 176399,
+                "filename": "1aBCDR9wBtVSe1aX1drvx1MitcjvedloO-w1200-1200x2160.jpg"
+              }
+            }
+          },
+          "mediaKey": "img-5",
+          "role": "detail",
+          "alt": "Conjunto de Vasos Esmeralda"
+        },
+        {
+          "id": "6a9c32ff43cb9e0004cbfe5a",
+          "image": {
+            "id": 1036,
+            "alt": "Conjunto de Vasos Esmeralda",
+            "caption": null,
+            "credit": null,
+            "sourceSha256": "a5b0f3935fb54928aeb623b4ceea29637601be3cbd987409db8f054054e68f90",
+            "updatedAt": "2026-09-05T15:19:27.245Z",
+            "createdAt": "2026-09-05T15:19:26.934Z",
+            "_status": "published",
+            "url": "https://esmeracms-green.vercel.app/api/media/file/19zztHbQkJ2_fLBP1nD7Mlk5NSIw-sBsK-w1200",
+            "thumbnailURL": null,
+            "filename": "19zztHbQkJ2_fLBP1nD7Mlk5NSIw-sBsK-w1200",
+            "mimeType": "image/jpeg",
+            "filesize": 111546,
+            "width": 1200,
+            "height": 800,
+            "focalX": 50,
+            "focalY": 50,
+            "sizes": {
+              "thumb": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/19zztHbQkJ2_fLBP1nD7Mlk5NSIw-sBsK-w1200-320x320.jpg",
+                "width": 320,
+                "height": 320,
+                "mimeType": "image/jpeg",
+                "filesize": 12499,
+                "filename": "19zztHbQkJ2_fLBP1nD7Mlk5NSIw-sBsK-w1200-320x320.jpg"
+              },
+              "productCard": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/19zztHbQkJ2_fLBP1nD7Mlk5NSIw-sBsK-w1200-900x1200.jpg",
+                "width": 900,
+                "height": 1200,
+                "mimeType": "image/jpeg",
+                "filesize": 86640,
+                "filename": "19zztHbQkJ2_fLBP1nD7Mlk5NSIw-sBsK-w1200-900x1200.jpg"
+              },
+              "card": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/19zztHbQkJ2_fLBP1nD7Mlk5NSIw-sBsK-w1200-900x1125.jpg",
+                "width": 900,
+                "height": 1125,
+                "mimeType": "image/jpeg",
+                "filesize": 80457,
+                "filename": "19zztHbQkJ2_fLBP1nD7Mlk5NSIw-sBsK-w1200-900x1125.jpg"
+              },
+              "wide": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "gallery": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "territory": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/19zztHbQkJ2_fLBP1nD7Mlk5NSIw-sBsK-w1200-1200x2160.jpg",
+                "width": 1200,
+                "height": 2160,
+                "mimeType": "image/jpeg",
+                "filesize": 183623,
+                "filename": "19zztHbQkJ2_fLBP1nD7Mlk5NSIw-sBsK-w1200-1200x2160.jpg"
+              }
+            }
+          },
+          "mediaKey": "img-6",
+          "role": "detail",
+          "alt": "Conjunto de Vasos Esmeralda"
+        }
+      ],
+      "availability": "available",
+      "physicalSpecs": {
+        "heightMm": null,
+        "widthMm": null,
+        "depthMm": null,
+        "weightGrams": null
+      },
+      "priceMode": "fixed",
+      "basePriceCents": 139000,
+      "optionDefinitions": [],
+      "variants": [],
+      "searchTerms": [],
+      "tags": [],
+      "seo": {
+        "title": null,
+        "description": null,
+        "socialImage": null,
+        "noIndex": false
+      },
+      "publicationRevision": "0de6f484871bb9506b09f15fe4df819a53b8126026d417fb4fad48616a9db68b",
+      "publicationContractVersion": "1",
+      "publicationReady": true,
+      "publicationIssues": [],
+      "codeNormalized": "esm-ce-cv-001",
+      "updatedAt": "2026-09-09T22:54:29.827Z",
+      "createdAt": "2026-09-05T15:19:27.375Z",
+      "deletedAt": null,
+      "_status": "published"
+    },
+    {
+      "id": 757,
+      "order": 11300,
+      "title": "Kit Lavabo em Serpentinita ",
+      "subtitle": "Kit Completo c/ 10 peças",
+      "slug": "kit-lavabo-em-serpentinita-10-pecas",
+      "code": "ESM-SER-KIT-10-001",
+      "catalogStatus": "active",
+      "categories": [
+        {
+          "id": 2,
+          "title": "PEÇAS",
+          "slug": "pecas",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "navigation",
+          "parent": null,
+          "description": null,
+          "order": 100,
+          "menu": {
+            "showInMenu": true,
+            "label": "PEÇAS",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "descendants",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": null,
+          "publicationContractVersion": null,
+          "titleNormalized": "pecas",
+          "updatedAt": "2026-08-07T06:00:55.638Z",
+          "createdAt": "2026-08-07T04:12:46.076Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        },
+        {
+          "id": 7,
+          "title": "LAVABO",
+          "slug": "lavabo",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "environment",
+          "parent": 2,
+          "description": null,
+          "order": 200,
+          "menu": {
+            "showInMenu": true,
+            "label": "LAVABO",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "descendants",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": "cbef2fd9f2955e856c118225235e51361e103df2eba296b8bfd342d90bdfbe94",
+          "publicationContractVersion": "1",
+          "titleNormalized": "lavabo",
+          "updatedAt": "2026-09-05T01:33:52.136Z",
+          "createdAt": "2026-08-07T04:12:57.379Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        },
+        {
+          "id": 67,
+          "title": "KITS",
+          "slug": "kits",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "navigation",
+          "parent": null,
+          "description": "",
+          "order": 3800,
+          "menu": {
+            "showInMenu": true,
+            "label": "",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "assigned",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": "editorial"
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": "",
+            "description": "",
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": "de29ff6e12c133d5912004b1729e5b8ced68f3b597b4e2c612d61239e9d7c875",
+          "publicationContractVersion": "1",
+          "titleNormalized": "kits",
+          "updatedAt": "2026-09-05T10:51:27.678Z",
+          "createdAt": "2026-09-05T01:25:49.113Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        },
+        {
+          "id": 3,
+          "title": "COLEÇÕES",
+          "slug": "colecoes",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "navigation",
+          "parent": null,
+          "description": null,
+          "order": 3900,
+          "menu": {
+            "showInMenu": true,
+            "label": "COLEÇÕES",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "descendants",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": "23fb18c8905f5da67ef4bbb979f131d94be8cb45a54c6f6aa9626d57fa7d5474",
+          "publicationContractVersion": "1",
+          "titleNormalized": "colecoes",
+          "updatedAt": "2026-09-05T01:35:04.300Z",
+          "createdAt": "2026-08-07T04:12:48.142Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        },
+        {
+          "id": 74,
+          "title": "Serpentinita",
+          "slug": "colecao-serpentinita",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "collection",
+          "parent": 3,
+          "description": null,
+          "order": 4305,
+          "menu": {
+            "showInMenu": true,
+            "label": "Serpentinita",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "assigned",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": null,
+          "publicationContractVersion": null,
+          "titleNormalized": "serpentinita",
+          "updatedAt": "2026-09-05T11:19:26.907Z",
+          "createdAt": "2026-09-05T11:14:23.546Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        }
+      ],
+      "material": "Serpentinita",
+      "description": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "children": [
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "Kit completo em serpentinita com dez peças. De tonalidade verde e aparência naturalmente marcada, a serpentinita revela nuances, veios e desenhos singulares.",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": "ltr"
+            }
+          ],
+          "direction": "ltr"
+        }
+      },
+      "edition": null,
+      "attributes": [],
+      "gallery": [
+        {
+          "id": "6a9c3486e10a9d00045cf307",
+          "image": {
+            "id": 1176,
+            "alt": "Kit Lavabo em Serpentinita — 10 peças",
+            "caption": null,
+            "credit": null,
+            "sourceSha256": "0b457ec4ac4ed22259ba147b6a420423efe27b1daeba997258800060acc5b070",
+            "updatedAt": "2026-09-05T15:25:58.256Z",
+            "createdAt": "2026-09-05T15:25:57.891Z",
+            "_status": "published",
+            "url": "https://esmeracms-green.vercel.app/api/media/file/1tYRHW1_Qs8ZK0YnGVe0PMk-xcqsbG797-w1200",
+            "thumbnailURL": null,
+            "filename": "1tYRHW1_Qs8ZK0YnGVe0PMk-xcqsbG797-w1200",
+            "mimeType": "image/jpeg",
+            "filesize": 193420,
+            "width": 1200,
+            "height": 800,
+            "focalX": 50,
+            "focalY": 50,
+            "sizes": {
+              "thumb": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1tYRHW1_Qs8ZK0YnGVe0PMk-xcqsbG797-w1200-320x320.jpg",
+                "width": 320,
+                "height": 320,
+                "mimeType": "image/jpeg",
+                "filesize": 21675,
+                "filename": "1tYRHW1_Qs8ZK0YnGVe0PMk-xcqsbG797-w1200-320x320.jpg"
+              },
+              "productCard": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1tYRHW1_Qs8ZK0YnGVe0PMk-xcqsbG797-w1200-900x1200.jpg",
+                "width": 900,
+                "height": 1200,
+                "mimeType": "image/jpeg",
+                "filesize": 160322,
+                "filename": "1tYRHW1_Qs8ZK0YnGVe0PMk-xcqsbG797-w1200-900x1200.jpg"
+              },
+              "card": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1tYRHW1_Qs8ZK0YnGVe0PMk-xcqsbG797-w1200-900x1125.jpg",
+                "width": 900,
+                "height": 1125,
+                "mimeType": "image/jpeg",
+                "filesize": 152038,
+                "filename": "1tYRHW1_Qs8ZK0YnGVe0PMk-xcqsbG797-w1200-900x1125.jpg"
+              },
+              "wide": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "gallery": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "territory": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1tYRHW1_Qs8ZK0YnGVe0PMk-xcqsbG797-w1200-1200x2160.jpg",
+                "width": 1200,
+                "height": 2160,
+                "mimeType": "image/jpeg",
+                "filesize": 295255,
+                "filename": "1tYRHW1_Qs8ZK0YnGVe0PMk-xcqsbG797-w1200-1200x2160.jpg"
+              }
+            }
+          },
+          "mediaKey": "img-1",
+          "role": "cover",
+          "alt": "Kit Lavabo em Serpentinita — 10 peças"
+        }
+      ],
+      "availability": "available",
+      "physicalSpecs": {
+        "heightMm": null,
+        "widthMm": null,
+        "depthMm": null,
+        "weightGrams": null
+      },
+      "priceMode": "fixed",
+      "basePriceCents": 310000,
+      "optionDefinitions": [],
+      "variants": [],
+      "searchTerms": [],
+      "tags": [],
+      "seo": {
+        "title": null,
+        "description": null,
+        "socialImage": null,
+        "noIndex": false
+      },
+      "publicationRevision": "dee93bf46130d34415d0119d5e583d625ac082c253377faac4dba9293b57a0cd",
+      "publicationContractVersion": "1",
+      "publicationReady": true,
+      "publicationIssues": [],
+      "codeNormalized": "esm-ser-kit-10-001",
+      "updatedAt": "2026-10-30T19:27:32.565Z",
+      "createdAt": "2026-09-05T15:25:58.392Z",
+      "deletedAt": null,
+      "_status": "published"
+    },
+    {
+      "id": 706,
+      "order": 6100,
+      "title": "O Soltador de Esmeraldas",
+      "subtitle": null,
+      "slug": "o-soltador-de-esmeralda",
+      "code": "ESM-ESS-SOL-001",
+      "catalogStatus": "active",
+      "categories": [
+        {
+          "id": 2,
+          "title": "PEÇAS",
+          "slug": "pecas",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "navigation",
+          "parent": null,
+          "description": null,
+          "order": 100,
+          "menu": {
+            "showInMenu": true,
+            "label": "PEÇAS",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "descendants",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": null,
+          "publicationContractVersion": null,
+          "titleNormalized": "pecas",
+          "updatedAt": "2026-08-07T06:00:55.638Z",
+          "createdAt": "2026-08-07T04:12:46.076Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        },
+        {
+          "id": 25,
+          "title": "OBJETOS DE DESIGN",
+          "slug": "objetos-de-design",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "piece_type",
+          "parent": 2,
+          "description": null,
+          "order": 1000,
+          "menu": {
+            "showInMenu": true,
+            "label": "OBJETOS DE DESIGN",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "descendants",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": "a50b2e0140712a5984473f49405d6916e44f96a8fbb4cfd4b714c1ebc81e672e",
+          "publicationContractVersion": "1",
+          "titleNormalized": "objetos de design",
+          "updatedAt": "2026-09-05T01:34:28.796Z",
+          "createdAt": "2026-08-07T04:13:52.197Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        },
+        {
+          "id": 3,
+          "title": "COLEÇÕES",
+          "slug": "colecoes",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "navigation",
+          "parent": null,
+          "description": null,
+          "order": 3900,
+          "menu": {
+            "showInMenu": true,
+            "label": "COLEÇÕES",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "descendants",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": "23fb18c8905f5da67ef4bbb979f131d94be8cb45a54c6f6aa9626d57fa7d5474",
+          "publicationContractVersion": "1",
+          "titleNormalized": "colecoes",
+          "updatedAt": "2026-09-05T01:35:04.300Z",
+          "createdAt": "2026-08-07T04:12:48.142Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        },
+        {
+          "id": 8,
+          "title": "Rocha de esmeralda",
+          "slug": "colecao-rocha-de-esmeralda",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "collection",
+          "parent": 3,
+          "description": null,
+          "order": 4000,
+          "menu": {
+            "showInMenu": true,
+            "label": "Rocha de esmeralda",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "assigned",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": "4482e7f91ba7ef34937ff23006a806786004502a2dc040650cbc56e6a030d427",
+          "publicationContractVersion": "1",
+          "titleNormalized": "rocha de esmeralda",
+          "updatedAt": "2026-09-05T11:19:25.098Z",
+          "createdAt": "2026-08-07T04:12:59.941Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        }
+      ],
+      "material": "Acrílico e esmeralda bruta",
+      "description": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "children": [
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "Cena que celebra sonhos, simplicidade e encantamento, com pequenos fragmentos de esmeralda bruta. Medidas: 20 x 20 cm.",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": "ltr"
+            }
+          ],
+          "direction": "ltr"
+        }
+      },
+      "edition": null,
+      "attributes": [],
+      "gallery": [
+        {
+          "id": "6a9c33bf68a0110004789479",
+          "image": {
+            "id": 1078,
+            "alt": "O Soltador de Esmeralda",
+            "caption": null,
+            "credit": null,
+            "sourceSha256": "44288d7a6b89e8a122ffd56ddb1c0af025c2aca4975fac619cf6c1d852d89029",
+            "updatedAt": "2026-09-05T15:22:33.657Z",
+            "createdAt": "2026-09-05T15:22:33.251Z",
+            "_status": "published",
+            "url": "https://esmeracms-green.vercel.app/api/media/file/1kME23TD3WsRy4a8UB_stvY2xpGq2otqq-w1200",
+            "thumbnailURL": null,
+            "filename": "1kME23TD3WsRy4a8UB_stvY2xpGq2otqq-w1200",
+            "mimeType": "image/jpeg",
+            "filesize": 104734,
+            "width": 1200,
+            "height": 800,
+            "focalX": 50,
+            "focalY": 50,
+            "sizes": {
+              "thumb": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1kME23TD3WsRy4a8UB_stvY2xpGq2otqq-w1200-320x320.jpg",
+                "width": 320,
+                "height": 320,
+                "mimeType": "image/jpeg",
+                "filesize": 12430,
+                "filename": "1kME23TD3WsRy4a8UB_stvY2xpGq2otqq-w1200-320x320.jpg"
+              },
+              "productCard": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1kME23TD3WsRy4a8UB_stvY2xpGq2otqq-w1200-900x1200.jpg",
+                "width": 900,
+                "height": 1200,
+                "mimeType": "image/jpeg",
+                "filesize": 94938,
+                "filename": "1kME23TD3WsRy4a8UB_stvY2xpGq2otqq-w1200-900x1200.jpg"
+              },
+              "card": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1kME23TD3WsRy4a8UB_stvY2xpGq2otqq-w1200-900x1125.jpg",
+                "width": 900,
+                "height": 1125,
+                "mimeType": "image/jpeg",
+                "filesize": 89491,
+                "filename": "1kME23TD3WsRy4a8UB_stvY2xpGq2otqq-w1200-900x1125.jpg"
+              },
+              "wide": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "gallery": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "territory": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1kME23TD3WsRy4a8UB_stvY2xpGq2otqq-w1200-1200x2160.jpg",
+                "width": 1200,
+                "height": 2160,
+                "mimeType": "image/jpeg",
+                "filesize": 188805,
+                "filename": "1kME23TD3WsRy4a8UB_stvY2xpGq2otqq-w1200-1200x2160.jpg"
+              }
+            }
+          },
+          "mediaKey": "img-1",
+          "role": "cover",
+          "alt": "O Soltador de Esmeralda"
+        },
+        {
+          "id": "6a9c33bf68a011000478947a",
+          "image": {
+            "id": 1079,
+            "alt": "O Soltador de Esmeralda",
+            "caption": null,
+            "credit": null,
+            "sourceSha256": "d3f7212fa23a20cdd131d2ec2bf86ab6e4fb145cf36ba52fa2c492a963596c88",
+            "updatedAt": "2026-09-05T15:22:35.001Z",
+            "createdAt": "2026-09-05T15:22:34.605Z",
+            "_status": "published",
+            "url": "https://esmeracms-green.vercel.app/api/media/file/1ALtHNKlWXjI1UjuVv9aq2m8e1ao4FNGa-w1200",
+            "thumbnailURL": null,
+            "filename": "1ALtHNKlWXjI1UjuVv9aq2m8e1ao4FNGa-w1200",
+            "mimeType": "image/jpeg",
+            "filesize": 95857,
+            "width": 1200,
+            "height": 800,
+            "focalX": 50,
+            "focalY": 50,
+            "sizes": {
+              "thumb": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1ALtHNKlWXjI1UjuVv9aq2m8e1ao4FNGa-w1200-320x320.jpg",
+                "width": 320,
+                "height": 320,
+                "mimeType": "image/jpeg",
+                "filesize": 10307,
+                "filename": "1ALtHNKlWXjI1UjuVv9aq2m8e1ao4FNGa-w1200-320x320.jpg"
+              },
+              "productCard": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1ALtHNKlWXjI1UjuVv9aq2m8e1ao4FNGa-w1200-900x1200.jpg",
+                "width": 900,
+                "height": 1200,
+                "mimeType": "image/jpeg",
+                "filesize": 67346,
+                "filename": "1ALtHNKlWXjI1UjuVv9aq2m8e1ao4FNGa-w1200-900x1200.jpg"
+              },
+              "card": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1ALtHNKlWXjI1UjuVv9aq2m8e1ao4FNGa-w1200-900x1125.jpg",
+                "width": 900,
+                "height": 1125,
+                "mimeType": "image/jpeg",
+                "filesize": 64850,
+                "filename": "1ALtHNKlWXjI1UjuVv9aq2m8e1ao4FNGa-w1200-900x1125.jpg"
+              },
+              "wide": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "gallery": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "territory": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1ALtHNKlWXjI1UjuVv9aq2m8e1ao4FNGa-w1200-1200x2160.jpg",
+                "width": 1200,
+                "height": 2160,
+                "mimeType": "image/jpeg",
+                "filesize": 122233,
+                "filename": "1ALtHNKlWXjI1UjuVv9aq2m8e1ao4FNGa-w1200-1200x2160.jpg"
+              }
+            }
+          },
+          "mediaKey": "img-2",
+          "role": "detail",
+          "alt": "O Soltador de Esmeralda"
+        },
+        {
+          "id": "6a9c33bf68a011000478947b",
+          "image": {
+            "id": 1080,
+            "alt": "O Soltador de Esmeralda",
+            "caption": null,
+            "credit": null,
+            "sourceSha256": "265533581af6b35b20b63710a403179961100e04303aa68e03aff3b853e57072",
+            "updatedAt": "2026-09-05T15:22:36.314Z",
+            "createdAt": "2026-09-05T15:22:35.953Z",
+            "_status": "published",
+            "url": "https://esmeracms-green.vercel.app/api/media/file/1eB-TcRBzOANdNgVa-9TKxXPrwyDft9Bi-w1200",
+            "thumbnailURL": null,
+            "filename": "1eB-TcRBzOANdNgVa-9TKxXPrwyDft9Bi-w1200",
+            "mimeType": "image/jpeg",
+            "filesize": 146123,
+            "width": 1200,
+            "height": 800,
+            "focalX": 50,
+            "focalY": 50,
+            "sizes": {
+              "thumb": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1eB-TcRBzOANdNgVa-9TKxXPrwyDft9Bi-w1200-320x320.jpg",
+                "width": 320,
+                "height": 320,
+                "mimeType": "image/jpeg",
+                "filesize": 15355,
+                "filename": "1eB-TcRBzOANdNgVa-9TKxXPrwyDft9Bi-w1200-320x320.jpg"
+              },
+              "productCard": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1eB-TcRBzOANdNgVa-9TKxXPrwyDft9Bi-w1200-900x1200.jpg",
+                "width": 900,
+                "height": 1200,
+                "mimeType": "image/jpeg",
+                "filesize": 110068,
+                "filename": "1eB-TcRBzOANdNgVa-9TKxXPrwyDft9Bi-w1200-900x1200.jpg"
+              },
+              "card": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1eB-TcRBzOANdNgVa-9TKxXPrwyDft9Bi-w1200-900x1125.jpg",
+                "width": 900,
+                "height": 1125,
+                "mimeType": "image/jpeg",
+                "filesize": 105743,
+                "filename": "1eB-TcRBzOANdNgVa-9TKxXPrwyDft9Bi-w1200-900x1125.jpg"
+              },
+              "wide": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "gallery": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "territory": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1eB-TcRBzOANdNgVa-9TKxXPrwyDft9Bi-w1200-1200x2160.jpg",
+                "width": 1200,
+                "height": 2160,
+                "mimeType": "image/jpeg",
+                "filesize": 198243,
+                "filename": "1eB-TcRBzOANdNgVa-9TKxXPrwyDft9Bi-w1200-1200x2160.jpg"
+              }
+            }
+          },
+          "mediaKey": "img-3",
+          "role": "detail",
+          "alt": "O Soltador de Esmeralda"
+        },
+        {
+          "id": "6a9c33bf68a011000478947c",
+          "image": {
+            "id": 1081,
+            "alt": "O Soltador de Esmeralda",
+            "caption": null,
+            "credit": null,
+            "sourceSha256": "614476b082aaeff5fb70731e66ba6e6bce5575155c6ad5685b35f045e0e514c8",
+            "updatedAt": "2026-09-05T15:22:37.584Z",
+            "createdAt": "2026-09-05T15:22:37.250Z",
+            "_status": "published",
+            "url": "https://esmeracms-green.vercel.app/api/media/file/1c_jW4iD5VXssaWzAQarXc1LmytxwnAyK-w1200",
+            "thumbnailURL": null,
+            "filename": "1c_jW4iD5VXssaWzAQarXc1LmytxwnAyK-w1200",
+            "mimeType": "image/jpeg",
+            "filesize": 108974,
+            "width": 1200,
+            "height": 801,
+            "focalX": 50,
+            "focalY": 50,
+            "sizes": {
+              "thumb": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1c_jW4iD5VXssaWzAQarXc1LmytxwnAyK-w1200-320x320.jpg",
+                "width": 320,
+                "height": 320,
+                "mimeType": "image/jpeg",
+                "filesize": 14805,
+                "filename": "1c_jW4iD5VXssaWzAQarXc1LmytxwnAyK-w1200-320x320.jpg"
+              },
+              "productCard": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1c_jW4iD5VXssaWzAQarXc1LmytxwnAyK-w1200-900x1200.jpg",
+                "width": 900,
+                "height": 1200,
+                "mimeType": "image/jpeg",
+                "filesize": 88894,
+                "filename": "1c_jW4iD5VXssaWzAQarXc1LmytxwnAyK-w1200-900x1200.jpg"
+              },
+              "card": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1c_jW4iD5VXssaWzAQarXc1LmytxwnAyK-w1200-900x1125.jpg",
+                "width": 900,
+                "height": 1125,
+                "mimeType": "image/jpeg",
+                "filesize": 85083,
+                "filename": "1c_jW4iD5VXssaWzAQarXc1LmytxwnAyK-w1200-900x1125.jpg"
+              },
+              "wide": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "gallery": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "territory": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1c_jW4iD5VXssaWzAQarXc1LmytxwnAyK-w1200-1200x2160.jpg",
+                "width": 1200,
+                "height": 2160,
+                "mimeType": "image/jpeg",
+                "filesize": 161859,
+                "filename": "1c_jW4iD5VXssaWzAQarXc1LmytxwnAyK-w1200-1200x2160.jpg"
+              }
+            }
+          },
+          "mediaKey": "img-4",
+          "role": "detail",
+          "alt": "O Soltador de Esmeralda"
+        },
+        {
+          "id": "6a9c33bf68a011000478947d",
+          "image": {
+            "id": 1082,
+            "alt": "O Soltador de Esmeralda",
+            "caption": null,
+            "credit": null,
+            "sourceSha256": "cb5a00ee5f25bfd3e2ecd482b17dede6eb92d552b13b144db5367f229adc0faf",
+            "updatedAt": "2026-09-05T15:22:38.928Z",
+            "createdAt": "2026-09-05T15:22:38.552Z",
+            "_status": "published",
+            "url": "https://esmeracms-green.vercel.app/api/media/file/1K6uO8jSTpaHU-7-I0MbaqQVlthD5SFYF-w1200",
+            "thumbnailURL": null,
+            "filename": "1K6uO8jSTpaHU-7-I0MbaqQVlthD5SFYF-w1200",
+            "mimeType": "image/jpeg",
+            "filesize": 107212,
+            "width": 1200,
+            "height": 801,
+            "focalX": 50,
+            "focalY": 50,
+            "sizes": {
+              "thumb": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1K6uO8jSTpaHU-7-I0MbaqQVlthD5SFYF-w1200-320x320.jpg",
+                "width": 320,
+                "height": 320,
+                "mimeType": "image/jpeg",
+                "filesize": 14419,
+                "filename": "1K6uO8jSTpaHU-7-I0MbaqQVlthD5SFYF-w1200-320x320.jpg"
+              },
+              "productCard": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1K6uO8jSTpaHU-7-I0MbaqQVlthD5SFYF-w1200-900x1200.jpg",
+                "width": 900,
+                "height": 1200,
+                "mimeType": "image/jpeg",
+                "filesize": 96683,
+                "filename": "1K6uO8jSTpaHU-7-I0MbaqQVlthD5SFYF-w1200-900x1200.jpg"
+              },
+              "card": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1K6uO8jSTpaHU-7-I0MbaqQVlthD5SFYF-w1200-900x1125.jpg",
+                "width": 900,
+                "height": 1125,
+                "mimeType": "image/jpeg",
+                "filesize": 90798,
+                "filename": "1K6uO8jSTpaHU-7-I0MbaqQVlthD5SFYF-w1200-900x1125.jpg"
+              },
+              "wide": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "gallery": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "territory": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/1K6uO8jSTpaHU-7-I0MbaqQVlthD5SFYF-w1200-1200x2160.jpg",
+                "width": 1200,
+                "height": 2160,
+                "mimeType": "image/jpeg",
+                "filesize": 188406,
+                "filename": "1K6uO8jSTpaHU-7-I0MbaqQVlthD5SFYF-w1200-1200x2160.jpg"
+              }
+            }
+          },
+          "mediaKey": "img-5",
+          "role": "detail",
+          "alt": "O Soltador de Esmeralda"
+        }
+      ],
+      "availability": "available",
+      "physicalSpecs": {
+        "heightMm": null,
+        "widthMm": null,
+        "depthMm": null,
+        "weightGrams": null
+      },
+      "priceMode": "fixed",
+      "basePriceCents": 45000,
+      "optionDefinitions": [],
+      "variants": [],
+      "searchTerms": [],
+      "tags": [],
+      "seo": {
+        "title": null,
+        "description": null,
+        "socialImage": null,
+        "noIndex": false
+      },
+      "publicationRevision": "930c31f9725c729e53c9b96cd7afa200170194bd520a216f7101c46b8e03d385",
+      "publicationContractVersion": "1",
+      "publicationReady": true,
+      "publicationIssues": [],
+      "codeNormalized": "esm-ess-sol-001",
+      "updatedAt": "2026-09-09T22:54:37.791Z",
+      "createdAt": "2026-09-05T15:22:39.096Z",
+      "deletedAt": null,
+      "_status": "published"
+    },
+    {
+      "id": 648,
+      "order": 600,
+      "title": "Difusor em Bege Bahia",
+      "subtitle": null,
+      "slug": "difusor-g-bege-bahia",
+      "code": "ESM-BB-DIF-G-001",
+      "catalogStatus": "active",
+      "categories": [
+        {
+          "id": 2,
+          "title": "PEÇAS",
+          "slug": "pecas",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "navigation",
+          "parent": null,
+          "description": null,
+          "order": 100,
+          "menu": {
+            "showInMenu": true,
+            "label": "PEÇAS",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "descendants",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": null,
+          "publicationContractVersion": null,
+          "titleNormalized": "pecas",
+          "updatedAt": "2026-08-07T06:00:55.638Z",
+          "createdAt": "2026-08-07T04:12:46.076Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        },
+        {
+          "id": 7,
+          "title": "LAVABO",
+          "slug": "lavabo",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "environment",
+          "parent": 2,
+          "description": null,
+          "order": 200,
+          "menu": {
+            "showInMenu": true,
+            "label": "LAVABO",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "descendants",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": "cbef2fd9f2955e856c118225235e51361e103df2eba296b8bfd342d90bdfbe94",
+          "publicationContractVersion": "1",
+          "titleNormalized": "lavabo",
+          "updatedAt": "2026-09-05T01:33:52.136Z",
+          "createdAt": "2026-08-07T04:12:57.379Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        },
+        {
+          "id": 58,
+          "title": "Difusores",
+          "slug": "difusores",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "piece_type",
+          "parent": 7,
+          "description": null,
+          "order": 700,
+          "menu": {
+            "showInMenu": true,
+            "label": "Difusores",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "assigned",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": "680ab9550b8c2c2214f5568db12ba8007964486ddf8ea6df93c84ad99ec17415",
+          "publicationContractVersion": "1",
+          "titleNormalized": "difusores",
+          "updatedAt": "2026-09-05T01:33:57.808Z",
+          "createdAt": "2026-08-07T04:15:47.986Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        },
+        {
+          "id": 3,
+          "title": "COLEÇÕES",
+          "slug": "colecoes",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "navigation",
+          "parent": null,
+          "description": null,
+          "order": 3900,
+          "menu": {
+            "showInMenu": true,
+            "label": "COLEÇÕES",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "descendants",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": "23fb18c8905f5da67ef4bbb979f131d94be8cb45a54c6f6aa9626d57fa7d5474",
+          "publicationContractVersion": "1",
+          "titleNormalized": "colecoes",
+          "updatedAt": "2026-09-05T01:35:04.300Z",
+          "createdAt": "2026-08-07T04:12:48.142Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        },
+        {
+          "id": 13,
+          "title": "Bege Bahia",
+          "slug": "colecao-bege-bahia",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "collection",
+          "parent": 3,
+          "description": null,
+          "order": 4100,
+          "menu": {
+            "showInMenu": true,
+            "label": "Bege Bahia",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "assigned",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": "c0f91c9fdaea524739a507b8dbacae1d8c933eaddcdb5443a94c54bb94793184",
+          "publicationContractVersion": "1",
+          "titleNormalized": "bege bahia",
+          "updatedAt": "2026-09-05T11:19:25.708Z",
+          "createdAt": "2026-08-07T04:13:13.781Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        }
+      ],
+      "material": "Bege Bahia natural",
+      "description": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "children": [
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "Esculpida em Bege Bahia, rocha natural brasileira de tonalidades suaves e veios únicos. Tamanho G.",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": "ltr"
+            }
+          ],
+          "direction": "ltr"
+        }
+      },
+      "edition": null,
+      "attributes": [],
+      "gallery": [
+        {
+          "id": "6aea1f43577c4e00077d5c94",
+          "image": {
+            "id": 1319,
+            "alt": "Difusor em Bege Bahia — imagem 2",
+            "caption": null,
+            "credit": null,
+            "sourceSha256": null,
+            "updatedAt": "2026-11-03T17:52:03.407Z",
+            "createdAt": "2026-11-03T17:52:02.869Z",
+            "_status": "published",
+            "url": "https://esmeracms-green.vercel.app/api/media/file/Difusor%20de%20Pedra%20Travertino%20com%20Varetas%20Pretas-1.png",
+            "thumbnailURL": null,
+            "filename": "Difusor de Pedra Travertino com Varetas Pretas-1.png",
+            "mimeType": "image/png",
+            "filesize": 1803320,
+            "width": 1536,
+            "height": 1024,
+            "focalX": 50,
+            "focalY": 50,
+            "sizes": {
+              "thumb": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/Difusor%20de%20Pedra%20Travertino%20com%20Varetas%20Pretas-1-320x320.png",
+                "width": 320,
+                "height": 320,
+                "mimeType": "image/png",
+                "filesize": 125467,
+                "filename": "Difusor de Pedra Travertino com Varetas Pretas-1-320x320.png"
+              },
+              "productCard": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/Difusor%20de%20Pedra%20Travertino%20com%20Varetas%20Pretas-1-900x1200.png",
+                "width": 900,
+                "height": 1200,
+                "mimeType": "image/png",
+                "filesize": 1301673,
+                "filename": "Difusor de Pedra Travertino com Varetas Pretas-1-900x1200.png"
+              },
+              "card": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/Difusor%20de%20Pedra%20Travertino%20com%20Varetas%20Pretas-1-900x1125.png",
+                "width": 900,
+                "height": 1125,
+                "mimeType": "image/png",
+                "filesize": 1235389,
+                "filename": "Difusor de Pedra Travertino com Varetas Pretas-1-900x1125.png"
+              },
+              "wide": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "gallery": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+              },
+              "territory": {
+                "url": "https://esmeracms-green.vercel.app/api/media/file/Difusor%20de%20Pedra%20Travertino%20com%20Varetas%20Pretas-1-1200x2160.png",
+                "width": 1200,
+                "height": 2160,
+                "mimeType": "image/png",
+                "filesize": 2493552,
+                "filename": "Difusor de Pedra Travertino com Varetas Pretas-1-1200x2160.png"
+              }
+            }
+          },
+          "mediaKey": "imagem-2",
+          "role": "cover",
+          "alt": "Difusor em Bege Bahia — imagem 2"
+        }
+      ],
+      "availability": "available",
+      "physicalSpecs": {
+        "heightMm": null,
+        "widthMm": null,
+        "depthMm": null,
+        "weightGrams": null
+      },
+      "priceMode": "fixed",
+      "basePriceCents": 39000,
+      "optionDefinitions": [],
+      "variants": [],
+      "searchTerms": [],
+      "tags": [],
+      "seo": {
+        "title": null,
+        "description": null,
+        "socialImage": null,
+        "noIndex": false
+      },
+      "publicationRevision": "3ee963dc24c336f1e049bb1ae6f92a8482e1382e7366577c8d426ae6ea2a01e1",
+      "publicationContractVersion": "1",
+      "publicationReady": true,
+      "publicationIssues": [],
+      "codeNormalized": "esm-bb-dif-g-001",
+      "updatedAt": "2026-11-03T17:52:16.621Z",
+      "createdAt": "2026-09-05T15:15:55.232Z",
+      "deletedAt": null,
+      "_status": "published"
+    }
+  ],
+  "matterPanels": [
+    {
+      "id": "6a79e0a85681220081867b97",
+      "category": {
+        "id": 21,
+        "title": "MESA & SERVIR",
+        "slug": "mesa-e-servir",
+        "status": "active",
+        "nodeType": "collection",
+        "taxonomyAxis": "environment",
+        "parent": {
+          "id": 2,
+          "title": "PEÇAS",
+          "slug": "pecas",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "navigation",
+          "parent": null,
+          "description": null,
+          "order": 100,
+          "menu": {
+            "showInMenu": true,
+            "label": "PEÇAS",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "descendants",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": null,
+          "publicationContractVersion": null,
+          "titleNormalized": "pecas",
+          "updatedAt": "2026-08-07T06:00:55.638Z",
+          "createdAt": "2026-08-07T04:12:46.076Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        },
+        "description": null,
+        "order": 2800,
+        "menu": {
+          "showInMenu": true,
+          "label": "MESA & SERVIR",
+          "visibility": "all",
+          "icon": null
+        },
+        "listingMode": "descendants",
+        "listingRules": {
+          "availability": [],
+          "materials": [],
+          "productStatus": [
+            "active"
+          ],
+          "minPrice": null,
+          "maxPrice": null,
+          "publishedAfter": null,
+          "publishedBefore": null,
+          "sort": null
+        },
+        "collectionPage": {
+          "eyebrow": null,
+          "shortDescription": null,
+          "visibleFilters": [
+            "category",
+            "collection",
+            "environment",
+            "piece_type",
+            "material",
+            "availability",
+            "price"
+          ],
+          "defaultSort": "editorial",
+          "productsPerPage": 24,
+          "showProductCount": true,
+          "layout": "grid"
+        },
+        "externalURL": null,
+        "hubPath": null,
+        "image": null,
+        "searchTerms": [],
+        "menuHighlights": [],
+        "seo": {
+          "title": null,
+          "description": null,
+          "socialImage": null,
+          "noIndex": false
+        },
+        "publicationRevision": "95ab2c09e9bcd664e773b1617ed299f4357751f5a23d7b5154e49e977430a8c3",
+        "publicationContractVersion": "1",
+        "titleNormalized": "mesa & servir",
+        "updatedAt": "2026-09-05T01:34:51.130Z",
+        "createdAt": "2026-08-07T04:13:40.363Z",
+        "deletedAt": null,
+        "_status": "published",
+        "contentBlocks": []
+      },
+      "eyebrow": "MESA E SERVIR",
+      "headline": "Design & Elevação",
+      "copy": "Elegância e sofisticação para compor momentos especiais ao redor da mesa.",
+      "image": {
+        "image": {
+          "id": 503,
+          "alt": "Conjunto de lavabo em mármore verde-escuro sobre bancada clara, com porta-sabonete líquido, difusor de varetas verdes e tigela com cristais transparentes.",
+          "caption": null,
+          "credit": null,
+          "sourceSha256": null,
+          "updatedAt": "2026-08-10T14:32:12.351Z",
+          "createdAt": "2026-08-10T14:32:11.100Z",
+          "_status": "published",
+          "url": "https://esmeracms-green.vercel.app/api/media/file/21ccbd1e-91b4-4097-9254-1f742e94b56b.png",
+          "thumbnailURL": null,
+          "filename": "21ccbd1e-91b4-4097-9254-1f742e94b56b.png",
+          "mimeType": "image/png",
+          "filesize": 2271273,
+          "width": 1122,
+          "height": 1402,
+          "focalX": 50,
+          "focalY": 50,
+          "sizes": {
+            "thumb": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/21ccbd1e-91b4-4097-9254-1f742e94b56b-320x320.png",
+              "width": 320,
+              "height": 320,
+              "mimeType": "image/png",
+              "filesize": 214174,
+              "filename": "21ccbd1e-91b4-4097-9254-1f742e94b56b-320x320.png"
+            },
+            "productCard": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/21ccbd1e-91b4-4097-9254-1f742e94b56b-900x1200.png",
+              "width": 900,
+              "height": 1200,
+              "mimeType": "image/png",
+              "filesize": 2212905,
+              "filename": "21ccbd1e-91b4-4097-9254-1f742e94b56b-900x1200.png"
+            },
+            "card": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/21ccbd1e-91b4-4097-9254-1f742e94b56b-900x1125.png",
+              "width": 900,
+              "height": 1125,
+              "mimeType": "image/png",
+              "filesize": 2071831,
+              "filename": "21ccbd1e-91b4-4097-9254-1f742e94b56b-900x1125.png"
+            },
+            "wide": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/21ccbd1e-91b4-4097-9254-1f742e94b56b-1800x1200.png",
+              "width": 1800,
+              "height": 1200,
+              "mimeType": "image/png",
+              "filesize": 3970414,
+              "filename": "21ccbd1e-91b4-4097-9254-1f742e94b56b-1800x1200.png"
+            },
+            "gallery": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "territory": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            }
+          }
+        },
+        "alt": "Conjunto de lavabo em mármore verde-escuro sobre bancada clara, com porta-sabonete líquido, difusor de varetas verdes e tigela com cristais transparentes.",
+        "caption": null
+      },
+      "callToAction": {
+        "label": "Descobrir Mesa e Servir",
+        "destinationType": "internal",
+        "path": "/colecao/lavabo",
+        "url": null
+      }
+    },
+    {
+      "id": "6a79e1ce5681220081867b98",
+      "category": {
+        "id": 12,
+        "title": "BANDEJAS",
+        "slug": "bandejas",
+        "status": "active",
+        "nodeType": "collection",
+        "taxonomyAxis": "piece_type",
+        "parent": {
+          "id": 2,
+          "title": "PEÇAS",
+          "slug": "pecas",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "navigation",
+          "parent": null,
+          "description": null,
+          "order": 100,
+          "menu": {
+            "showInMenu": true,
+            "label": "PEÇAS",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "descendants",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": null,
+          "publicationContractVersion": null,
+          "titleNormalized": "pecas",
+          "updatedAt": "2026-08-07T06:00:55.638Z",
+          "createdAt": "2026-08-07T04:12:46.076Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        },
+        "description": null,
+        "order": 2000,
+        "menu": {
+          "showInMenu": true,
+          "label": "BANDEJAS",
+          "visibility": "all",
+          "icon": null
+        },
+        "listingMode": "descendants",
+        "listingRules": {
+          "availability": [],
+          "materials": [],
+          "productStatus": [
+            "active"
+          ],
+          "minPrice": null,
+          "maxPrice": null,
+          "publishedAfter": null,
+          "publishedBefore": null,
+          "sort": null
+        },
+        "collectionPage": {
+          "eyebrow": null,
+          "shortDescription": null,
+          "visibleFilters": [
+            "category",
+            "collection",
+            "environment",
+            "piece_type",
+            "material",
+            "availability",
+            "price"
+          ],
+          "defaultSort": "editorial",
+          "productsPerPage": 24,
+          "showProductCount": true,
+          "layout": "grid"
+        },
+        "externalURL": null,
+        "hubPath": null,
+        "image": null,
+        "searchTerms": [],
+        "menuHighlights": [],
+        "seo": {
+          "title": null,
+          "description": null,
+          "socialImage": null,
+          "noIndex": false
+        },
+        "publicationRevision": "981ee8b49f8ee406a143bf3befa2a390368e18153489432c98ee354ab03cddbd",
+        "publicationContractVersion": "1",
+        "titleNormalized": "bandejas",
+        "updatedAt": "2026-09-05T01:34:41.222Z",
+        "createdAt": "2026-08-07T04:13:11.431Z",
+        "deletedAt": null,
+        "_status": "published",
+        "contentBlocks": []
+      },
+      "eyebrow": "Bandejas",
+      "headline": "Decoração & Objetos",
+      "copy": "Peças autênticas em pedra natural que trazem textura, sofisticação e personalidade a cada canto da casa.",
+      "image": {
+        "image": {
+          "id": 508,
+          "alt": "Bandeja",
+          "caption": null,
+          "credit": null,
+          "sourceSha256": null,
+          "updatedAt": "2026-08-11T15:22:03.307Z",
+          "createdAt": "2026-08-11T15:22:02.730Z",
+          "_status": "published",
+          "url": "https://esmeracms-green.vercel.app/api/media/file/8ebb52d4-17d7-45f6-a282-3a8b8a55072f.png",
+          "thumbnailURL": null,
+          "filename": "8ebb52d4-17d7-45f6-a282-3a8b8a55072f.png",
+          "mimeType": "image/png",
+          "filesize": 2066219,
+          "width": 936,
+          "height": 1681,
+          "focalX": 50,
+          "focalY": 50,
+          "sizes": {
+            "thumb": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/8ebb52d4-17d7-45f6-a282-3a8b8a55072f-320x320.png",
+              "width": 320,
+              "height": 320,
+              "mimeType": "image/png",
+              "filesize": 204182,
+              "filename": "8ebb52d4-17d7-45f6-a282-3a8b8a55072f-320x320.png"
+            },
+            "productCard": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/8ebb52d4-17d7-45f6-a282-3a8b8a55072f-900x1200.png",
+              "width": 900,
+              "height": 1200,
+              "mimeType": "image/png",
+              "filesize": 2050777,
+              "filename": "8ebb52d4-17d7-45f6-a282-3a8b8a55072f-900x1200.png"
+            },
+            "card": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/8ebb52d4-17d7-45f6-a282-3a8b8a55072f-900x1125.png",
+              "width": 900,
+              "height": 1125,
+              "mimeType": "image/png",
+              "filesize": 1939974,
+              "filename": "8ebb52d4-17d7-45f6-a282-3a8b8a55072f-900x1125.png"
+            },
+            "wide": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/8ebb52d4-17d7-45f6-a282-3a8b8a55072f-1800x1200.png",
+              "width": 1800,
+              "height": 1200,
+              "mimeType": "image/png",
+              "filesize": 3536840,
+              "filename": "8ebb52d4-17d7-45f6-a282-3a8b8a55072f-1800x1200.png"
+            },
+            "gallery": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "territory": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            }
+          }
+        },
+        "alt": "Bandeja retangular em mármore verde-escuro sobre bancada clara em composição minimalista com sombras suaves ao fundo.",
+        "caption": null
+      },
+      "callToAction": {
+        "label": "Bandejas",
+        "destinationType": "internal",
+        "path": "/colecao/bandejas",
+        "url": null
+      }
+    },
+    {
+      "id": "6a79dfba5681220081867b94",
+      "category": {
+        "id": 17,
+        "title": "VASOS & CENTROS",
+        "slug": "vasos-e-centros",
+        "status": "active",
+        "nodeType": "collection",
+        "taxonomyAxis": "piece_type",
+        "parent": {
+          "id": 2,
+          "title": "PEÇAS",
+          "slug": "pecas",
+          "status": "active",
+          "nodeType": "collection",
+          "taxonomyAxis": "navigation",
+          "parent": null,
+          "description": null,
+          "order": 100,
+          "menu": {
+            "showInMenu": true,
+            "label": "PEÇAS",
+            "visibility": "all",
+            "icon": null
+          },
+          "listingMode": "descendants",
+          "listingRules": {
+            "availability": [],
+            "materials": [],
+            "productStatus": [
+              "active"
+            ],
+            "minPrice": null,
+            "maxPrice": null,
+            "publishedAfter": null,
+            "publishedBefore": null,
+            "sort": null
+          },
+          "collectionPage": {
+            "eyebrow": null,
+            "shortDescription": null,
+            "visibleFilters": [
+              "category",
+              "collection",
+              "environment",
+              "piece_type",
+              "material",
+              "availability",
+              "price"
+            ],
+            "defaultSort": "editorial",
+            "productsPerPage": 24,
+            "showProductCount": true,
+            "layout": "grid"
+          },
+          "externalURL": null,
+          "hubPath": null,
+          "image": null,
+          "searchTerms": [],
+          "menuHighlights": [],
+          "seo": {
+            "title": null,
+            "description": null,
+            "socialImage": null,
+            "noIndex": false
+          },
+          "publicationRevision": null,
+          "publicationContractVersion": null,
+          "titleNormalized": "pecas",
+          "updatedAt": "2026-08-07T06:00:55.638Z",
+          "createdAt": "2026-08-07T04:12:46.076Z",
+          "deletedAt": null,
+          "_status": "published",
+          "contentBlocks": []
+        },
+        "description": null,
+        "order": 2600,
+        "menu": {
+          "showInMenu": true,
+          "label": "VASOS & CENTROS",
+          "visibility": "all",
+          "icon": null
+        },
+        "listingMode": "descendants",
+        "listingRules": {
+          "availability": [],
+          "materials": [],
+          "productStatus": [
+            "active"
+          ],
+          "minPrice": null,
+          "maxPrice": null,
+          "publishedAfter": null,
+          "publishedBefore": null,
+          "sort": null
+        },
+        "collectionPage": {
+          "eyebrow": null,
+          "shortDescription": null,
+          "visibleFilters": [
+            "category",
+            "collection",
+            "environment",
+            "piece_type",
+            "material",
+            "availability",
+            "price"
+          ],
+          "defaultSort": "editorial",
+          "productsPerPage": 24,
+          "showProductCount": true,
+          "layout": "grid"
+        },
+        "externalURL": null,
+        "hubPath": null,
+        "image": null,
+        "searchTerms": [],
+        "menuHighlights": [],
+        "seo": {
+          "title": null,
+          "description": null,
+          "socialImage": null,
+          "noIndex": false
+        },
+        "publicationRevision": "c90815b5a31b81d2a1d234ff5b09c68eea005850b69613811b47a6473a7645f9",
+        "publicationContractVersion": "1",
+        "titleNormalized": "vasos & centros",
+        "updatedAt": "2026-09-05T01:34:48.742Z",
+        "createdAt": "2026-08-07T04:13:24.515Z",
+        "deletedAt": null,
+        "_status": "published",
+        "contentBlocks": []
+      },
+      "eyebrow": "VASOS",
+      "headline": "Forma em silêncio",
+      "copy": "Volumes onde matéria, proporção e gestos encontram equilíbrio ",
+      "image": {
+        "image": {
+          "id": 502,
+          "alt": "Trio de vasos de mármore verde-escuro em formatos geométricos sobre prateleira neutra, contendo hastes de flores brancas em composição minimalista.",
+          "caption": null,
+          "credit": null,
+          "sourceSha256": null,
+          "updatedAt": "2026-08-10T14:27:54.001Z",
+          "createdAt": "2026-08-10T14:27:53.533Z",
+          "_status": "published",
+          "url": "https://esmeracms-green.vercel.app/api/media/file/29ad265a-de27-425f-9fbe-d790f498b430.png",
+          "thumbnailURL": null,
+          "filename": "29ad265a-de27-425f-9fbe-d790f498b430.png",
+          "mimeType": "image/png",
+          "filesize": 2045003,
+          "width": 1122,
+          "height": 1402,
+          "focalX": 50,
+          "focalY": 50,
+          "sizes": {
+            "thumb": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/29ad265a-de27-425f-9fbe-d790f498b430-320x320.png",
+              "width": 320,
+              "height": 320,
+              "mimeType": "image/png",
+              "filesize": 200743,
+              "filename": "29ad265a-de27-425f-9fbe-d790f498b430-320x320.png"
+            },
+            "productCard": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/29ad265a-de27-425f-9fbe-d790f498b430-900x1200.png",
+              "width": 900,
+              "height": 1200,
+              "mimeType": "image/png",
+              "filesize": 1990104,
+              "filename": "29ad265a-de27-425f-9fbe-d790f498b430-900x1200.png"
+            },
+            "card": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/29ad265a-de27-425f-9fbe-d790f498b430-900x1125.png",
+              "width": 900,
+              "height": 1125,
+              "mimeType": "image/png",
+              "filesize": 1864934,
+              "filename": "29ad265a-de27-425f-9fbe-d790f498b430-900x1125.png"
+            },
+            "wide": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/29ad265a-de27-425f-9fbe-d790f498b430-1800x1200.png",
+              "width": 1800,
+              "height": 1200,
+              "mimeType": "image/png",
+              "filesize": 3817072,
+              "filename": "29ad265a-de27-425f-9fbe-d790f498b430-1800x1200.png"
+            },
+            "gallery": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "territory": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            }
+          }
+        },
+        "alt": "Trio de vasos de mármore verde-escuro em formatos geométricos sobre prateleira neutra, contendo hastes de flores brancas em composição minimalista.",
+        "caption": null
+      },
+      "callToAction": {
+        "label": "Explorar vasos",
+        "destinationType": "internal",
+        "path": "/coleacao/vasos",
+        "url": null
+      }
+    }
+  ],
+  "signatureSlides": [
+    {
+      "id": "6a7a06453c29d4298887afc4",
+      "product": {
+        "id": 646,
+        "order": 200,
+        "title": "Kit Lavabo em Bege Bahia",
+        "subtitle": "Kit Completo c/ 8 peças",
+        "slug": "kit-lavabo-bege-bahia-completo-g",
+        "code": "ESM-BB-KIT-G-001",
+        "catalogStatus": "active",
+        "categories": [
+          {
+            "id": 2,
+            "title": "PEÇAS",
+            "slug": "pecas",
+            "status": "active",
+            "nodeType": "collection",
+            "taxonomyAxis": "navigation",
+            "parent": null,
+            "description": null,
+            "order": 100,
+            "menu": {
+              "showInMenu": true,
+              "label": "PEÇAS",
+              "visibility": "all",
+              "icon": null
+            },
+            "listingMode": "descendants",
+            "listingRules": {
+              "availability": [],
+              "materials": [],
+              "productStatus": [
+                "active"
+              ],
+              "minPrice": null,
+              "maxPrice": null,
+              "publishedAfter": null,
+              "publishedBefore": null,
+              "sort": null
+            },
+            "collectionPage": {
+              "eyebrow": null,
+              "shortDescription": null,
+              "visibleFilters": [
+                "category",
+                "collection",
+                "environment",
+                "piece_type",
+                "material",
+                "availability",
+                "price"
+              ],
+              "defaultSort": "editorial",
+              "productsPerPage": 24,
+              "showProductCount": true,
+              "layout": "grid"
+            },
+            "externalURL": null,
+            "hubPath": null,
+            "image": null,
+            "searchTerms": [],
+            "menuHighlights": [],
+            "seo": {
+              "title": null,
+              "description": null,
+              "socialImage": null,
+              "noIndex": false
+            },
+            "publicationRevision": null,
+            "publicationContractVersion": null,
+            "titleNormalized": "pecas",
+            "updatedAt": "2026-08-07T06:00:55.638Z",
+            "createdAt": "2026-08-07T04:12:46.076Z",
+            "deletedAt": null,
+            "_status": "published",
+            "contentBlocks": []
+          },
+          {
+            "id": 7,
+            "title": "LAVABO",
+            "slug": "lavabo",
+            "status": "active",
+            "nodeType": "collection",
+            "taxonomyAxis": "environment",
+            "parent": 2,
+            "description": null,
+            "order": 200,
+            "menu": {
+              "showInMenu": true,
+              "label": "LAVABO",
+              "visibility": "all",
+              "icon": null
+            },
+            "listingMode": "descendants",
+            "listingRules": {
+              "availability": [],
+              "materials": [],
+              "productStatus": [
+                "active"
+              ],
+              "minPrice": null,
+              "maxPrice": null,
+              "publishedAfter": null,
+              "publishedBefore": null,
+              "sort": null
+            },
+            "collectionPage": {
+              "eyebrow": null,
+              "shortDescription": null,
+              "visibleFilters": [
+                "category",
+                "collection",
+                "environment",
+                "piece_type",
+                "material",
+                "availability",
+                "price"
+              ],
+              "defaultSort": "editorial",
+              "productsPerPage": 24,
+              "showProductCount": true,
+              "layout": "grid"
+            },
+            "externalURL": null,
+            "hubPath": null,
+            "image": null,
+            "searchTerms": [],
+            "menuHighlights": [],
+            "seo": {
+              "title": null,
+              "description": null,
+              "socialImage": null,
+              "noIndex": false
+            },
+            "publicationRevision": "cbef2fd9f2955e856c118225235e51361e103df2eba296b8bfd342d90bdfbe94",
+            "publicationContractVersion": "1",
+            "titleNormalized": "lavabo",
+            "updatedAt": "2026-09-05T01:33:52.136Z",
+            "createdAt": "2026-08-07T04:12:57.379Z",
+            "deletedAt": null,
+            "_status": "published",
+            "contentBlocks": []
+          },
+          {
+            "id": 67,
+            "title": "KITS",
+            "slug": "kits",
+            "status": "active",
+            "nodeType": "collection",
+            "taxonomyAxis": "navigation",
+            "parent": null,
+            "description": "",
+            "order": 3800,
+            "menu": {
+              "showInMenu": true,
+              "label": "",
+              "visibility": "all",
+              "icon": null
+            },
+            "listingMode": "assigned",
+            "listingRules": {
+              "availability": [],
+              "materials": [],
+              "productStatus": [
+                "active"
+              ],
+              "minPrice": null,
+              "maxPrice": null,
+              "publishedAfter": null,
+              "publishedBefore": null,
+              "sort": "editorial"
+            },
+            "collectionPage": {
+              "eyebrow": null,
+              "shortDescription": null,
+              "visibleFilters": [
+                "category",
+                "material",
+                "availability",
+                "price"
+              ],
+              "defaultSort": "editorial",
+              "productsPerPage": 24,
+              "showProductCount": true,
+              "layout": "grid"
+            },
+            "externalURL": null,
+            "hubPath": null,
+            "image": null,
+            "searchTerms": [],
+            "menuHighlights": [],
+            "seo": {
+              "title": "",
+              "description": "",
+              "socialImage": null,
+              "noIndex": false
+            },
+            "publicationRevision": "de29ff6e12c133d5912004b1729e5b8ced68f3b597b4e2c612d61239e9d7c875",
+            "publicationContractVersion": "1",
+            "titleNormalized": "kits",
+            "updatedAt": "2026-09-05T10:51:27.678Z",
+            "createdAt": "2026-09-05T01:25:49.113Z",
+            "deletedAt": null,
+            "_status": "published",
+            "contentBlocks": []
+          },
+          {
+            "id": 3,
+            "title": "COLEÇÕES",
+            "slug": "colecoes",
+            "status": "active",
+            "nodeType": "collection",
+            "taxonomyAxis": "navigation",
+            "parent": null,
+            "description": null,
+            "order": 3900,
+            "menu": {
+              "showInMenu": true,
+              "label": "COLEÇÕES",
+              "visibility": "all",
+              "icon": null
+            },
+            "listingMode": "descendants",
+            "listingRules": {
+              "availability": [],
+              "materials": [],
+              "productStatus": [
+                "active"
+              ],
+              "minPrice": null,
+              "maxPrice": null,
+              "publishedAfter": null,
+              "publishedBefore": null,
+              "sort": null
+            },
+            "collectionPage": {
+              "eyebrow": null,
+              "shortDescription": null,
+              "visibleFilters": [
+                "category",
+                "collection",
+                "environment",
+                "piece_type",
+                "material",
+                "availability",
+                "price"
+              ],
+              "defaultSort": "editorial",
+              "productsPerPage": 24,
+              "showProductCount": true,
+              "layout": "grid"
+            },
+            "externalURL": null,
+            "hubPath": null,
+            "image": null,
+            "searchTerms": [],
+            "menuHighlights": [],
+            "seo": {
+              "title": null,
+              "description": null,
+              "socialImage": null,
+              "noIndex": false
+            },
+            "publicationRevision": "23fb18c8905f5da67ef4bbb979f131d94be8cb45a54c6f6aa9626d57fa7d5474",
+            "publicationContractVersion": "1",
+            "titleNormalized": "colecoes",
+            "updatedAt": "2026-09-05T01:35:04.300Z",
+            "createdAt": "2026-08-07T04:12:48.142Z",
+            "deletedAt": null,
+            "_status": "published",
+            "contentBlocks": []
+          },
+          {
+            "id": 13,
+            "title": "Bege Bahia",
+            "slug": "colecao-bege-bahia",
+            "status": "active",
+            "nodeType": "collection",
+            "taxonomyAxis": "collection",
+            "parent": 3,
+            "description": null,
+            "order": 4100,
+            "menu": {
+              "showInMenu": true,
+              "label": "Bege Bahia",
+              "visibility": "all",
+              "icon": null
+            },
+            "listingMode": "assigned",
+            "listingRules": {
+              "availability": [],
+              "materials": [],
+              "productStatus": [
+                "active"
+              ],
+              "minPrice": null,
+              "maxPrice": null,
+              "publishedAfter": null,
+              "publishedBefore": null,
+              "sort": null
+            },
+            "collectionPage": {
+              "eyebrow": null,
+              "shortDescription": null,
+              "visibleFilters": [
+                "category",
+                "collection",
+                "environment",
+                "piece_type",
+                "material",
+                "availability",
+                "price"
+              ],
+              "defaultSort": "editorial",
+              "productsPerPage": 24,
+              "showProductCount": true,
+              "layout": "grid"
+            },
+            "externalURL": null,
+            "hubPath": null,
+            "image": null,
+            "searchTerms": [],
+            "menuHighlights": [],
+            "seo": {
+              "title": null,
+              "description": null,
+              "socialImage": null,
+              "noIndex": false
+            },
+            "publicationRevision": "c0f91c9fdaea524739a507b8dbacae1d8c933eaddcdb5443a94c54bb94793184",
+            "publicationContractVersion": "1",
+            "titleNormalized": "bege bahia",
+            "updatedAt": "2026-09-05T11:19:25.708Z",
+            "createdAt": "2026-08-07T04:13:13.781Z",
+            "deletedAt": null,
+            "_status": "published",
+            "contentBlocks": []
+          }
+        ],
+        "material": "Bege Bahia natural",
+        "description": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Conjunto completo para lavabo esculpido em Bege Bahia natural; as peças também podem ser adquiridas individualmente.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              }
+            ],
+            "direction": "ltr"
+          }
+        },
+        "edition": null,
+        "attributes": [],
+        "gallery": [
+          {
+            "id": "6a9c322af473250004343e5a",
+            "image": {
+              "id": 968,
+              "alt": "Kit Lavabo Bege Bahia — Completo G",
+              "caption": null,
+              "credit": null,
+              "sourceSha256": "468932ffa044b05b8abf306f43ab43bcb7d4da59a99317274d709b3d0c5362e9",
+              "updatedAt": "2026-09-05T15:11:40.847Z",
+              "createdAt": "2026-09-05T15:11:40.447Z",
+              "_status": "published",
+              "url": "https://esmeracms-green.vercel.app/api/media/file/19X2Cdgf3dpz1GBPqOKMGegS140Bug0kD-w1200",
+              "thumbnailURL": null,
+              "filename": "19X2Cdgf3dpz1GBPqOKMGegS140Bug0kD-w1200",
+              "mimeType": "image/jpeg",
+              "filesize": 118992,
+              "width": 1200,
+              "height": 801,
+              "focalX": 50,
+              "focalY": 50,
+              "sizes": {
+                "thumb": {
+                  "url": "https://esmeracms-green.vercel.app/api/media/file/19X2Cdgf3dpz1GBPqOKMGegS140Bug0kD-w1200-320x320.jpg",
+                  "width": 320,
+                  "height": 320,
+                  "mimeType": "image/jpeg",
+                  "filesize": 12806,
+                  "filename": "19X2Cdgf3dpz1GBPqOKMGegS140Bug0kD-w1200-320x320.jpg"
+                },
+                "productCard": {
+                  "url": "https://esmeracms-green.vercel.app/api/media/file/19X2Cdgf3dpz1GBPqOKMGegS140Bug0kD-w1200-900x1200.jpg",
+                  "width": 900,
+                  "height": 1200,
+                  "mimeType": "image/jpeg",
+                  "filesize": 97396,
+                  "filename": "19X2Cdgf3dpz1GBPqOKMGegS140Bug0kD-w1200-900x1200.jpg"
+                },
+                "card": {
+                  "url": "https://esmeracms-green.vercel.app/api/media/file/19X2Cdgf3dpz1GBPqOKMGegS140Bug0kD-w1200-900x1125.jpg",
+                  "width": 900,
+                  "height": 1125,
+                  "mimeType": "image/jpeg",
+                  "filesize": 92700,
+                  "filename": "19X2Cdgf3dpz1GBPqOKMGegS140Bug0kD-w1200-900x1125.jpg"
+                },
+                "wide": {
+                  "url": null,
+                  "width": null,
+                  "height": null,
+                  "mimeType": null,
+                  "filesize": null,
+                  "filename": null
+                },
+                "gallery": {
+                  "url": null,
+                  "width": null,
+                  "height": null,
+                  "mimeType": null,
+                  "filesize": null,
+                  "filename": null
+                },
+                "territory": {
+                  "url": "https://esmeracms-green.vercel.app/api/media/file/19X2Cdgf3dpz1GBPqOKMGegS140Bug0kD-w1200-1200x2160.jpg",
+                  "width": 1200,
+                  "height": 2160,
+                  "mimeType": "image/jpeg",
+                  "filesize": 167393,
+                  "filename": "19X2Cdgf3dpz1GBPqOKMGegS140Bug0kD-w1200-1200x2160.jpg"
+                }
+              }
+            },
+            "mediaKey": "img-1",
+            "role": "cover",
+            "alt": "Kit Lavabo Bege Bahia — Completo G"
+          },
+          {
+            "id": "6a9c322af473250004343e5b",
+            "image": {
+              "id": 969,
+              "alt": "Kit Lavabo Bege Bahia — Completo G",
+              "caption": null,
+              "credit": null,
+              "sourceSha256": "5cc0a86f68cc9174eacaed5cfc53fc49b53caa3826441897c7b9219b4dda9e07",
+              "updatedAt": "2026-09-05T15:11:42.107Z",
+              "createdAt": "2026-09-05T15:11:41.722Z",
+              "_status": "published",
+              "url": "https://esmeracms-green.vercel.app/api/media/file/168RpShNWu-FyJWQkszH7JrjlMFC_wFOw-w1200",
+              "thumbnailURL": null,
+              "filename": "168RpShNWu-FyJWQkszH7JrjlMFC_wFOw-w1200",
+              "mimeType": "image/jpeg",
+              "filesize": 154963,
+              "width": 1200,
+              "height": 886,
+              "focalX": 50,
+              "focalY": 50,
+              "sizes": {
+                "thumb": {
+                  "url": "https://esmeracms-green.vercel.app/api/media/file/168RpShNWu-FyJWQkszH7JrjlMFC_wFOw-w1200-320x320.jpg",
+                  "width": 320,
+                  "height": 320,
+                  "mimeType": "image/jpeg",
+                  "filesize": 14400,
+                  "filename": "168RpShNWu-FyJWQkszH7JrjlMFC_wFOw-w1200-320x320.jpg"
+                },
+                "productCard": {
+                  "url": "https://esmeracms-green.vercel.app/api/media/file/168RpShNWu-FyJWQkszH7JrjlMFC_wFOw-w1200-900x1200.jpg",
+                  "width": 900,
+                  "height": 1200,
+                  "mimeType": "image/jpeg",
+                  "filesize": 118594,
+                  "filename": "168RpShNWu-FyJWQkszH7JrjlMFC_wFOw-w1200-900x1200.jpg"
+                },
+                "card": {
+                  "url": "https://esmeracms-green.vercel.app/api/media/file/168RpShNWu-FyJWQkszH7JrjlMFC_wFOw-w1200-900x1125.jpg",
+                  "width": 900,
+                  "height": 1125,
+                  "mimeType": "image/jpeg",
+                  "filesize": 112285,
+                  "filename": "168RpShNWu-FyJWQkszH7JrjlMFC_wFOw-w1200-900x1125.jpg"
+                },
+                "wide": {
+                  "url": null,
+                  "width": null,
+                  "height": null,
+                  "mimeType": null,
+                  "filesize": null,
+                  "filename": null
+                },
+                "gallery": {
+                  "url": null,
+                  "width": null,
+                  "height": null,
+                  "mimeType": null,
+                  "filesize": null,
+                  "filename": null
+                },
+                "territory": {
+                  "url": "https://esmeracms-green.vercel.app/api/media/file/168RpShNWu-FyJWQkszH7JrjlMFC_wFOw-w1200-1200x2160.jpg",
+                  "width": 1200,
+                  "height": 2160,
+                  "mimeType": "image/jpeg",
+                  "filesize": 224698,
+                  "filename": "168RpShNWu-FyJWQkszH7JrjlMFC_wFOw-w1200-1200x2160.jpg"
+                }
+              }
+            },
+            "mediaKey": "img-2",
+            "role": "detail",
+            "alt": "Kit Lavabo Bege Bahia — Completo G"
+          },
+          {
+            "id": "6a9c322af473250004343e5c",
+            "image": {
+              "id": 970,
+              "alt": "Kit Lavabo Bege Bahia — Completo G",
+              "caption": null,
+              "credit": null,
+              "sourceSha256": "b450fb7f43bccdf19da0a6710b53f169f4244bab0a5b60bb30315c1a9edfb7c8",
+              "updatedAt": "2026-09-05T15:11:43.473Z",
+              "createdAt": "2026-09-05T15:11:43.117Z",
+              "_status": "published",
+              "url": "https://esmeracms-green.vercel.app/api/media/file/1KN8dHG1rgbAcoUOyNybkyK_1ZEI8nyZO-w1200",
+              "thumbnailURL": null,
+              "filename": "1KN8dHG1rgbAcoUOyNybkyK_1ZEI8nyZO-w1200",
+              "mimeType": "image/jpeg",
+              "filesize": 142246,
+              "width": 1200,
+              "height": 905,
+              "focalX": 50,
+              "focalY": 50,
+              "sizes": {
+                "thumb": {
+                  "url": "https://esmeracms-green.vercel.app/api/media/file/1KN8dHG1rgbAcoUOyNybkyK_1ZEI8nyZO-w1200-320x320.jpg",
+                  "width": 320,
+                  "height": 320,
+                  "mimeType": "image/jpeg",
+                  "filesize": 13519,
+                  "filename": "1KN8dHG1rgbAcoUOyNybkyK_1ZEI8nyZO-w1200-320x320.jpg"
+                },
+                "productCard": {
+                  "url": "https://esmeracms-green.vercel.app/api/media/file/1KN8dHG1rgbAcoUOyNybkyK_1ZEI8nyZO-w1200-900x1200.jpg",
+                  "width": 900,
+                  "height": 1200,
+                  "mimeType": "image/jpeg",
+                  "filesize": 112508,
+                  "filename": "1KN8dHG1rgbAcoUOyNybkyK_1ZEI8nyZO-w1200-900x1200.jpg"
+                },
+                "card": {
+                  "url": "https://esmeracms-green.vercel.app/api/media/file/1KN8dHG1rgbAcoUOyNybkyK_1ZEI8nyZO-w1200-900x1125.jpg",
+                  "width": 900,
+                  "height": 1125,
+                  "mimeType": "image/jpeg",
+                  "filesize": 106414,
+                  "filename": "1KN8dHG1rgbAcoUOyNybkyK_1ZEI8nyZO-w1200-900x1125.jpg"
+                },
+                "wide": {
+                  "url": null,
+                  "width": null,
+                  "height": null,
+                  "mimeType": null,
+                  "filesize": null,
+                  "filename": null
+                },
+                "gallery": {
+                  "url": null,
+                  "width": null,
+                  "height": null,
+                  "mimeType": null,
+                  "filesize": null,
+                  "filename": null
+                },
+                "territory": {
+                  "url": "https://esmeracms-green.vercel.app/api/media/file/1KN8dHG1rgbAcoUOyNybkyK_1ZEI8nyZO-w1200-1200x2160.jpg",
+                  "width": 1200,
+                  "height": 2160,
+                  "mimeType": "image/jpeg",
+                  "filesize": 213039,
+                  "filename": "1KN8dHG1rgbAcoUOyNybkyK_1ZEI8nyZO-w1200-1200x2160.jpg"
+                }
+              }
+            },
+            "mediaKey": "img-3",
+            "role": "detail",
+            "alt": "Kit Lavabo Bege Bahia — Completo G"
+          }
+        ],
+        "availability": "available",
+        "physicalSpecs": {
+          "heightMm": null,
+          "widthMm": null,
+          "depthMm": null,
+          "weightGrams": null
+        },
+        "priceMode": "fixed",
+        "basePriceCents": 267000,
+        "optionDefinitions": [],
+        "variants": [],
+        "searchTerms": [],
+        "tags": [],
+        "seo": {
+          "title": null,
+          "description": null,
+          "socialImage": null,
+          "noIndex": false
+        },
+        "publicationRevision": "7afee0f2132d3f537853a7fd49cb0cf0626bf5d42412e94fb0e91574ce826d09",
+        "publicationContractVersion": "1",
+        "publicationReady": true,
+        "publicationIssues": [],
+        "codeNormalized": "esm-bb-kit-g-001",
+        "updatedAt": "2026-09-09T23:09:54.521Z",
+        "createdAt": "2026-09-05T15:15:54.630Z",
+        "deletedAt": null,
+        "_status": "published"
+      },
+      "eyebrow": null,
+      "headline": null,
+      "copy": null
+    }
+  ],
+  "provenanceTitle": "",
+  "provenanceCopy": {
+    "root": {
+      "type": "root",
+      "format": "",
+      "indent": 0,
+      "version": 1,
+      "children": [
+        {
+          "type": "paragraph",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "children": [],
+          "direction": null,
+          "textStyle": "",
+          "textFormat": 0
+        }
+      ],
+      "direction": null
+    }
+  },
+  "provenanceImage": {
+    "image": null,
+    "alt": "Processo de fabricação ",
+    "caption": null
+  },
+  "provenanceSteps": [
+    {
+      "id": "6a7a301830404c048cbf2d44",
+      "title": "Origem",
+      "copy": "Identificamos a procedência da matéria e as características naturais que definem sua singularidade.",
+      "image": {
+        "image": {
+          "id": 839,
+          "alt": "origem",
+          "caption": null,
+          "credit": null,
+          "sourceSha256": null,
+          "updatedAt": "2026-09-05T01:08:04.939Z",
+          "createdAt": "2026-09-05T01:08:04.175Z",
+          "_status": "published",
+          "url": "https://esmeracms-green.vercel.app/api/media/file/0904(1).gif",
+          "thumbnailURL": null,
+          "filename": "0904(1).gif",
+          "mimeType": "image/gif",
+          "filesize": 5218788,
+          "width": 320,
+          "height": 568,
+          "focalX": 50,
+          "focalY": 50,
+          "sizes": {
+            "thumb": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/0904(1)-320x320.gif",
+              "width": 320,
+              "height": 320,
+              "mimeType": "image/gif",
+              "filesize": 2996909,
+              "filename": "0904(1)-320x320.gif"
+            },
+            "productCard": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "card": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "wide": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "gallery": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "territory": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            }
+          }
+        },
+        "alt": null,
+        "caption": null
+      },
+      "link": {
+        "label": null,
+        "destinationType": "internal",
+        "path": "/colecao",
+        "url": null
+      }
+    },
+    {
+      "id": "6a7a332730404c048cbf2d46",
+      "title": "Transformação",
+      "copy": "A matéria é trabalhada respeitando seus veios, formas e particularidades — revelando, sem apagar, aquilo que o tempo construiu.",
+      "image": {
+        "image": {
+          "id": 836,
+          "alt": "transformacao",
+          "caption": null,
+          "credit": null,
+          "sourceSha256": null,
+          "updatedAt": "2026-09-05T00:42:42.861Z",
+          "createdAt": "2026-09-05T00:42:42.276Z",
+          "_status": "published",
+          "url": "https://esmeracms-green.vercel.app/api/media/file/IMG_0103%20(1).gif",
+          "thumbnailURL": null,
+          "filename": "IMG_0103 (1).gif",
+          "mimeType": "image/gif",
+          "filesize": 16986822,
+          "width": 400,
+          "height": 711,
+          "focalX": 50,
+          "focalY": 50,
+          "sizes": {
+            "thumb": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/IMG_0103%20(1)-320x320.gif",
+              "width": 320,
+              "height": 320,
+              "mimeType": "image/gif",
+              "filesize": 7817409,
+              "filename": "IMG_0103 (1)-320x320.gif"
+            },
+            "productCard": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "card": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "wide": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "gallery": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "territory": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            }
+          }
+        },
+        "alt": null,
+        "caption": null
+      },
+      "link": {
+        "label": null,
+        "destinationType": "internal",
+        "path": "/colecao",
+        "url": null
+      }
+    },
+    {
+      "id": "6a7f3338887a96ae6391555f",
+      "title": "Registro",
+      "copy": "Status de peça única ou edição, documentação e registro fotográfico acompanham a apresentação e a consulta.",
+      "image": {
+        "image": {
+          "id": 514,
+          "alt": "Ensaio fotográfico esmera",
+          "caption": null,
+          "credit": null,
+          "sourceSha256": null,
+          "updatedAt": "2026-08-14T15:42:29.172Z",
+          "createdAt": "2026-08-14T15:42:28.696Z",
+          "_status": "published",
+          "url": "https://esmeracms-green.vercel.app/api/media/file/0814(2).gif",
+          "thumbnailURL": null,
+          "filename": "0814(2).gif",
+          "mimeType": "image/gif",
+          "filesize": 1871356,
+          "width": 320,
+          "height": 240,
+          "focalX": 50,
+          "focalY": 50,
+          "sizes": {
+            "thumb": {
+              "url": "https://esmeracms-green.vercel.app/api/media/file/0814(2)-320x320.gif",
+              "width": 320,
+              "height": 320,
+              "mimeType": "image/gif",
+              "filesize": 2444941,
+              "filename": "0814(2)-320x320.gif"
+            },
+            "productCard": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "card": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "wide": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "gallery": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            },
+            "territory": {
+              "url": null,
+              "width": null,
+              "height": null,
+              "mimeType": null,
+              "filesize": null,
+              "filename": null
+            }
+          }
+        },
+        "alt": null,
+        "caption": null
+      },
+      "link": {
+        "label": "",
+        "destinationType": "internal",
+        "path": "/colecao",
+        "url": null
+      }
+    }
+  ],
+  "provenanceCallToAction": {
+    "label": "",
+    "destinationType": null,
+    "path": "/home",
+    "url": null
+  },
+  "seo": {
+    "title": "",
+    "description": null,
+    "socialImage": null,
+    "noIndex": false
+  },
+  "publicationRevision": "b9e0166ca30b1d61bf77efd0eb638ccfe3de13381676556726a41df5e9fb0c04",
+  "publicationContractVersion": "1",
+  "_status": "published",
+  "updatedAt": "2026-09-23T03:25:24.460Z",
+  "createdAt": "2026-08-02T23:57:57.646Z",
+  "globalType": "home"
+}

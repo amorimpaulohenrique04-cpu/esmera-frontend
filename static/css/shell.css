@@ -1,0 +1,936 @@
+/* Gerado pela fusão de: esmera-header.css, esmera-shell-cro-v1.css.
+ * Ordem preservada; 8 declarações sobrescritas no próprio arquivo foram removidas.
+ */
+/*  ── origem: esmera-header.css ──  */
+
+/* ESMÉRA — canonical storefront header shell */
+
+html:root {
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --esv-layer-content: 1;
+  --esv-layer-mega: 110;
+  --esv-layer-header: 120;
+  --esv-layer-overlay: 200;
+  --esv-layer-drawer: 210;
+  --esv-header-logo-h: 34px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Header                                                                     */
+/* -------------------------------------------------------------------------- */
+
+.esv-header.esv-header {
+  position: fixed;
+  z-index: var(--esv-layer-header);
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+  --esv-header-group-gap: clamp(12px, 1.4vw, 20px);
+  width: 100%;
+  height: calc(var(--header-h) + env(safe-area-inset-top));
+  min-height: 0;
+  padding: env(safe-area-inset-top) var(--page-x) 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  isolation: isolate;
+  transition: transform 560ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+/* Rolar para baixo recolhe a header; rolar para cima a traz de volta. */
+.esv-header.esv-header.is-retracted {
+  transform: translate3d(0, -100%, 0);
+  transition: transform 380ms cubic-bezier(.55, 0, .8, .2), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.esv-header.esv-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: rgba(244, 241, 234, .92);
+  backdrop-filter: blur(12px);
+  opacity: 1;
+  transition: opacity 160ms var(--ease-out);
+}
+
+.esv-header.esv-header[data-header-variant="transparent"]:not(.is-solid) {
+  border-color: rgba(250, 248, 244, .22);
+  color: var(--ink-inverse);
+}
+
+.esv-header.esv-header[data-header-variant="transparent"]:not(.is-solid)::before {
+  height: calc(var(--header-h) * 2 + env(safe-area-inset-top));
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 18, 15, .22),
+    rgba(20, 18, 15, 0)
+  );
+  backdrop-filter: none;
+  opacity: 1;
+}
+
+.esv-header.esv-header.is-solid {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+/* Mega aberto: header e mega formam uma unica superficie continua. */
+.esv-header.esv-header.is-mega-open {
+  border-bottom: 0;
+}
+
+.esv-header.esv-header.is-mega-open::before {
+  background: rgb(244, 241, 234);
+  opacity: 1;
+}
+
+.esv-header .esv-wordmark {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  order: 1;
+  width: auto;
+  height: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .18em;
+  text-decoration: none;
+  white-space: nowrap;
+  transform: none;
+  transition: opacity 180ms var(--ease-out);
+}
+
+.esv-brand-image {
+  display: block;
+}
+
+.esv-header-logo-image {
+  width: auto;
+  height: var(--esv-header-logo-h);
+  max-width: min(40vw, 200px);
+}
+
+.esv-panel-logo-image {
+  width: 100%;
+  height: auto;
+}
+
+.esv-panel-wordmark {
+  display: block;
+  width: clamp(160px, 18vw, 220px);
+}
+
+.esv-header .esv-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+  order: 3;
+  gap: clamp(20px, 2vw, 28px);
+  min-width: 0;
+  color: inherit;
+  height: 100%;
+  overflow: visible;
+}
+
+.esv-header .esv-header-icon,
+.esv-header .esv-enquiry-link,
+.esv-header .esv-nav-v2-mobile-trigger {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.esv-header .esv-header-icon,
+.esv-header .esv-nav-v2-mobile-trigger {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+.esv-header .esv-header-icon::before,
+.esv-header .esv-nav-v2-mobile-trigger::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transform: scale(.82);
+  transition: opacity 160ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.esv-header .esv-header-icon svg,
+.esv-header .esv-nav-v2-mobile-trigger svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+.esv-header svg path,
+.esv-header svg circle {
+  transition: stroke-width 160ms var(--ease-out);
+}
+
+.esv-header .esv-enquiry-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  overflow: visible;
+}
+
+.esv-header .esv-cart-label { display: none; }
+.esv-header .esv-cart-icon { display: grid; place-items: center; }
+
+.esv-header :where(a, button):focus-visible,
+.esv-nav-v2-drawer :where(a, button):focus-visible,
+.esv-mega-v2 :where(a, button):focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Navigation                                                                 */
+/* -------------------------------------------------------------------------- */
+
+.esv-header .esv-nav-v2-root {
+  position: relative;
+  z-index: auto;
+  min-width: 0;
+  order: 2;
+  justify-self: center;
+  margin: 0;
+  color: inherit;
+  height: 100%;
+}
+
+.esv-header .esv-nav-v2-desktop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 1.7vw, 28px);
+  width: auto;
+  max-width: 100%;
+  height: var(--header-h);
+  color: inherit;
+}
+
+.esv-header[data-header-variant] .esv-nav-v2-root .esv-nav-v2-desktop,
+.esv-header[data-header-variant] .esv-nav-v2-root .esv-nav-v2-mobile-trigger {
+  color: inherit;
+}
+
+.esv-header .esv-nav-v2-root-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: .1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity 180ms var(--ease-out);
+}
+
+.esv-header .esv-nav-v2-root-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 12px;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 160ms var(--ease-out);
+}
+
+.esv-header .esv-nav-v2-root-link:focus-visible::after,
+.esv-header .esv-nav-v2-root-link[aria-expanded="true"]::after,
+.esv-header .esv-nav-v2-root-link[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.esv-header .esv-nav-v2-mobile-trigger {
+  display: none;
+  height: 100%;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Root-level mega + drawer layers                                            */
+/* -------------------------------------------------------------------------- */
+
+.esv-mega-backdrop.esv-mega-backdrop {
+  position: fixed;
+  z-index: calc(var(--esv-layer-mega) - 1);
+  inset: 0;
+  background: rgba(17, 18, 16, .28);
+  pointer-events: none;
+  animation: esv-overlay-in 280ms ease both;
+}
+
+.esv-mega-v2.esv-mega-v2 {
+  position: fixed;
+  z-index: var(--esv-layer-mega);
+  top: calc(var(--header-h) + env(safe-area-inset-top));
+  right: 0;
+  left: 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--color-bg);
+  color: var(--ink);
+  /* Fio entre o menu e o painel, sem borda que separe as superfícies. */
+  box-shadow: inset 0 1px 0 var(--line);
+  animation: esv-mega-v2-in 240ms ease both;
+}
+
+/* Painel editorial: colunas à esquerda, destaque de 320px à direita. */
+.esv-mega-v2 .esv-mega-v2-inner {
+  display: grid;
+  /* A coluna de 320px fica reservada mesmo sem destaque, para as colunas
+   * manterem a mesma largura do modelo. */
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 48px;
+  align-items: start;
+  max-width: calc(1280px + 2 * var(--page-x));
+  margin: 0 auto;
+  padding: 40px var(--page-x) 44px;
+}
+
+.esv-mega-v2 .esv-mega-v2-columns,
+.esv-mega-v2 .esv-mega-v2-list ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(160px, 1fr));
+  gap: 36px 48px;
+}
+
+.esv-mega-v2 .esv-mega-v2-column {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  animation: esv-mega-column-in 160ms var(--ease-out) both;
+}
+
+.esv-mega-v2 .esv-mega-v2-list { grid-column: 1 / -1; }
+
+.esv-mega-v2 .esv-mega-v2-list ul {
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--mega-rows, 4), auto);
+  row-gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.esv-mega-v2 :is(.esv-mega-v2-column, .esv-mega-v2-list) a {
+  width: fit-content;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.esv-mega-v2 .esv-mega-v2-eyebrow.esv-mega-v2-eyebrow {
+  margin: 0 0 7px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.esv-mega-v2 .esv-mega-v2-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  color: var(--color-emerald);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: opacity 180ms ease;
+}
+
+.esv-mega-v2 .esv-mega-v2-all span {
+  display: inline-flex;
+  transition: transform 180ms ease;
+}
+
+.esv-mega-v2 .esv-mega-v2-feature {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.esv-mega-v2 .esv-mega-v2-feature-media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 14px;
+  overflow: hidden;
+  background: var(--color-bg-alt);
+}
+
+.esv-mega-v2 .esv-mega-v2-feature img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--motion-image) var(--ease-esmera);
+}
+
+.esv-mega-v2 .esv-mega-v2-feature-caption {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.esv-mega-v2 .esv-mega-v2-feature strong {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.esv-nav-v2-backdrop.esv-nav-v2-backdrop {
+  position: fixed;
+  z-index: var(--esv-layer-drawer);
+  inset: 0;
+  display: flex;
+  height: 100dvh;
+  background: rgba(17, 18, 16, .56);
+  backdrop-filter: blur(4px);
+  animation: esv-overlay-in 180ms var(--ease-out) both;
+}
+
+.esv-nav-v2-drawer.esv-nav-v2-drawer {
+  display: flex;
+  flex-direction: column;
+  width: min(92vw, 520px);
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  animation: esv-panel-in-left 200ms var(--ease-out) both;
+}
+
+.esv-nav-v2-drawer .esv-nav-v2-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(var(--header-h) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.esv-nav-v2-drawer .esv-nav-v2-drawer-header button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.esv-nav-v2-drawer .esv-nav-v2-drawer-title,
+.esv-nav-v2-drawer .esv-nav-v2-back {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.esv-nav-v2-drawer .esv-nav-v2-mobile-level {
+  flex: 1 1 auto;
+  padding: 28px 22px 40px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.esv-nav-v2-drawer .esv-nav-v2-level-heading {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.esv-nav-v2-drawer .esv-nav-v2-level-heading > p:not(.esv-kicker) {
+  max-width: 40ch;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.esv-nav-v2-drawer .esv-nav-v2-level-heading > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  border-bottom: 0;
+  color: inherit;
+  font-size: 12px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.esv-nav-v2-drawer .esv-nav-v2-mobile-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.esv-nav-v2-drawer .esv-nav-v2-mobile-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px;
+  align-items: center;
+  min-height: 62px;
+  border-bottom: 1px solid var(--line);
+}
+
+.esv-nav-v2-drawer .esv-nav-v2-mobile-row > a {
+  color: inherit;
+  font-size: clamp(18px, 5vw, 24px);
+  font-weight: 300;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.esv-nav-v2-drawer .esv-nav-v2-mobile-row > a[aria-current="page"] {
+  color: var(--accent);
+}
+
+.esv-nav-v2-drawer .esv-nav-v2-mobile-row > button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.esv-nav-v2-drawer .esv-nav-v2-drawer-footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 14px 22px max(18px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+
+.esv-nav-v2-drawer .esv-nav-v2-drawer-footer :is(a, button) {
+  min-height: 42px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-align: left;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.esv-header-overlay.esv-header-overlay {
+  z-index: var(--esv-layer-overlay);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Hover contract                                                             */
+/* -------------------------------------------------------------------------- */
+
+.esv-search-results > button,
+.esv-search-results img,
+.esv-cart-item-media img,
+.esv-cart-remove,
+.esv-panel-close,
+.esv-nav-v2-mobile-row > a,
+.esv-nav-v2-drawer-footer :is(a, button),
+.esv-nav-v2-back {
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), opacity 160ms var(--ease-out), transform 420ms var(--ease-out);
+}
+
+.esv-search-results img,
+.esv-cart-item-media {
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esv-header .esv-nav-v2-root-link:hover::after,
+  .esv-header .esv-enquiry-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+    transition-duration: 280ms;
+  }
+
+  .esv-header .esv-nav-v2-root-link:hover { color: var(--color-emerald); }
+
+  .esv-header .esv-header-icon:hover::before,
+  .esv-header .esv-nav-v2-mobile-trigger:hover::before {
+    opacity: .06;
+    transform: scale(1);
+  }
+
+  .esv-header .esv-header-icon:hover svg path,
+  .esv-header .esv-header-icon:hover svg circle {
+    stroke-width: 1.7;
+  }
+
+  .esv-header .esv-wordmark:hover {
+    opacity: .62;
+  }
+
+  .esv-header .esv-enquiry-link:hover sup {
+    transform: translate3d(0, -1px, 0);
+  }
+
+  .esv-mega-v2 :is(.esv-mega-v2-column, .esv-mega-v2-list) a:not(.esv-mega-v2-eyebrow):hover {
+    color: var(--color-emerald);
+    transform: translateX(3px);
+  }
+
+  .esv-mega-v2 .esv-mega-v2-all:hover { opacity: .75; }
+  .esv-mega-v2 .esv-mega-v2-all:hover span { transform: translateX(3px); }
+  .esv-mega-v2 .esv-mega-v2-feature:hover img { transform: scale(1.02); }
+
+  .esv-search-results > button:hover {
+    background: rgba(38, 39, 36, .03);
+  }
+
+  .esv-search-results > button:hover img,
+  .esv-cart-item-media:hover img {
+    transform: scale(1.015);
+  }
+
+  .esv-search-results > button:hover strong {
+    color: var(--accent);
+  }
+
+  .esv-cart-remove:hover {
+    color: var(--ink);
+  }
+
+  .esv-cart-quantity button:not(:disabled):hover {
+    background: rgba(38, 39, 36, .05);
+  }
+
+  .esv-panel-close:hover,
+  .esv-nav-v2-drawer .esv-nav-v2-mobile-row:hover > a,
+  .esv-nav-v2-drawer .esv-nav-v2-drawer-footer :is(a, button):hover,
+  .esv-nav-v2-drawer .esv-nav-v2-back:hover {
+    opacity: .6;
+  }
+}
+
+@keyframes esv-mega-v2-in {
+  from { opacity: 0; transform: translate3d(0, -6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes esv-mega-column-in {
+  from { opacity: 0; transform: translate3d(0, -5px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Responsive                                                                 */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 1239.98px) {
+  html:root {
+    --esv-header-logo-h: 28px;
+  }
+
+  .esv-header.esv-header {
+    display: grid;
+    grid-template-columns: 44px 44px minmax(0, 1fr) 44px 44px;
+    column-gap: 0;
+    align-items: center;
+    padding-inline: calc(var(--page-x) - 12px);
+  }
+  .esv-header .esv-nav-v2-desktop { display: none; }
+  .esv-header .esv-nav-v2-mobile-trigger { display: grid; }
+  .esv-header .esv-nav-v2-root {
+    display: grid;
+    grid-column: 1;
+    grid-row: 1;
+    place-items: center;
+    align-self: stretch;
+    width: 44px;
+    height: 100%;
+    margin: 0;
+  }
+  .esv-header .esv-header-actions {
+    display: contents;
+  }
+  .esv-header .esv-search-trigger {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+  }
+  .esv-header .esv-wordmark {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: center;
+    align-self: stretch;
+    width: auto;
+    height: 100%;
+  }
+  .esv-header .esv-wishlist-header-link {
+    grid-column: 4;
+    grid-row: 1;
+    justify-self: center;
+    width: 44px;
+  }
+  .esv-header .esv-cart-link {
+    grid-column: 5;
+    grid-row: 1;
+    justify-self: center;
+  }
+  .esv-mega-v2,
+  .esv-mega-backdrop { display: none; }
+}
+
+@media (max-width: 767px) {
+  html:root {
+    --esv-header-logo-h: 26px;
+  }
+
+  .esv-header .esv-header-actions { gap: 0; }
+  .esv-panel-wordmark { width: min(180px, 56vw); }
+}
+
+@media (max-width: 360px) {
+  .esv-header .esv-header-actions { gap: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esv-header.esv-header,
+  .esv-header.esv-header::before,
+  .esv-header .esv-wordmark,
+  .esv-header .esv-header-icon::before,
+  .esv-header .esv-nav-v2-mobile-trigger::before,
+  .esv-header .esv-enquiry-link sup,
+  .esv-mega-v2,
+  .esv-mega-backdrop,
+  .esv-mega-v2 .esv-mega-v2-column,
+  .esv-mega-v2 .esv-mega-v2-feature img,
+  .esv-nav-v2-backdrop,
+  .esv-nav-v2-drawer,
+  .esv-search-results img,
+  .esv-cart-item-media img {
+    animation: none;
+    transform: none;
+  }
+
+  .esv-header .esv-header-icon:hover svg path,
+  .esv-header .esv-header-icon:hover svg circle {
+    stroke-width: 1.4;
+  }
+
+  .esv-header .esv-nav-v2-root-link::after,
+  .esv-header .esv-enquiry-link::after {
+    transform: none;
+    opacity: 0;
+    transition: opacity 120ms linear;
+  }
+
+  .esv-header .esv-nav-v2-root-link:focus-visible::after,
+  .esv-header .esv-nav-v2-root-link[aria-expanded="true"]::after,
+  .esv-header .esv-nav-v2-root-link[aria-current="page"]::after {
+    opacity: 1;
+  }
+}
+
+/* Header favorites --------------------------------------------------------- */
+
+.esv-header .esv-wishlist-header-link {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+}
+
+.esv-header :is(.esv-wishlist-header-link, .esv-enquiry-link) sup {
+  position: absolute;
+  top: 5px;
+  right: 2px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-emerald);
+  color: var(--color-bg);
+  font-size: 10px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+.esv-header[data-header-surface="hero"] :is(.esv-wishlist-header-link, .esv-enquiry-link) sup {
+  background: var(--color-bg);
+  color: var(--ink);
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+  .esv-header .esv-wishlist-header-link:hover::before {
+    opacity: .07;
+    transform: scale(1);
+  }
+
+  .esv-header .esv-wishlist-header-link:hover svg path {
+    stroke-width: 1.6;
+  }
+}
+
+@media (max-width: 767px) {
+  .esv-header .esv-wishlist-header-link sup {
+    top: 5px;
+    right: 0;
+  }
+}
+
+/*  ── origem: esmera-shell-cro-v1.css ──  */
+
+/* ESMÉRA — Shell CRO refinement v1
+ * Small UX/CRO improvements for the solid header, desktop mega menu and
+ * floating WhatsApp action. Keeps the existing quiet-luxury visual language.
+ */
+
+/* -------------------------------------------------------------------------- */
+
+/* Solid header separation                                                    */
+
+/* -------------------------------------------------------------------------- */
+
+.esv-header.esv-header.is-solid {
+  border-bottom-color: var(--line);
+}
+
+/* Keep header + mega menu visually continuous while the mega menu is open. */
+
+.esv-header.esv-header.is-solid.is-mega-open,
+.esv-header.esv-header.is-mega-open {
+  border-bottom-color: transparent;
+}
+
+/* -------------------------------------------------------------------------- */
+
+/* WhatsApp — quieter default, stronger only on intent                        */
+
+/* -------------------------------------------------------------------------- */
+
+.esv-whatsapp-sticky {
+  border-color: rgba(17, 18, 16, .12);
+  background: rgba(243, 240, 232, .94);
+  color: var(--ink);
+  box-shadow: 0 2px 10px rgba(17, 18, 16, .025);
+  backdrop-filter: blur(8px);
+  transition:
+    transform 180ms var(--ease-esmera),
+    background 180ms var(--ease-esmera),
+    border-color 180ms var(--ease-esmera),
+    color 180ms var(--ease-esmera),
+    box-shadow 180ms var(--ease-esmera),
+    opacity 200ms var(--ease-esmera),
+    visibility 200ms var(--ease-esmera);
+}
+
+/* Sobre uma grade de produtos o botão cobriria o "+" e o preço dos cards da
+ * direita: some enquanto a grade passa por baixo (useWhatsAppClearance). */
+html.esv-whatsapp-muted .esv-whatsapp-sticky {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 8px, 0);
+}
+
+/* Na peça, no celular, a barra fixa de compra ocupa o rodapé da tela: o botão
+ * sobe para não ficar em cima de "Adicionar". */
+@media (max-width: 960px) {
+  html:has(.esm-editorial .mobile-sticky-bar) .esv-whatsapp-sticky {
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 70px);
+  }
+}
+
+.esv-whatsapp-label {
+  border-color: rgba(17, 18, 16, .10);
+  background: rgba(243, 240, 232, .97);
+  color: var(--ink);
+  box-shadow: 0 6px 20px rgba(17, 18, 16, .045);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esv-whatsapp-sticky:hover {
+    border-color: var(--color-action);
+    background: var(--color-action);
+    color: var(--ink-inverse);
+    box-shadow: 0 6px 20px rgba(17, 18, 16, .09);
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esv-header.esv-header,
+  .esv-whatsapp-sticky,
+  .esv-mega-v2 a,
+  .esv-mega-v2 .esv-mega-v2-feature img {
+    transition: none !important;
+  }
+}
+
+.esv-header .esv-header-text { display: none; }
+
+/* Desktop em dois andares: logo no centro e ícones à direita; menu
+ * centrado embaixo. */
+@media (min-width: 1240px) {
+  html:root { --header-h: 110px; }
+  .esv-header.esv-header { grid-template-rows: 64px 45px; }
+  .esv-header .esv-wordmark { grid-area: 1 / 2; justify-self: center; }
+  .esv-header .esv-header-actions { grid-area: 1 / 3; gap: 5px; margin-right: -12px; }
+  .esv-header .esv-nav-v2-root { grid-area: 2 / 1 / 3 / -1; justify-self: stretch; margin-inline: calc(-1 * var(--page-x)); border-top: 1px solid rgba(30, 30, 28, .06); }
+  .esv-header .esv-nav-v2-desktop { gap: 36px; height: 100%; max-width: none; }
+  .esv-header .esv-nav-v2-root-link { gap: 5px; height: 100%; }
+  .esv-header .esv-nav-v2-root-link::after { bottom: 0; height: 1.5px; background: var(--color-emerald); }
+  .esv-header .esv-nav-v2-root-link:is([aria-expanded="true"], [aria-current="page"]) { color: var(--color-emerald); }
+  .esv-nav-v2-caret { width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 1.4; opacity: .55; transition: transform 220ms ease, opacity 220ms ease; }
+  .esv-nav-v2-root-link[aria-expanded="true"] .esv-nav-v2-caret { transform: rotate(180deg); opacity: 1; }
+  .esv-header .esv-nav-v2-root-link[href="/"] { display: none; }
+}

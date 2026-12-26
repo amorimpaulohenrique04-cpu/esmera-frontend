@@ -11,23 +11,31 @@ const ROUTE_MOTION_TOKENS = [
 Deno.test("route-transition CSS has a single canonical owner", async () => {
   const owners = new Set<string>();
 
-  for await (const entry of Deno.readDir("static")) {
-    if (!entry.isFile || !entry.name.endsWith(".css")) continue;
-    const path = `static/${entry.name}`;
+  // Every stylesheet the storefront loads lives under static/css/.
+  const cssFiles: string[] = [];
+  const walk = async (dir: string) => {
+    for await (const entry of Deno.readDir(dir)) {
+      const path = `${dir}/${entry.name}`;
+      if (entry.isDirectory) await walk(path);
+      else if (entry.name.endsWith(".css")) cssFiles.push(path);
+    }
+  };
+  await walk("static/css");
+  for (const path of cssFiles) {
     const css = await Deno.readTextFile(path);
     if (ROUTE_MOTION_TOKENS.some((token) => css.includes(token))) {
       owners.add(path);
     }
   }
 
-  assertEquals([...owners].sort(), ["static/esmera-motion-v2.css"]);
+  assertEquals([...owners].sort(), ["static/css/motion.css"]);
 
   for (
     const path of [
-      "static/esmera-header.css",
-      "static/esmera-catalog-v2.css",
-      "static/esmera-mobile-recovery-v4.css",
-      "static/esmera-shell-cro-v1.css",
+      "static/css/shell.css",
+      "static/css/pages/colecao.css",
+      "static/css/mobile.css",
+      "static/css/shell.css",
     ]
   ) {
     const css = await Deno.readTextFile(path);
@@ -42,9 +50,9 @@ Deno.test("route-transition CSS has a single canonical owner", async () => {
 });
 
 Deno.test("menu lifecycle motion is not duplicated in the catalog layer", async () => {
-  const catalog = await Deno.readTextFile("static/esmera-catalog-v2.css");
-  const header = await Deno.readTextFile("static/esmera-header.css");
-  const motion = await Deno.readTextFile("static/esmera-motion-v2.css");
+  const catalog = await Deno.readTextFile("static/css/pages/colecao.css");
+  const header = await Deno.readTextFile("static/css/shell.css");
+  const motion = await Deno.readTextFile("static/css/motion.css");
 
   assertEquals(catalog.includes("animation:esv-mega-v2-in"), false);
   assertEquals(catalog.includes("animation:esv-overlay-in"), false);

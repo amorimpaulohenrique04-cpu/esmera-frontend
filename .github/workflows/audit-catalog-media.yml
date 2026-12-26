@@ -20,7 +20,7 @@ jobs:
           node-version: '24'
       - name: Check every catalog cover and hover source
         env:
-          PAYLOAD_API_URL: https://esmeracms-green.vercel.app
+          PAYLOAD_API_URL: https://esmera-cms-production.up.railway.app
         run: node scripts/ci/audit-catalog-media.mjs
       - name: Publish full machine-readable report
         if: always()

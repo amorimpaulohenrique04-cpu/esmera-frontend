@@ -44,6 +44,9 @@ export function useMenuNavigationCoordinator(): void {
       const anchor = event.target.closest<HTMLAnchorElement>("a[href]");
       if (!anchor || !anchor.closest(MENU_SELECTOR)) return;
       if (anchor.hasAttribute("download")) return;
+      // Links que abrem uma janela no lugar (ex.: gaveta de favoritos) cuidam
+      // do próprio clique.
+      if (anchor.hasAttribute("data-menu-dialog")) return;
       if (anchor.target && anchor.target !== "_self") return;
 
       let url: URL;

@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O Soltador de Esmeraldas — Esméra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS — ESMÉRA (QUIET LUXURY / EDITORIAL)
+       ========================================================================== */
+    :root {
+      --bg-sand: #F6F4EF;
+      --bg-sand-deep: #EFECE4;
+      --surface-white: #FFFFFF;
+      --emerald: #163326;
+      --emerald-hover: #0F251B;
+      --ink: #1E1E1C;
+      --ink-secondary: #52504A; /* WCAG AA sobre areia e branco */
+      --line: rgba(30, 30, 28, 0.10);
+      --line-strong: rgba(30, 30, 28, 0.24);
+      --max-w: 1440px;
+      --container-px: 40px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-sand);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 1.5px solid var(--emerald);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-left: var(--container-px);
+      padding-right: var(--container-px);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .section-title {
+      font-size: 34px;
+      font-weight: 300;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       BACKDROP COMPARTILHADO (MEGA-MENU / DRAWERS)
+       ========================================================================== */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(20, 20, 18, 0.28);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease), visibility 0.28s var(--ease);
+      z-index: 40;
+    }
+
+    .backdrop.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* ==========================================================================
+       1. HEADER EDITORIAL DE 2 ANDARES (STICKY)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(246, 244, 239, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-top {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px var(--container-px) 16px;
+      transition: padding 0.28s var(--ease);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      margin-left: -10px;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+
+    .brand-logo {
+      color: var(--emerald);
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      text-transform: lowercase;
+      transition: font-size 0.28s var(--ease);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 18px;
+    }
+
+    .icon-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      color: var(--ink);
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--emerald);
+      opacity: 0.78;
+    }
+
+    .icon-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      stroke-width: 1.35;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: 2px;
+      right: 1px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background-color: var(--emerald);
+      color: var(--bg-sand);
+      font-size: 10px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s var(--ease);
+    }
+
+    .cart-badge.bump {
+      transform: scale(1.22);
+    }
+
+    /* Andar 2: Navegação */
+    .header-nav {
+      position: relative;
+      border-top: 1px solid rgba(30, 30, 28, 0.07);
+      padding: 0 var(--container-px);
+      display: flex;
+      justify-content: center;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding: 13px 0;
+      transition: color 0.2s ease, padding 0.28s var(--ease);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--emerald);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .nav-item:hover > .nav-link,
+    .nav-item.is-open > .nav-link,
+    .nav-link.is-active {
+      color: var(--emerald);
+    }
+
+    .nav-item:hover > .nav-link::after,
+    .nav-item.is-open > .nav-link::after,
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-caret {
+      width: 9px;
+      height: 9px;
+      stroke: currentColor;
+      stroke-width: 1.4;
+      fill: none;
+      opacity: 0.6;
+      transition: transform 0.22s ease;
+    }
+
+    .nav-item.is-open > .nav-link .nav-caret {
+      transform: rotate(180deg);
+      opacity: 1;
+    }
+
+    /* Mega-Menu Full Width */
+    .mega-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background-color: var(--bg-sand);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 36px var(--container-px) 42px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 0.24s var(--ease), transform 0.24s var(--ease), visibility 0.24s var(--ease);
+    }
+
+    .nav-item.is-open .mega-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .mega-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(160px, 1fr)) 300px;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .mega-eyebrow {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+    }
+
+    .mega-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mega-links a {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+
+    .mega-links a:hover {
+      color: var(--emerald);
+      transform: translateX(3px);
+    }
+
+    .mega-count {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .mega-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 20px;
+      font-size: 12px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--emerald);
+    }
+
+    .mega-feature {
+      display: block;
+    }
+
+    .mega-feature-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-sand-deep);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .mega-feature-box svg,
+    .mega-feature-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mega-feature-title {
+      font-size: 15px;
+      font-weight: 300;
+      margin-top: 4px;
+    }
+
+    /* Estado Compacto no Scroll */
+    .site-header.is-scrolled .header-top {
+      padding: 12px var(--container-px) 10px;
+    }
+
+    .site-header.is-scrolled .brand-logo {
+      font-size: 22px;
+    }
+
+    .site-header.is-scrolled .nav-link {
+      padding: 10px 0;
+    }
+
+    /* ==========================================================================
+       2. BREADCRUMB (ALINHADO À MARGEM DO CONTAINER PRINCIPAL)
+       ========================================================================== */
+    .breadcrumb-bar {
+      padding-top: 24px;
+      padding-bottom: 20px;
+    }
+
+    .breadcrumb-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+    }
+
+    .breadcrumb-list a {
+      color: var(--ink-secondary);
+      transition: color 0.18s ease;
+    }
+
+    .breadcrumb-list a:hover {
+      color: var(--emerald);
+    }
+
+    .breadcrumb-sep {
+      color: rgba(30, 30, 28, 0.30);
+      user-select: none;
+    }
+
+    .breadcrumb-current {
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       3. DOBRA PRINCIPAL DA PDP — OTIMIZADA PARA FOTOS HORIZONTAIS (4:3)
+       ========================================================================== */
+    .pdp-main {
+      padding-bottom: 88px;
+    }
+
+    /* Grid Assimétrico 58% / 42% */
+    .pdp-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 64fr) minmax(360px, 36fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    /* Galeria Horizontal (4:3) */
+    .gallery-layout {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .thumb-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Miniaturas Horizontais 4:3 — zero barras sobrando */
+    .thumb-btn {
+      width: 84px;
+      aspect-ratio: 4 / 3;
+      border: 1px solid transparent;
+      background-color: var(--bg-sand-deep);
+      padding: 0;
+      overflow: hidden;
+      opacity: 0.60;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .thumb-btn:hover {
+      opacity: 0.90;
+    }
+
+    .thumb-btn.is-active {
+      opacity: 1;
+      border-color: var(--emerald);
+    }
+
+    .thumb-btn svg,
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stage-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* Stage Principal 4:3 — edge-to-edge sem letterbox */
+    .stage-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-sand-deep);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .stage-frame.is-zoomed {
+      cursor: zoom-out;
+    }
+
+    .stage-canvas {
+      width: 100%;
+      height: 100%;
+      transform-origin: center center;
+      transition: transform 0.28s var(--ease);
+    }
+
+    .stage-canvas svg,
+    .stage-canvas img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stage-expand-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      background-color: rgba(246, 244, 239, 0.92);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      transition: background-color 0.2s ease, color 0.2s ease;
+      z-index: 2;
+    }
+
+    .stage-expand-btn:hover {
+      background-color: var(--surface-white);
+      color: var(--emerald);
+    }
+
+    .stage-expand-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.4;
+      fill: none;
+    }
+
+    /* Barra Flutuante Inferior: 01 / 05 | - 100% + */
+    .stage-controls {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--surface-white);
+      border: 1px solid var(--line);
+      padding: 6px 14px;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .stage-nav-btn {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-secondary);
+      transition: color 0.18s ease;
+    }
+
+    .stage-nav-btn:hover {
+      color: var(--emerald);
+    }
+
+    .stage-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      letter-spacing: 0.06em;
+    }
+
+    .stage-counter-total {
+      color: var(--ink-secondary);
+    }
+
+    .stage-divider {
+      width: 1px;
+      height: 14px;
+      background-color: var(--line);
+    }
+
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .zoom-btn {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-secondary);
+      font-size: 15px;
+      transition: color 0.18s ease;
+    }
+
+    .zoom-btn:hover:not(:disabled) {
+      color: var(--emerald);
+    }
+
+    .zoom-btn:disabled {
+      opacity: 0.30;
+      cursor: not-allowed;
+    }
+
+    .zoom-value {
+      min-width: 38px;
+      text-align: center;
+    }
+
+    /* Coluna Direita: Painel de Compra Sticky */
+    .purchase-panel {
+      position: sticky;
+      top: 112px;
+      align-self: start;
+      background-color: var(--surface-white);
+      border: 1px solid var(--line);
+      padding: 36px 36px 32px;
+    }
+
+    .panel-eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .pdp-title {
+      font-size: 32px;
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .fav-btn {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-secondary);
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .fav-btn:hover {
+      color: var(--emerald);
+      background-color: var(--bg-sand);
+    }
+
+    .fav-btn.is-favorited {
+      color: var(--emerald);
+    }
+
+    .fav-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      stroke-width: 1.4;
+      fill: none;
+    }
+
+    .fav-btn.is-favorited svg {
+      fill: var(--emerald);
+    }
+
+    .pdp-price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .pdp-price {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .pdp-installments {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .pdp-description {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+
+    /* Bloco de Compra */
+    .buy-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .qty-control {
+      display: grid;
+      grid-template-columns: 36px 1fr 36px;
+      align-items: center;
+      height: 48px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface-white);
+    }
+
+    .qty-btn {
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--ink-secondary);
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .qty-btn:hover {
+      color: var(--ink);
+      background-color: var(--bg-sand);
+    }
+
+    .qty-val {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .btn-primary {
+      height: 48px;
+      padding: 0 24px;
+      background-color: var(--emerald);
+      color: var(--bg-sand);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background-color 0.22s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--emerald-hover);
+    }
+
+    .whatsapp-note {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      margin-bottom: 26px;
+    }
+
+    /* Ficha Técnica + Acordeões: RITMO ÚNICO DE LINHAS (ZERO LINHAS DUPLAS) */
+    .specs-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .spec-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .spec-label {
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+
+    .spec-value {
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .accordion-group {
+      margin-top: 0;
+    }
+
+    .accordion-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      padding: 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink);
+      text-align: left;
+      transition: color 0.18s ease;
+    }
+
+    .accordion-trigger:hover {
+      color: var(--emerald);
+    }
+
+    .accordion-icon {
+      position: relative;
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    .accordion-icon::before,
+    .accordion-icon::after {
+      content: "";
+      position: absolute;
+      background-color: currentColor;
+      transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
+    }
+
+    .accordion-icon::before {
+      top: 5.5px;
+      left: 0;
+      width: 12px;
+      height: 1px;
+    }
+
+    .accordion-icon::after {
+      top: 0;
+      left: 5.5px;
+      width: 1px;
+      height: 12px;
+    }
+
+    .accordion-item.is-open .accordion-icon::after {
+      transform: rotate(90deg);
+      opacity: 0;
+    }
+
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s var(--ease);
+    }
+
+    .accordion-item.is-open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .accordion-inner p {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      padding-bottom: 18px;
+    }
+
+    /* ==========================================================================
+       4. SEÇÃO MANIFESTO / ATELIÊ — OTIMIZADA PARA MÍDIA VERTICAL (3:4)
+       ========================================================================== */
+    .story-section {
+      background-color: var(--bg-sand-deep);
+      border-top: 1px solid var(--line);
+      padding: 96px 0;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+      gap: 72px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Mídia Principal Vertical (3:4) — zero barras laterais */
+    .story-visual-main {
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 3 / 4;
+      background-color: #DFD9CC;
+      overflow: hidden;
+    }
+
+    .story-visual-main svg,
+    .story-visual-main img,
+    .story-visual-sub svg,
+    .story-visual-sub img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-copy-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .story-copy-col .eyebrow {
+      margin-bottom: 16px;
+    }
+
+    .story-copy-col .section-title {
+      margin-bottom: 20px;
+      max-width: 460px;
+    }
+
+    .story-text {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--ink-secondary);
+      max-width: 480px;
+      margin-bottom: 44px;
+    }
+
+    /* Mídia Secundária Vertical (3:4) — deslocada à direita, zero barras laterais */
+    .story-visual-sub {
+      width: 260px;
+      aspect-ratio: 3 / 4;
+      align-self: flex-end;
+      background-color: #D8D1C4;
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       5. RECOMENDADOS ("Você também vai gostar.") — CARDS HORIZONTAIS (4:3)
+       ========================================================================== */
+    .related-section {
+      border-top: 1px solid var(--line);
+      padding: 96px 0;
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .section-header-row .eyebrow {
+      margin-bottom: 10px;
+    }
+
+    .clean-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--ink);
+      transition: color 0.2s ease;
+    }
+
+    .clean-link:hover {
+      color: var(--emerald);
+    }
+
+    .clean-link svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 1.4;
+      fill: none;
+      transition: transform 0.2s ease;
+    }
+
+    .clean-link:hover svg {
+      transform: translateX(3px);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Card de Produto 4:3 — zero barras bege acima/abaixo */
+    .product-card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-sand-deep);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .product-card-media svg,
+    .product-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s var(--ease);
+    }
+
+    .product-card:hover .product-card-media svg,
+    .product-card:hover .product-card-media img {
+      transform: scale(1.03);
+    }
+
+    .card-quick-add {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      height: 38px;
+      background-color: rgba(246, 244, 239, 0.94);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.22s ease, transform 0.22s var(--ease), background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .product-card:hover .card-quick-add,
+    .card-quick-add:focus-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-quick-add:hover {
+      background-color: var(--emerald);
+      border-color: var(--emerald);
+      color: var(--bg-sand);
+    }
+
+    .product-card-name {
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .product-card-material {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+
+    .product-card-price {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       6. RODAPÉ EDITORIAL (COM FOLGA PARA WHATSAPP FLUTUANTE)
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background-color: var(--bg-sand);
+      padding: 72px 0 88px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(150px, 1fr)) minmax(260px, 1.35fr);
+      gap: 48px;
+      margin-bottom: 64px;
+    }
+
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 300;
+    }
+
+    .footer-links a {
+      color: var(--ink);
+      transition: color 0.18s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--emerald);
+    }
+
+    .newsletter-desc {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 8px;
+      gap: 12px;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .newsletter-input::placeholder {
+      color: var(--ink-secondary);
+    }
+
+    .newsletter-submit {
+      font-size: 12px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      transition: opacity 0.2s ease;
+    }
+
+    .newsletter-submit:hover {
+      opacity: 0.72;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      padding-top: 24px;
+    }
+
+    .footer-meta {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+    }
+
+    .footer-wordmark {
+      font-size: clamp(48px, 7.5vw, 104px);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      line-height: 0.85;
+      color: var(--emerald);
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       7. GAVETAS LATERAIS (CARRINHO & MENU MOBILE)
+       ========================================================================== */
+    .drawer {
+      position: fixed;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      background-color: var(--bg-sand);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.34s var(--ease);
+    }
+
+    .cart-drawer {
+      right: 0;
+      max-width: 440px;
+      border-left: 1px solid var(--line);
+      transform: translateX(100%);
+    }
+
+    .mobile-drawer {
+      left: 0;
+      max-width: 340px;
+      border-right: 1px solid var(--line);
+      transform: translateX(-100%);
+    }
+
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 22px 28px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 28px;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-nav-list a {
+      display: block;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .cart-empty {
+      padding: 48px 0;
+      text-align: center;
+      color: var(--ink-secondary);
+      font-size: 14px;
+      font-weight: 300;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Miniatura horizontal 4:3 no carrinho */
+    .cart-item-thumb {
+      width: 92px;
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-sand-deep);
+      overflow: hidden;
+    }
+
+    .cart-item-thumb svg,
+    .cart-item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cart-item-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .cart-item-name {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.35;
+    }
+
+    .cart-item-remove {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .cart-item-remove:hover {
+      color: var(--emerald);
+    }
+
+    .cart-item-material {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+    }
+
+    .cart-item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+
+    .mini-qty {
+      display: inline-grid;
+      grid-template-columns: 28px 28px 28px;
+      align-items: center;
+      height: 32px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface-white);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .mini-qty button {
+      height: 100%;
+      color: var(--ink-secondary);
+    }
+
+    .mini-qty button:hover {
+      color: var(--ink);
+    }
+
+    .drawer-footer {
+      padding: 24px 28px 28px;
+      border-top: 1px solid var(--line);
+      background-color: var(--surface-white);
+    }
+
+    .drawer-subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .drawer-subtotal-label {
+      font-size: 12px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .drawer-subtotal-val {
+      font-size: 18px;
+      font-weight: 400;
+    }
+
+    .drawer-note {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+
+    /* ==========================================================================
+       LIGHTBOX EM TELA CHEIA (4:3)
+       ========================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(246, 244, 239, 0.98);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lightbox-top {
+      position: absolute;
+      top: 24px;
+      left: 32px;
+      right: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lightbox-stage {
+      width: min(88vw, 920px);
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-sand-deep);
+      overflow: hidden;
+    }
+
+    .lightbox-stage svg,
+    .lightbox-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lightbox-nav {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 12px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+    }
+
+    .lightbox-nav button {
+      padding: 8px 16px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .lightbox-nav button:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    /* ==========================================================================
+       TOAST & BARRA FIXA MOBILE
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 32px;
+      transform: translate(-50%, 16px);
+      background-color: var(--ink);
+      color: var(--bg-sand);
+      padding: 12px 22px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.24s ease, transform 0.24s var(--ease), visibility 0.24s ease;
+      z-index: 90;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    .mobile-sticky-bar {
+      display: none;
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDADE
+       ========================================================================== */
+    @media (max-width: 1140px) {
+      :root {
+        --container-px: 28px;
+      }
+
+      .pdp-grid {
+        grid-template-columns: minmax(0, 55fr) minmax(320px, 45fr);
+        gap: 36px;
+      }
+
+      .purchase-panel {
+        padding: 28px 24px;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1023px) {
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .header-nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 960px) {
+      :root {
+        --container-px: 20px;
+      }
+
+      body {
+        padding-bottom: 76px;
+      }
+
+      .pdp-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .purchase-panel {
+        position: static;
+      }
+
+      /* Faixa horizontal de miniaturas 4:3 abaixo da imagem principal */
+      .gallery-layout {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .thumb-rail {
+        order: 2;
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .thumb-btn {
+        width: 84px;
+        flex-shrink: 0;
+      }
+
+      .story-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .story-visual-main {
+        max-width: 100%;
+      }
+
+      .story-visual-sub {
+        width: 220px;
+      }
+
+      .pdp-title,
+      .section-title {
+        font-size: 28px;
+      }
+
+      .section-header-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .mobile-sticky-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 45;
+        background-color: var(--surface-white);
+        border-top: 1px solid var(--line);
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .mobile-bar-price {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.2;
+      }
+
+      .mobile-bar-sub {
+        font-size: 12px;
+        color: var(--ink-secondary);
+      }
+
+      .mobile-sticky-bar .btn-primary {
+        height: 44px;
+        padding: 0 20px;
+        flex-shrink: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Backdrop compartilhado -->
+  <div class="backdrop" id="globalBackdrop"></div>
+
+  <!-- ========================================================================
+       1. HEADER EDITORIAL DE 2 ANDARES
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-top">
+      <div class="header-left">
+        <button class="mobile-menu-btn" id="openMobileMenuBtn" aria-label="Abrir menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+
+      <a href="#topo" class="brand-logo" aria-label="Esméra — Página inicial">esméra</a>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchBtn" aria-label="Buscar peças">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="headerFavBtn" aria-label="Favoritos">
+          <svg viewBox="0 0 24 24">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="openCartBtn" aria-label="Abrir sacola">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge tabular" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="header-nav" aria-label="Navegação principal">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="#relacionados" class="nav-link">Esculturas</a></li>
+
+        <li class="nav-item has-submenu">
+          <a href="#relacionados" class="nav-link is-active" aria-haspopup="true" aria-expanded="false">
+            Peças
+            <svg class="nav-caret" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5" /></svg>
+          </a>
+          <div class="mega-menu">
+            <div class="mega-inner">
+              <div>
+                <p class="mega-eyebrow">Por ambiente</p>
+                <ul class="mega-links">
+                  <li><a href="#relacionados">Mesa Posta</a></li>
+                  <li><a href="#relacionados">Sala &amp; Estar</a></li>
+                  <li><a href="#relacionados">Escritório</a></li>
+                  <li><a href="#relacionados">Lavabo</a></li>
+                </ul>
+                <a href="#relacionados" class="mega-all">Ver todas as peças &rarr;</a>
+              </div>
+              <div>
+                <p class="mega-eyebrow">Por categoria</p>
+                <ul class="mega-links">
+                  <li><a href="#relacionados">Bandejas</a></li>
+                  <li><a href="#relacionados">Vasos &amp; Solitários</a></li>
+                  <li><a href="#relacionados">Porta-velas</a></li>
+                  <li><a href="#relacionados">Organizadores</a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="mega-eyebrow">Curadoria</p>
+                <ul class="mega-links">
+                  <li><a href="#relacionados">Pronta Entrega</a></li>
+                  <li><a href="#materia">Processo Artesanal</a></li>
+                  <li><a href="#rodape">Sob Medida</a></li>
+                </ul>
+              </div>
+              <a href="#relacionados" class="mega-feature">
+                <div class="mega-feature-box">
+                  <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="300" fill="#E6E1D7"/>
+                    <rect x="0" y="218" width="400" height="82" fill="#EFECE4"/>
+                    <rect x="92" y="138" width="216" height="92" fill="#183A2A"/>
+                    <polygon points="92,230 184,158 308,230" fill="#275840" opacity="0.72"/>
+                    <ellipse cx="200" cy="138" rx="108" ry="18" fill="#244F3B"/>
+                    <ellipse cx="200" cy="138" rx="34" ry="7" fill="#F6F4EF"/>
+                  </svg>
+                </div>
+                <p class="eyebrow">Seleção do Ateliê</p>
+                <p class="mega-feature-title">Objetos em Rocha de Esmeralda</p>
+              </a>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item"><a href="#relacionados" class="nav-link">Presenteáveis</a></li>
+
+        <li class="nav-item has-submenu">
+          <a href="#relacionados" class="nav-link" aria-haspopup="true" aria-expanded="false">
+            Kits
+            <svg class="nav-caret" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5" /></svg>
+          </a>
+          <div class="mega-menu">
+            <div class="mega-inner">
+              <div>
+                <p class="mega-eyebrow">Conjuntos completos</p>
+                <ul class="mega-links">
+                  <li><a href="#relacionados">Kits de Lavabo</a></li>
+                  <li><a href="#relacionados">Kits de Mesa Posta</a></li>
+                  <li><a href="#relacionados">Composições para Presente</a></li>
+                </ul>
+                <a href="#relacionados" class="mega-all">Explorar todos os kits &rarr;</a>
+              </div>
+              <div>
+                <p class="mega-eyebrow">Por pedra</p>
+                <ul class="mega-links">
+                  <li><a href="#relacionados">Bege Bahia</a></li>
+                  <li><a href="#relacionados">Serpentinita</a></li>
+                  <li><a href="#relacionados">Rocha de Esmeralda</a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="mega-eyebrow">Atendimento</p>
+                <ul class="mega-links">
+                  <li><a href="#rodape">Projetos Sob Medida</a></li>
+                  <li><a href="#rodape">Para Arquitetos</a></li>
+                </ul>
+              </div>
+              <a href="#relacionados" class="mega-feature">
+                <div class="mega-feature-box">
+                  <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="300" fill="#E6E1D7"/>
+                    <rect x="0" y="218" width="400" height="82" fill="#EFECE4"/>
+                    <rect x="54" y="206" width="292" height="24" fill="#D5C8B5"/>
+                    <rect x="92" y="132" width="56" height="74" fill="#DDD2C1"/>
+                    <rect x="164" y="110" width="66" height="96" fill="#CFC1AC"/>
+                    <rect x="246" y="148" width="50" height="58" fill="#E3D9C8"/>
+                  </svg>
+                </div>
+                <p class="eyebrow">Conjunto 8 peças</p>
+                <p class="mega-feature-title">Kit Lavabo em Bege Bahia</p>
+              </a>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item has-submenu">
+          <a href="#materia" class="nav-link" aria-haspopup="true" aria-expanded="false">
+            Coleções
+            <svg class="nav-caret" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5" /></svg>
+          </a>
+          <div class="mega-menu">
+            <div class="mega-inner">
+              <div>
+                <p class="mega-eyebrow">Pedras principais</p>
+                <ul class="mega-links">
+                  <li><a href="#materia">Rocha de Esmeralda <span class="mega-count tabular">14</span></a></li>
+                  <li><a href="#relacionados">Bege Bahia <span class="mega-count tabular">18</span></a></li>
+                  <li><a href="#relacionados">Serpentinita <span class="mega-count tabular">09</span></a></li>
+                  <li><a href="#relacionados">Quartzo Verde <span class="mega-count tabular">07</span></a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="mega-eyebrow">Pedras raras</p>
+                <ul class="mega-links">
+                  <li><a href="#relacionados">Dolomita Amarela <span class="mega-count tabular">05</span></a></li>
+                  <li><a href="#relacionados">Dolomita Laranja <span class="mega-count tabular">04</span></a></li>
+                  <li><a href="#relacionados">Quartzo Tricolor <span class="mega-count tabular">06</span></a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="mega-eyebrow">Edições</p>
+                <ul class="mega-links">
+                  <li><a href="#relacionados">Peças Únicas</a></li>
+                  <li><a href="#rodape">Sob Medida</a></li>
+                </ul>
+              </div>
+              <a href="#materia" class="mega-feature">
+                <div class="mega-feature-box">
+                  <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="300" fill="#DCD5C6"/>
+                    <polygon points="0,300 180,105 400,195 400,300" fill="#1D3E2E"/>
+                    <polygon points="105,300 245,148 345,300" fill="#2D5B44" opacity="0.8"/>
+                    <polygon points="195,195 245,148 285,205 235,232" fill="#467C60" opacity="0.65"/>
+                  </svg>
+                </div>
+                <p class="eyebrow">Matéria Rara</p>
+                <p class="mega-feature-title">Cada pedra, uma coleção.</p>
+              </a>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item"><a href="#materia" class="nav-link">Sobre</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       2. BREADCRUMB ALINHADO À MARGEM PRINCIPAL
+       ======================================================================== -->
+  <div class="container breadcrumb-bar" id="topo">
+    <nav aria-label="Navegação estrutural">
+      <ol class="breadcrumb-list">
+        <li><a href="#">Início</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li><a href="#relacionados">Peças</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-current" aria-current="page">O Soltador de Esmeraldas</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- ========================================================================
+       3. DOBRA PRINCIPAL DA PDP — GALERIA HORIZONTAL (4:3) + PAINEL STICKY
+       ======================================================================== -->
+  <main class="container pdp-main">
+    <div class="pdp-grid">
+      <!-- Coluna Esquerda: Galeria 4:3 -->
+      <section class="gallery-layout" aria-label="Galeria de imagens do produto">
+        <div class="thumb-rail" id="thumbRail" role="tablist" aria-label="Vistas do produto"></div>
+
+        <div class="stage-wrapper">
+          <div class="stage-frame" id="stageFrame" title="Clique para ampliar">
+            <div class="stage-canvas" id="stageCanvas"></div>
+            <button class="stage-expand-btn" id="openLightboxBtn" aria-label="Ampliar em tela cheia">
+              <svg viewBox="0 0 24 24">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="stage-controls tabular" aria-label="Controles da galeria">
+            <button class="stage-nav-btn" id="prevSlideBtn" aria-label="Imagem anterior">&lsaquo;</button>
+            <div class="stage-counter">
+              <span id="currentSlideNum">01</span>
+              <span class="stage-counter-total">/ 05</span>
+            </div>
+            <button class="stage-nav-btn" id="nextSlideBtn" aria-label="Próxima imagem">&rsaquo;</button>
+            <span class="stage-divider"></span>
+            <div class="zoom-controls">
+              <button class="zoom-btn" id="zoomOutBtn" aria-label="Diminuir zoom" disabled>&minus;</button>
+              <span class="zoom-value" id="zoomValue">100%</span>
+              <button class="zoom-btn" id="zoomInBtn" aria-label="Aumentar zoom">+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coluna Direita: Painel de Compra Sticky -->
+      <aside class="purchase-panel" aria-label="Detalhes e compra">
+        <p class="eyebrow panel-eyebrow">Acrílico e esmeralda bruta</p>
+
+        <div class="title-row">
+          <h1 class="pdp-title">O Soltador de Esmeraldas</h1>
+          <button class="fav-btn" id="favBtn" aria-label="Salvar nos favoritos" aria-pressed="false" title="Favoritar">
+            <svg viewBox="0 0 24 24">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="pdp-price-row tabular">
+          <span class="pdp-price">R$ 450,00</span>
+          <span class="pdp-installments">ou 5x de R$ 90,00 sem juros</span>
+        </div>
+
+        <p class="pdp-description">
+          Cena que celebra sonhos, simplicidade e encantamento, reunindo pequenos fragmentos naturais de esmeralda bruta encapsulados em acrílico cristal de alta transparência.
+        </p>
+
+        <div class="buy-row">
+          <div class="qty-control tabular" aria-label="Quantidade">
+            <button class="qty-btn" id="pdpQtyMinus" aria-label="Diminuir quantidade">&minus;</button>
+            <span class="qty-val" id="pdpQtyVal">1</span>
+            <button class="qty-btn" id="pdpQtyPlus" aria-label="Aumentar quantidade">+</button>
+          </div>
+          <button class="btn-primary" id="addToCartBtn">Adicionar ao carrinho</button>
+        </div>
+
+        <p class="whatsapp-note">
+          O pedido é finalizado pelo WhatsApp, com atendimento personalizado da Esméra.
+        </p>
+
+        <!-- Ficha Técnica (sem ponto verde em Disponibilidade) -->
+        <div class="specs-list">
+          <div class="spec-row">
+            <span class="spec-label">Código</span>
+            <span class="spec-value tabular">ESM-ESS-SOL-001</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">Categoria</span>
+            <span class="spec-value">Presenteáveis</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">Dimensões</span>
+            <span class="spec-value tabular">20 &times; 20 cm</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">Disponibilidade</span>
+            <span class="spec-value">Pronta entrega</span>
+          </div>
+        </div>
+
+        <!-- Acordeões continuando o ritmo de linha única -->
+        <div class="accordion-group">
+          <div class="accordion-item is-open">
+            <button class="accordion-trigger" aria-expanded="true">
+              <span>A matéria e a peça</span>
+              <span class="accordion-icon"></span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p>Cada exemplar reúne fragmentos autênticos de esmeralda bruta selecionados manualmente. Variações sutis de tonalidade, transparência e textura mineral tornam cada peça única.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>Cuidados e conservação</span>
+              <span class="accordion-icon"></span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p>Limpe a superfície de acrílico cristal apenas com flanela de microfibra seca ou levemente umedecida em água. Evite álcool, produtos abrasivos e exposição solar direta prolongada.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>Envio e atendimento</span>
+              <span class="accordion-icon"></span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p>A peça segue em caixa rígida autoral da Esméra, acompanhada de cartão de autenticidade mineral e proteção reforçada para transporte seguro em todo o país.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       4. SEÇÃO MANIFESTO / ATELIÊ — MÍDIA VERTICAL (3:4) SEM BARRAS LATERAIS
+       ======================================================================== -->
+  <section class="story-section" id="materia">
+    <div class="container story-grid">
+      <!-- Mídia Principal Vertical 3:4 (Corte artesanal da pedra) -->
+      <div class="story-visual-main">
+        <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Corte artesanal de pedra natural no ateliê Esméra">
+          <defs>
+            <linearGradient id="atWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D7D0C3"/>
+              <stop offset="100%" stop-color="#BEB6A6"/>
+            </linearGradient>
+            <linearGradient id="atStone" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1E4331"/>
+              <stop offset="55%" stop-color="#132B1F"/>
+              <stop offset="100%" stop-color="#0B1912"/>
+            </linearGradient>
+            <linearGradient id="atHand" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C99B7B"/>
+              <stop offset="100%" stop-color="#A87859"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="800" fill="url(#atWall)"/>
+          <!-- Bancada de lapidação -->
+          <rect x="0" y="520" width="600" height="280" fill="#8C867B"/>
+          <rect x="0" y="520" width="600" height="18" fill="#A39C90"/>
+          <!-- Disco de corte -->
+          <circle cx="430" cy="360" r="150" fill="#9E9B94" opacity="0.55"/>
+          <circle cx="430" cy="360" r="118" fill="#7D7B75" opacity="0.45"/>
+          <!-- Bloco de pedra bruta -->
+          <polygon points="85,630 140,420 445,450 515,640" fill="url(#atStone)"/>
+          <polygon points="140,420 295,530 445,450" fill="#2B5E44" opacity="0.72"/>
+          <polygon points="210,565 340,475 465,610" fill="#3B7858" opacity="0.48"/>
+          <!-- Mão do artesão guiando a rocha -->
+          <path d="M0,295 Q165,285 265,365 L355,415 Q385,435 360,468 L260,492 Q155,505 0,475 Z" fill="url(#atHand)"/>
+          <!-- Bruma de água da lapidação -->
+          <ellipse cx="330" cy="490" rx="190" ry="70" fill="#F6F4EF" opacity="0.18"/>
+          <path d="M120 470 Q280 430 460 510" stroke="#F6F4EF" stroke-width="2" fill="none" opacity="0.35"/>
+          <path d="M180 545 Q310 515 490 570" stroke="#F6F4EF" stroke-width="1.5" fill="none" opacity="0.25"/>
+        </svg>
+      </div>
+
+      <div class="story-copy-col">
+        <p class="eyebrow">Processo artesanal</p>
+        <h2 class="section-title">Formada lentamente. Transformada uma vez.</h2>
+        <p class="story-text">
+          Cada bloco de pedra bruta passa por uma seleção manual no ateliê Esméra. Preservamos as arestas naturais da rocha e sua profundidade cromática, unindo o tempo geológico da pedra ao rigor silencioso do acabamento artesanal.
+        </p>
+
+        <!-- Mídia Secundária Vertical 3:4 (Polimento no ateliê) -->
+        <div class="story-visual-sub">
+          <svg viewBox="0 0 450 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Polimento manual de peça mineral no ateliê">
+            <rect width="450" height="600" fill="#DDD7CA"/>
+            <!-- Coluna da polidora vertical -->
+            <rect x="200" y="0" width="52" height="230" fill="#7A766E"/>
+            <rect x="178" y="196" width="96" height="38" fill="#595650"/>
+            <rect x="218" y="234" width="16" height="86" fill="#9A968E"/>
+            <!-- Mangueira de água -->
+            <path d="M115,0 Q132,175 186,320" stroke="#F6F4EF" stroke-width="14" fill="none" stroke-linecap="round"/>
+            <!-- Peça sendo polida -->
+            <rect x="160" y="310" width="132" height="168" fill="#1C3F2E"/>
+            <polygon points="160,478 232,336 292,478" fill="#2F6248" opacity="0.65"/>
+            <!-- Mãos segurando a peça -->
+            <path d="M0,255 Q95,270 165,345 L165,420 Q90,415 0,380 Z" fill="#C49676"/>
+            <path d="M450,435 Q360,425 285,465 L285,545 Q365,565 450,555 Z" fill="#B58667"/>
+            <!-- Base metálica -->
+            <rect x="0" y="510" width="450" height="90" fill="#A9A295"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. VITRINE RELACIONADA ("Você também vai gostar.") — CARDS 4:3
+       ======================================================================== -->
+  <section class="related-section" id="relacionados">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <p class="eyebrow">Curadoria</p>
+          <h2 class="section-title">Você também vai gostar.</h2>
+        </div>
+        <a href="#topo" class="clean-link">
+          Explorar todas as peças
+          <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+        </a>
+      </div>
+
+      <div class="products-grid" id="relatedGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. RODAPÉ EDITORIAL
+       ======================================================================== -->
+  <footer class="site-footer" id="rodape">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-col-title">Navegação</h3>
+          <ul class="footer-links">
+            <li><a href="#relacionados">Esculturas</a></li>
+            <li><a href="#relacionados">Peças</a></li>
+            <li><a href="#relacionados">Presenteáveis</a></li>
+            <li><a href="#relacionados">Kits</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Coleções</h3>
+          <ul class="footer-links">
+            <li><a href="#materia">Rocha de Esmeralda</a></li>
+            <li><a href="#relacionados">Bege Bahia</a></li>
+            <li><a href="#relacionados">Serpentinita</a></li>
+            <li><a href="#relacionados">Quartzo Verde</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Marca</h3>
+          <ul class="footer-links">
+            <li><a href="#materia">Nossa História</a></li>
+            <li><a href="#materia">Processo Artesanal</a></li>
+            <li><a href="#rodape">Sob Medida</a></li>
+            <li><a href="#rodape">Atendimento WhatsApp</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Novidades</h3>
+          <p class="newsletter-desc">Receba em primeira mão novas séries numeradas e edições limitadas do ateliê.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" class="newsletter-input" id="newsletterEmail" placeholder="Seu e-mail" required aria-label="Seu e-mail" />
+            <button type="submit" class="newsletter-submit">Assinar</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-meta">
+          <p>&copy; 2026 Esméra. Todos os direitos reservados.</p>
+          <p>Objetos autorais em pedra natural.</p>
+        </div>
+        <div class="footer-wordmark" aria-hidden="true">ESMÉRA.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra Fixa Mobile (< 960px) -->
+  <div class="mobile-sticky-bar">
+    <div>
+      <div class="mobile-bar-price tabular">R$ 450,00</div>
+      <div class="mobile-bar-sub">5x de R$ 90,00 sem juros</div>
+    </div>
+    <button class="btn-primary" id="mobileAddBtn" aria-label="Adicionar ao carrinho">Adicionar</button>
+  </div>
+
+  <!-- ========================================================================
+       GAVETA DE MENU MOBILE
+       ======================================================================== -->
+  <aside class="drawer mobile-drawer" id="mobileDrawer" aria-label="Menu de navegação" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Menu</h2>
+      <button class="icon-btn" id="closeMobileMenuBtn" aria-label="Fechar menu">
+        <svg viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <ul class="mobile-nav-list">
+        <li><a href="#relacionados">Esculturas</a></li>
+        <li><a href="#relacionados">Peças</a></li>
+        <li><a href="#relacionados">Presenteáveis</a></li>
+        <li><a href="#relacionados">Kits</a></li>
+        <li><a href="#materia">Coleções</a></li>
+        <li><a href="#rodape">Sobre</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       GAVETA LATERAL DE CARRINHO
+       ======================================================================== -->
+  <aside class="drawer cart-drawer" id="cartDrawer" aria-label="Sua sacola" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Sacola (<span id="drawerCount" class="tabular">0</span>)</h2>
+      <button class="icon-btn" id="closeCartBtn" aria-label="Fechar sacola">
+        <svg viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer">
+      <div class="drawer-subtotal-row tabular">
+        <span class="drawer-subtotal-label">Subtotal</span>
+        <span class="drawer-subtotal-val" id="cartSubtotal">R$ 0,00</span>
+      </div>
+      <p class="drawer-note">Frete e prazo confirmados com nossa equipe no atendimento.</p>
+      <button class="btn-primary" style="width: 100%;" id="checkoutWhatsappBtn">Finalizar pelo WhatsApp</button>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       LIGHTBOX EM TELA CHEIA (4:3)
+       ======================================================================== -->
+  <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Visualização em tela cheia">
+    <div class="lightbox-top">
+      <span class="eyebrow tabular" id="lightboxCounter">01 / 05 — O Soltador de Esmeraldas</span>
+      <button class="icon-btn" id="closeLightboxBtn" aria-label="Fechar tela cheia">
+        <svg viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage"></div>
+    <div class="lightbox-nav">
+      <button id="lbPrevBtn">&larr; Anterior</button>
+      <button id="lbNextBtn">Próxima &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Toast de Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ========================================================================
+       1. DADOS VISUAIS — 5 VISTAS HORIZONTAIS (4:3 / 800x600)
+       ======================================================================== */
+    const GALLERY_VIEWS = [
+      {
+        label: 'Vista frontal — O Soltador de Esmeraldas',
+        svg: `<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1Wall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E8E3DA"/>
+              <stop offset="74%" stop-color="#DDD7CC"/>
+              <stop offset="100%" stop-color="#E5E0D6"/>
+            </linearGradient>
+            <linearGradient id="g1Glass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+              <stop offset="50%" stop-color="#F6F4EF" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.56"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#g1Wall)"/>
+          <rect x="0" y="458" width="800" height="142" fill="#ECE8DF"/>
+          <line x1="0" y1="458" x2="800" y2="458" stroke="#1E1E1C" stroke-opacity="0.06"/>
+          <ellipse cx="400" cy="482" rx="220" ry="18" fill="#1E1E1C" opacity="0.09"/>
+          <!-- Bloco de acrílico -->
+          <rect x="215" y="100" width="370" height="378" fill="url(#g1Glass)" stroke="#FFFFFF" stroke-width="2.5"/>
+          <rect x="228" y="112" width="344" height="354" fill="#FBF9F5" stroke="#1E1E1C" stroke-opacity="0.08"/>
+          <rect x="252" y="134" width="296" height="258" fill="#F2EDE5"/>
+          <!-- Pipa de esmeralda -->
+          <polygon points="452,174 482,196 458,228 428,206" fill="#2A6648" opacity="0.9"/>
+          <polygon points="452,174 482,196 456,201" fill="#468B67" opacity="0.7"/>
+          <line x1="440" y1="216" x2="352" y2="288" stroke="#1E1E1C" stroke-width="1" opacity="0.55"/>
+          <!-- Silhueta poética -->
+          <circle cx="334" cy="276" r="12" fill="#2B2825"/>
+          <path d="M326 290 Q336 288 344 292 L348 342 L324 342 Z" fill="#3B3530"/>
+          <line x1="330" y1="342" x2="328" y2="380" stroke="#2B2825" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="342" y1="342" x2="345" y2="380" stroke="#2B2825" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="342" y1="300" x2="354" y2="287" stroke="#2B2825" stroke-width="3" stroke-linecap="round"/>
+          <!-- Base de fragmentos de esmeralda bruta -->
+          <rect x="228" y="392" width="344" height="74" fill="#183829"/>
+          <polygon points="232,462 256,400 286,460" fill="#2B5D44"/>
+          <polygon points="268,464 296,404 326,462" fill="#11271C"/>
+          <polygon points="310,460 340,398 372,464" fill="#3A7557"/>
+          <polygon points="356,464 388,402 420,462" fill="#1F4733"/>
+          <polygon points="402,462 434,396 468,464" fill="#2E6449"/>
+          <polygon points="452,464 484,404 516,462" fill="#142E21"/>
+          <polygon points="498,462 532,400 568,464" fill="#366E51"/>
+          <polygon points="244,432 270,410 290,436" fill="#529170" opacity="0.5"/>
+          <polygon points="374,434 406,412 430,438" fill="#529170" opacity="0.45"/>
+          <polygon points="486,430 516,408 542,436" fill="#529170" opacity="0.4"/>
+          <!-- Reflexo do acrílico -->
+          <polygon points="215,100 315,100 215,245" fill="#FFFFFF" opacity="0.22"/>
+          <line x1="576" y1="102" x2="576" y2="476" stroke="#FFFFFF" stroke-width="2" opacity="0.6"/>
+        </svg>`
+      },
+      {
+        label: 'Detalhe macro — Fragmentos de esmeralda bruta',
+        svg: `<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="800" height="600" fill="#E6E1D7"/>
+          <rect x="0" y="210" width="800" height="270" fill="#163326"/>
+          <polygon points="0,480 120,235 260,480" fill="#26543D"/>
+          <polygon points="170,480 325,220 480,480" fill="#10251B"/>
+          <polygon points="350,480 520,230 680,480" fill="#326B4E"/>
+          <polygon points="540,480 695,242 800,395 800,480" fill="#1D4230"/>
+          <polygon points="240,360 325,220 395,352 310,412" fill="#4C8D6B" opacity="0.55"/>
+          <polygon points="455,368 520,230 612,356 534,422" fill="#5DA07D" opacity="0.42"/>
+          <rect x="0" y="0" width="800" height="210" fill="#F6F4EF" opacity="0.45"/>
+          <line x1="0" y1="210" x2="800" y2="210" stroke="#FFFFFF" stroke-width="3" opacity="0.72"/>
+          <line x1="0" y1="480" x2="800" y2="480" stroke="#FFFFFF" stroke-width="2" opacity="0.52"/>
+        </svg>`
+      },
+      {
+        label: 'Perspectiva em ângulo — Espessura do acrílico cristal',
+        svg: `<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="800" height="600" fill="#E8E3DA"/>
+          <rect x="0" y="454" width="800" height="146" fill="#EFECE4"/>
+          <ellipse cx="410" cy="476" rx="190" ry="16" fill="#1E1E1C" opacity="0.08"/>
+          <polygon points="250,104 490,136 490,468 250,446" fill="#FBF9F5" stroke="#FFFFFF" stroke-width="2"/>
+          <polygon points="490,136 554,124 554,452 490,468" fill="#DCE2DE" stroke="#FFFFFF" stroke-width="1.5"/>
+          <polygon points="250,104 314,94 554,124 490,136" fill="#FFFFFF" opacity="0.72"/>
+          <polygon points="260,382 480,404 480,458 260,438" fill="#193A2A"/>
+          <polygon points="490,404 546,390 546,444 490,458" fill="#2A5C43" opacity="0.88"/>
+          <line x1="522" y1="130" x2="522" y2="460" stroke="#FFFFFF" stroke-width="3" opacity="0.65"/>
+        </svg>`
+      },
+      {
+        label: 'Perfil lateral — Acabamento polido à mão',
+        svg: `<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="800" height="600" fill="#EAE5DC"/>
+          <rect x="0" y="462" width="800" height="138" fill="#F0EDE5"/>
+          <ellipse cx="400" cy="480" rx="120" ry="12" fill="#1E1E1C" opacity="0.09"/>
+          <rect x="352" y="102" width="96" height="374" fill="#E8ECE9" stroke="#FFFFFF" stroke-width="2"/>
+          <rect x="364" y="394" width="72" height="72" fill="#1B3D2D"/>
+          <polygon points="364,466 396,406 436,466" fill="#2F6449" opacity="0.75"/>
+          <line x1="382" y1="104" x2="382" y2="474" stroke="#FFFFFF" stroke-width="4" opacity="0.65"/>
+          <line x1="422" y1="104" x2="422" y2="474" stroke="#FFFFFF" stroke-width="2" opacity="0.45"/>
+        </svg>`
+      },
+      {
+        label: 'Ambientação — Aparador em pedra e luz natural',
+        svg: `<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="800" height="600" fill="#E7E1D6"/>
+          <rect x="0" y="424" width="800" height="176" fill="#EFECE4"/>
+          <rect x="0" y="424" width="800" height="14" fill="#DDD5C6"/>
+          <!-- Vaso lateral em Bege Bahia -->
+          <rect x="130" y="268" width="110" height="156" fill="#D5C8B5"/>
+          <rect x="130" y="268" width="110" height="16" fill="#DFD4C3"/>
+          <!-- Peça protagonista -->
+          <rect x="330" y="182" width="240" height="242" fill="#FAF8F4" stroke="#FFFFFF" stroke-width="2"/>
+          <rect x="350" y="200" width="200" height="164" fill="#F2EDE4"/>
+          <polygon points="484,226 504,240 488,260 468,246" fill="#2A6648"/>
+          <rect x="340" y="368" width="220" height="48" fill="#183829"/>
+          <!-- Sombra suave da luz lateral -->
+          <polygon points="570,182 650,210 650,424 570,424" fill="#1E1E1C" opacity="0.04"/>
+        </svg>`
+      }
+    ];
+
+    /* ========================================================================
+       2. PRODUTOS RELACIONADOS — CARDS HORIZONTAIS (4:3 / 600x450)
+       ======================================================================== */
+    const RELATED_PRODUCTS = [
+      {
+        id: 'trio-vasos-esmeralda',
+        name: 'Trio de Vasos em Rocha de Esmeralda',
+        material: 'Rocha de esmeralda natural',
+        price: 1390,
+        svg: `<svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="450" fill="#E8E3DA"/>
+          <rect x="0" y="346" width="600" height="104" fill="#F0EDE5"/>
+          <ellipse cx="300" cy="364" rx="210" ry="16" fill="#1E1E1C" opacity="0.09"/>
+          <!-- Vaso esquerdo -->
+          <rect x="112" y="218" width="84" height="142" fill="#1A3B2B"/>
+          <polygon points="112,360 162,250 196,360" fill="#2B5E44" opacity="0.65"/>
+          <!-- Vaso central circular -->
+          <circle cx="300" cy="282" r="80" fill="#163326"/>
+          <path d="M235,315 Q300,245 365,305 A80,80 0 0,1 235,315 Z" fill="#2C6046" opacity="0.72"/>
+          <!-- Vaso direito alto -->
+          <rect x="412" y="182" width="76" height="178" fill="#1D4130"/>
+          <polygon points="412,360 458,222 488,360" fill="#326B4E" opacity="0.55"/>
+          <!-- Folhas sutis -->
+          <path d="M300,202 Q290,145 325,120 Q332,162 300,202 Z" fill="#4E7338" opacity="0.85"/>
+          <path d="M450,182 Q445,122 486,98 Q490,145 450,182 Z" fill="#5A8242" opacity="0.8"/>
+        </svg>`
+      },
+      {
+        id: 'kit-lavabo-serpentinita',
+        name: 'Kit Lavabo em Serpentinita',
+        material: 'Serpentinita',
+        price: 3100,
+        svg: `<svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="450" fill="#E8E3DA"/>
+          <rect x="0" y="346" width="600" height="104" fill="#F0EDE5"/>
+          <ellipse cx="300" cy="368" rx="235" ry="16" fill="#1E1E1C" opacity="0.10"/>
+          <!-- Bandeja orgânica -->
+          <rect x="82" y="336" width="436" height="28" fill="#253E31"/>
+          <rect x="82" y="336" width="436" height="8" fill="#375947"/>
+          <!-- Peças do kit -->
+          <rect x="116" y="216" width="74" height="120" fill="#1C3227"/>
+          <rect x="206" y="232" width="66" height="104" fill="#274435"/>
+          <rect x="288" y="286" width="84" height="50" fill="#1F372B"/>
+          <rect x="388" y="196" width="72" height="140" fill="#2A4A3A"/>
+          <!-- Varetas difusor -->
+          <line x1="150" y1="216" x2="132" y2="128" stroke="#1E1E1C" stroke-width="2.5"/>
+          <line x1="154" y1="216" x2="156" y2="122" stroke="#1E1E1C" stroke-width="2.5"/>
+          <line x1="158" y1="216" x2="178" y2="132" stroke="#1E1E1C" stroke-width="2.5"/>
+        </svg>`
+      },
+      {
+        id: 'difusor-bege-bahia',
+        name: 'Difusor em Bege Bahia',
+        material: 'Bege Bahia natural',
+        price: 390,
+        svg: `<svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="450" fill="#E8E3DA"/>
+          <rect x="0" y="346" width="600" height="104" fill="#F0EDE5"/>
+          <ellipse cx="300" cy="366" rx="108" ry="14" fill="#1E1E1C" opacity="0.08"/>
+          <!-- Corpo em travertino Bege Bahia -->
+          <rect x="242" y="210" width="116" height="154" fill="#DDD2C1"/>
+          <rect x="242" y="210" width="116" height="18" fill="#E6DDD0"/>
+          <path d="M242,265 Q300,256 358,270" stroke="#C5B69F" stroke-width="2" fill="none" opacity="0.6"/>
+          <path d="M242,315 Q300,324 358,310" stroke="#C5B69F" stroke-width="1.5" fill="none" opacity="0.5"/>
+          <!-- Tampa e varetas -->
+          <rect x="282" y="190" width="36" height="20" fill="#1E1E1C"/>
+          <line x1="296" y1="190" x2="274" y2="96" stroke="#1E1E1C" stroke-width="3"/>
+          <line x1="300" y1="190" x2="302" y2="88" stroke="#1E1E1C" stroke-width="3"/>
+          <line x1="304" y1="190" x2="328" y2="98" stroke="#1E1E1C" stroke-width="3"/>
+        </svg>`
+      },
+      {
+        id: 'kit-lavabo-bege-bahia',
+        name: 'Kit Lavabo em Bege Bahia',
+        material: 'Bege Bahia natural',
+        price: 2670,
+        svg: `<svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="450" fill="#E8E3DA"/>
+          <rect x="0" y="346" width="600" height="104" fill="#F0EDE5"/>
+          <ellipse cx="300" cy="368" rx="235" ry="16" fill="#1E1E1C" opacity="0.09"/>
+          <!-- Bandeja Bege Bahia -->
+          <rect x="86" y="332" width="428" height="30" fill="#D5C8B5"/>
+          <rect x="86" y="332" width="428" height="9" fill="#E2D8C7"/>
+          <!-- Peças do conjunto -->
+          <rect x="122" y="212" width="76" height="120" fill="#DFD4C3"/>
+          <rect x="214" y="196" width="80" height="136" fill="#D4C7B4"/>
+          <rect x="312" y="276" width="74" height="56" fill="#E4DAC9"/>
+          <rect x="404" y="220" width="76" height="112" fill="#D9CCB9"/>
+          <!-- Detalhe de varetas claras -->
+          <line x1="156" y1="212" x2="140" y2="124" stroke="#F6F4EF" stroke-width="2.5"/>
+          <line x1="160" y1="212" x2="162" y2="118" stroke="#F6F4EF" stroke-width="2.5"/>
+          <line x1="164" y1="212" x2="182" y2="128" stroke="#F6F4EF" stroke-width="2.5"/>
+        </svg>`
+      }
+    ];
+
+    /* ========================================================================
+       3. ESTADO & UTILITÁRIOS
+       ======================================================================== */
+    let currentSlide = 0;
+    let zoomLevel = 100;
+    let pdpQty = 1;
+    let isFavorited = false;
+    const cart = [];
+
+    const formatBRL = (value) =>
+      value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2500);
+    }
+
+    /* ========================================================================
+       4. HEADER STICKY, MEGA-MENU (120MS DELAY) E MENU MOBILE
+       ======================================================================== */
+    const siteHeader = document.getElementById('siteHeader');
+    const globalBackdrop = document.getElementById('globalBackdrop');
+    const submenuItems = document.querySelectorAll('.nav-item.has-submenu');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const cartDrawer = document.getElementById('cartDrawer');
+    let menuCloseTimer = null;
+
+    window.addEventListener('scroll', () => {
+      siteHeader.classList.toggle('is-scrolled', window.scrollY > 36);
+    });
+
+    function syncBackdrop() {
+      const anyOpen =
+        cartDrawer.classList.contains('is-open') ||
+        mobileDrawer.classList.contains('is-open') ||
+        Array.from(submenuItems).some((item) => item.classList.contains('is-open'));
+      globalBackdrop.classList.toggle('is-visible', anyOpen);
+    }
+
+    function closeAllSubmenus() {
+      submenuItems.forEach((item) => {
+        item.classList.remove('is-open');
+        item.querySelector('.nav-link').setAttribute('aria-expanded', 'false');
+      });
+      syncBackdrop();
+    }
+
+    submenuItems.forEach((item) => {
+      item.addEventListener('mouseenter', () => {
+        clearTimeout(menuCloseTimer);
+        submenuItems.forEach((other) => {
+          const open = other === item;
+          other.classList.toggle('is-open', open);
+          other.querySelector('.nav-link').setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        syncBackdrop();
+      });
+
+      item.addEventListener('mouseleave', () => {
+        menuCloseTimer = setTimeout(closeAllSubmenus, 120);
+      });
+    });
+
+    function openMobileMenu() {
+      closeAllSubmenus();
+      closeCart();
+      mobileDrawer.classList.add('is-open');
+      mobileDrawer.setAttribute('aria-hidden', 'false');
+      syncBackdrop();
+    }
+
+    function closeMobileMenu() {
+      mobileDrawer.classList.remove('is-open');
+      mobileDrawer.setAttribute('aria-hidden', 'true');
+      syncBackdrop();
+    }
+
+    document.getElementById('openMobileMenuBtn').addEventListener('click', openMobileMenu);
+    document.getElementById('closeMobileMenuBtn').addEventListener('click', closeMobileMenu);
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    /* ========================================================================
+       5. GALERIA 4:3, ZOOM E LIGHTBOX
+       ======================================================================== */
+    const thumbRail = document.getElementById('thumbRail');
+    const stageCanvas = document.getElementById('stageCanvas');
+    const stageFrame = document.getElementById('stageFrame');
+    const currentSlideNum = document.getElementById('currentSlideNum');
+    const zoomValue = document.getElementById('zoomValue');
+    const zoomInBtn = document.getElementById('zoomInBtn');
+    const zoomOutBtn = document.getElementById('zoomOutBtn');
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxStage = document.getElementById('lightboxStage');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+
+    function renderThumbnails() {
+      thumbRail.innerHTML = GALLERY_VIEWS.map(
+        (view, i) => `
+          <button class="thumb-btn ${i === currentSlide ? 'is-active' : ''}"
+                  data-index="${i}"
+                  role="tab"
+                  aria-selected="${i === currentSlide}"
+                  aria-label="${view.label}">
+            ${view.svg}
+          </button>
+        `
+      ).join('');
+
+      thumbRail.querySelectorAll('.thumb-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setSlide(Number(btn.dataset.index)));
+      });
+    }
+
+    function applyZoom() {
+      stageCanvas.style.transform = `scale(${zoomLevel / 100})`;
+      zoomValue.textContent = `${zoomLevel}%`;
+      zoomOutBtn.disabled = zoomLevel <= 100;
+      zoomInBtn.disabled = zoomLevel >= 200;
+      stageFrame.classList.toggle('is-zoomed', zoomLevel > 100);
+    }
+
+    function setSlide(index) {
+      currentSlide = (index + GALLERY_VIEWS.length) % GALLERY_VIEWS.length;
+      zoomLevel = 100;
+      stageCanvas.innerHTML = GALLERY_VIEWS[currentSlide].svg;
+      currentSlideNum.textContent = String(currentSlide + 1).padStart(2, '0');
+      applyZoom();
+
+      thumbRail.querySelectorAll('.thumb-btn').forEach((btn, i) => {
+        btn.classList.toggle('is-active', i === currentSlide);
+        btn.setAttribute('aria-selected', i === currentSlide ? 'true' : 'false');
+      });
+
+      if (lightboxModal.classList.contains('is-open')) {
+        updateLightbox();
+      }
+    }
+
+    document.getElementById('prevSlideBtn').addEventListener('click', () => setSlide(currentSlide - 1));
+    document.getElementById('nextSlideBtn').addEventListener('click', () => setSlide(currentSlide + 1));
+
+    zoomInBtn.addEventListener('click', () => {
+      if (zoomLevel < 200) {
+        zoomLevel += 25;
+        applyZoom();
+      }
+    });
+
+    zoomOutBtn.addEventListener('click', () => {
+      if (zoomLevel > 100) {
+        zoomLevel -= 25;
+        applyZoom();
+      }
+    });
+
+    stageFrame.addEventListener('click', (e) => {
+      if (e.target.closest('#openLightboxBtn')) return;
+      zoomLevel = zoomLevel < 150 ? 150 : 100;
+      applyZoom();
+    });
+
+    function updateLightbox() {
+      lightboxStage.innerHTML = GALLERY_VIEWS[currentSlide].svg;
+      lightboxCounter.textContent = `${String(currentSlide + 1).padStart(2, '0')} / 05 — ${GALLERY_VIEWS[currentSlide].label}`;
+    }
+
+    document.getElementById('openLightboxBtn').addEventListener('click', () => {
+      updateLightbox();
+      lightboxModal.classList.add('is-open');
+    });
+
+    document.getElementById('closeLightboxBtn').addEventListener('click', () => {
+      lightboxModal.classList.remove('is-open');
+    });
+
+    document.getElementById('lbPrevBtn').addEventListener('click', () => setSlide(currentSlide - 1));
+    document.getElementById('lbNextBtn').addEventListener('click', () => setSlide(currentSlide + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        lightboxModal.classList.remove('is-open');
+        closeCart();
+        closeMobileMenu();
+        closeAllSubmenus();
+      } else if (e.key === 'ArrowRight') {
+        setSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft') {
+        setSlide(currentSlide - 1);
+      }
+    });
+
+    /* ========================================================================
+       6. QUANTIDADE, FAVORITOS E ACORDEÕES
+       ======================================================================== */
+    const pdpQtyVal = document.getElementById('pdpQtyVal');
+    document.getElementById('pdpQtyMinus').addEventListener('click', () => {
+      if (pdpQty > 1) {
+        pdpQty -= 1;
+        pdpQtyVal.textContent = pdpQty;
+      }
+    });
+    document.getElementById('pdpQtyPlus').addEventListener('click', () => {
+      pdpQty += 1;
+      pdpQtyVal.textContent = pdpQty;
+    });
+
+    const favBtn = document.getElementById('favBtn');
+    favBtn.addEventListener('click', () => {
+      isFavorited = !isFavorited;
+      favBtn.classList.toggle('is-favorited', isFavorited);
+      favBtn.setAttribute('aria-pressed', String(isFavorited));
+      showToast(isFavorited ? 'Salvo nos favoritos' : 'Removido dos favoritos');
+    });
+
+    document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.parentElement;
+        const willOpen = !item.classList.contains('is-open');
+        item.classList.toggle('is-open', willOpen);
+        trigger.setAttribute('aria-expanded', String(willOpen));
+      });
+    });
+
+    /* ========================================================================
+       7. GAVETA LATERAL DE CARRINHO
+       ======================================================================== */
+    const cartBadge = document.getElementById('cartBadge');
+    const drawerCount = document.getElementById('drawerCount');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const cartSubtotal = document.getElementById('cartSubtotal');
+
+    function openCart() {
+      closeAllSubmenus();
+      closeMobileMenu();
+      cartDrawer.classList.add('is-open');
+      cartDrawer.setAttribute('aria-hidden', 'false');
+      syncBackdrop();
+    }
+
+    function closeCart() {
+      cartDrawer.classList.remove('is-open');
+      cartDrawer.setAttribute('aria-hidden', 'true');
+      syncBackdrop();
+    }
+
+    function addToCart(product, quantity = 1) {
+      const existing = cart.find((item) => item.id === product.id);
+      if (existing) {
+        existing.qty += quantity;
+      } else {
+        cart.push({ ...product, qty: quantity });
+      }
+      renderCart();
+      cartBadge.classList.add('bump');
+      setTimeout(() => cartBadge.classList.remove('bump'), 220);
+      openCart();
+    }
+
+    function renderCart() {
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalValue = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      cartBadge.textContent = totalItems;
+      drawerCount.textContent = totalItems;
+      cartSubtotal.textContent = formatBRL(totalValue);
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `<p class="cart-empty">Sua sacola está vazia.</p>`;
+        return;
+      }
+
+      cartItemsContainer.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="cart-item">
+            <div class="cart-item-thumb">${item.svg}</div>
+            <div class="cart-item-info">
+              <div>
+                <div class="cart-item-top">
+                  <span class="cart-item-name">${item.name}</span>
+                  <button class="cart-item-remove" data-remove="${item.id}">Remover</button>
+                </div>
+                <div class="cart-item-material">${item.material}</div>
+              </div>
+              <div class="cart-item-bottom tabular">
+                <div class="mini-qty">
+                  <button data-dec="${item.id}" aria-label="Diminuir">&minus;</button>
+                  <span>${item.qty}</span>
+                  <button data-inc="${item.id}" aria-label="Aumentar">+</button>
+                </div>
+                <span>${formatBRL(item.price * item.qty)}</span>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      cartItemsContainer.querySelectorAll('[data-remove]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = cart.findIndex((i) => i.id === btn.dataset.remove);
+          if (idx > -1) cart.splice(idx, 1);
+          renderCart();
+        });
+      });
+
+      cartItemsContainer.querySelectorAll('[data-dec]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = cart.find((i) => i.id === btn.dataset.dec);
+          if (item) {
+            item.qty -= 1;
+            if (item.qty <= 0) cart.splice(cart.indexOf(item), 1);
+            renderCart();
+          }
+        });
+      });
+
+      cartItemsContainer.querySelectorAll('[data-inc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = cart.find((i) => i.id === btn.dataset.inc);
+          if (item) {
+            item.qty += 1;
+            renderCart();
+          }
+        });
+      });
+    }
+
+    const MAIN_PRODUCT = {
+      id: 'soltador-esmeraldas',
+      name: 'O Soltador de Esmeraldas',
+      material: 'Acrílico e esmeralda bruta',
+      price: 450,
+      svg: GALLERY_VIEWS[0].svg
+    };
+
+    document.getElementById('addToCartBtn').addEventListener('click', () => addToCart(MAIN_PRODUCT, pdpQty));
+    document.getElementById('mobileAddBtn').addEventListener('click', () => addToCart(MAIN_PRODUCT, pdpQty));
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    globalBackdrop.addEventListener('click', () => {
+      closeCart();
+      closeMobileMenu();
+      closeAllSubmenus();
+    });
+
+    /* ========================================================================
+       8. VITRINE RELACIONADA (CARDS 4:3) & INTERAÇÕES
+       ======================================================================== */
+    const relatedGrid = document.getElementById('relatedGrid');
+    relatedGrid.innerHTML = RELATED_PRODUCTS.map(
+      (prod) => `
+      <article class="product-card">
+        <div class="product-card-media">
+          ${prod.svg}
+          <button class="card-quick-add" data-quick-add="${prod.id}">Adicionar à sacola</button>
+        </div>
+        <h3 class="product-card-name">${prod.name}</h3>
+        <p class="product-card-material">${prod.material}</p>
+        <p class="product-card-price tabular">${formatBRL(prod.price)}</p>
+      </article>
+    `
+    ).join('');
+
+    relatedGrid.querySelectorAll('[data-quick-add]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const prod = RELATED_PRODUCTS.find((p) => p.id === btn.dataset.quickAdd);
+        if (prod) addToCart(prod, 1);
+      });
+    });
+
+    document.getElementById('checkoutWhatsappBtn').addEventListener('click', () => {
+      showToast('Redirecionando para o atendimento Esméra no WhatsApp');
+    });
+
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('newsletterEmail').value = '';
+      showToast('Inscrição confirmada na lista Esméra');
+    });
+
+    document.getElementById('searchBtn').addEventListener('click', () => showToast('Busca rápida da coleção'));
+    document.getElementById('headerFavBtn').addEventListener('click', () => showToast('Seus favoritos salvos'));
+
+    /* Inicialização */
+    renderThumbnails();
+    setSlide(0);
+    renderCart();
+  </script>
+</body>
+</html>

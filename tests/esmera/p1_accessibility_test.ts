@@ -65,16 +65,33 @@ function contrast(foreground: string, background: string): number {
 }
 
 Deno.test("P1 secondary text token meets WCAG AA on Esmera light surfaces", async () => {
-  // --muted lives in esmera-master.css (single source of truth for the
-  // token); esmera-accessibility-p1-v1.css keeps the placeholder override
-  // that consumes it but no longer redefines the color itself.
-  const [masterCss, p1Css] = await Promise.all([
-    Deno.readTextFile("static/esmera-master.css"),
-    Deno.readTextFile("static/esmera-accessibility-p1-v1.css"),
+  // Secondary-text tokens live in static/css/tokens.css (single source of
+  // truth); static/css/motion.css (ex-accessibility-p1) keeps the placeholder override
+  // that consumes them but no longer redefines the color itself.
+  const [tokensCss, p1Css] = await Promise.all([
+    Deno.readTextFile("static/css/tokens.css"),
+    Deno.readTextFile("static/css/motion.css"),
   ]);
-  const muted = masterCss.match(/--muted:\s*(#[0-9A-Fa-f]{6})/)?.[1];
-  if (!muted) throw new Error("P1 muted token is missing");
+  // Resolve aliases (--muted: var(--color-ink-2)) down to the hex value.
+  const resolve = (token: string, depth = 0): string | undefined => {
+    const raw = tokensCss.match(new RegExp(`${token}:\\s*([^;]+);`))?.[1]
+      ?.trim();
+    const alias = raw?.match(/^var\((--[\w-]+)\)$/)?.[1];
+    if (alias && depth < 4) return resolve(alias, depth + 1);
+    return raw?.match(/^#[0-9A-Fa-f]{6}$/) ? raw : undefined;
+  };
+  for (const token of ["--muted", "--color-ink-2"]) {
+    const value = resolve(token);
+    if (!value) throw new Error(`P1 ${token} token is missing`);
+    assertAA(value);
+  }
 
+  if (!/input::placeholder[\s\S]*opacity:\s*1/.test(p1Css)) {
+    throw new Error("collection placeholder must not dilute the AA token");
+  }
+});
+
+function assertAA(muted: string) {
   for (const background of ["#F3F0E8", "#E9E5DC"]) {
     const ratio = contrast(muted, background);
     if (ratio < 4.5) {
@@ -83,22 +100,36 @@ Deno.test("P1 secondary text token meets WCAG AA on Esmera light surfaces", asyn
       );
     }
   }
-
-  if (!/input::placeholder[\s\S]*opacity:\s*1/.test(p1Css)) {
-    throw new Error("collection placeholder must not dilute the AA token");
-  }
-});
+}
 
 Deno.test("P1 category sanitization is wired into page and API queries", async () => {
   const [page, api] = await Promise.all([
     Deno.readTextFile("routes/colecao/index.tsx"),
     Deno.readTextFile("routes/api/esmera-collection.ts"),
   ]);
-  for (const source of [page, api]) {
-    if (!source.includes("catalogFacetCategories(chrome)")) {
-      throw new Error(
-        "collection category sanitization is not wired end-to-end",
-      );
-    }
+  if (!api.includes("catalogFacetCategories(chrome)")) {
+    throw new Error("collection API category sanitization is not wired");
+  }
+  // A página editorial valida o endereço contra as categorias reais do
+  // catálogo: valor desconhecido em ?category=/?pedra=/?categoria= é ignorado.
+  if (!page.includes("stateFromParams(url.searchParams, facets)")) {
+    throw new Error("collection page category sanitization is not wired");
+  }
+  const { stateFromParams } = await import(
+    "../../lib/esmera/collectionEditorial.ts"
+  );
+  const facets = [{ value: "colecao-jadeita", label: "Jadeíta", count: 1 }];
+  const state = stateFromParams(
+    new URLSearchParams("category=<script>&categoria=xss&pedra=nada"),
+    facets,
+  );
+  if (state.stone !== "todas" || state.category !== "todas") {
+    throw new Error("unknown categories must be ignored");
+  }
+  if (
+    stateFromParams(new URLSearchParams("category=colecao-jadeita"), facets)
+      .stone !== "colecao-jadeita"
+  ) {
+    throw new Error("legacy ?category= links must keep working");
   }
 });

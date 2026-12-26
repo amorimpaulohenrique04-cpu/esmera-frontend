@@ -1,0 +1,61 @@
+hex esmera: 45 rgb/rgba distintos: 88
+#0f2a25 gift-line,gift-popup
+#111210 footer,master,product-card
+#173a33 gift-line,gift-popup
+#1b1c19 footer
+#1f211e gift-line,gift-popup
+#1f4438 product-card
+#24231f product-card
+#262724 master
+#2d6a63 catalog-v2,footer,master
+#565954 master
+#5a554e product-card
+#5f615a gift-line
+#62635d footer
+#62635e product-card
+#62645f master
+#686963 footer
+#6d4b2f gift-popup
+#6f2a22 product-card
+#6f695e product-card
+#74756f footer,product-card
+#7a2f28 frame-personalization
+#85867f footer
+#8a3f35 product-card
+#8f908a footer
+#9a9a94 product-card
+#a4a6a5 frame-personalization
+#a97d2b frame-personalization
+#a9a49a catalog-v2,collection-filter-v3
+#b3261e footer
+#c7a77f gift-line
+#c9b596 gift-popup
+#e1ddd4 catalog-v2
+#e9c86f frame-personalization
+#e9e5dc master,product-card
+#ebe4d9 gift-line
+#ecece8 frame-personalization
+#efe7da gift-popup
+#f1d993 frame-personalization
+#f3f0e8 footer,header,master,motion-v2,product-card
+#f4f0e9 gift-line
+#f4f1e9 home-art-direction-v2
+#f4f1ea product-card
+#f5f5f2 frame-personalization
+#f7f1e7 gift-popup
+#fff product-card
+
+classes sem uso em tsx/ts/json (candidatas a mortas): 76
+esmera-catalog-v2.css 7/63 esv-header-nav esv-header-menu is-scrolled is-open esv-collection-v2-more esv-collection-v2-sentinel esv-collection-v2-pagination
+esmera-collection-filter-v3.css 2/38 is-open is-opening
+esmera-commerce-refine.css 5/40 esv-object-modal-backdrop esv-object-modal esv-footer-main esv-footer-statement esv-footer-contact
+esmera-finish.css 10/41 esv-shelf-head esv-experience-intro esv-experience-text esv-experience-pillars esv-footer-main esv-provenance-stage-origin esv-provenance-stage-transform esv-provenance-stage-register esv-experience-head esv-footer-contact
+esmera-footer.css 3/32 esv-footer-form-feedback-success esv-footer-form-feedback-error esv-footer-bottom-meta
+esmera-frame-personalization.css 2/23 is-silver is-gold
+esmera-gift-line.css 1/58 w3
+esmera-home-art-direction-v2.css 3/67 esv-provenance-stage-origin esv-provenance-stage-transform esv-provenance-stage-register
+esmera-home-length-refinement-v3.css 3/55 esv-provenance-stage-origin esv-provenance-stage-transform esv-provenance-stage-register
+esmera-master.css 26/102 esv-lock esv-rule-top esv-experience-pillars esv-object-modal-backdrop esv-enquiry-empty esv-object-modal esv-object-modal-images esv-object-modal-copy esv-object-modal-subtitle is-focal-left is-focal-center is-focal-right is-overlay-10 is-overlay-20
+esmera-motion-v2.css 7/49 esv-provenance-stage-origin esv-provenance-stage-transform esv-provenance-stage-register esv-object-modal-backdrop esv-object-modal is-refreshing esv-header-nav
+esmera-product-card.css 6/54 esv-buy-flow esv-buy-flow-msg is-success is-sold is-error esv-buy-flow-close
+esmera-product-modal.css 1/50 is-desktop

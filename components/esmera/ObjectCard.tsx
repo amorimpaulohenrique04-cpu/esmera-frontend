@@ -4,19 +4,22 @@ import {
 } from "../../lib/esmera/mediaVariant.ts";
 import ProductActions from "../../islands/ProductActions.tsx";
 import WishlistButton from "../../islands/WishlistButton.tsx";
-import BuyButton from "../../islands/BuyButton.tsx";
 import type { EsmeraObject } from "../../lib/payload/types.ts";
 import type { StorefrontProductV2 } from "../../lib/esmera/storefront.ts";
+import { cardFocus } from "../../lib/esmera/cardFocus.ts";
 import {
   esmeraObjectToCardViewModel,
-  formatPriceCents,
   toProductCardViewModel,
 } from "../../lib/esmera/productCard.ts";
+import { toModalProduct } from "../../lib/esmera/modalProduct.ts";
 
 export interface Props {
   item: StorefrontProductV2 | EsmeraObject;
   motionOrder?: number;
   priority?: boolean;
+  /** Complemento do nome (o subtítulo do cadastro), para separar peças de
+   * mesmo nome na mesma vitrine. */
+  detail?: string;
 }
 
 function isEsmeraObject(
@@ -26,7 +29,7 @@ function isEsmeraObject(
 }
 
 export default function ObjectCard(
-  { item, motionOrder = 0, priority = false }: Props,
+  { item, motionOrder = 0, priority = false, detail }: Props,
 ) {
   const legacyItem = isEsmeraObject(item);
   const vm = legacyItem
@@ -36,35 +39,23 @@ export default function ObjectCard(
   // Compatibilidade temporária apenas com o modal legado; a apresentação do
   // card usa o contrato Storefront quando disponível e preserva o objeto já
   // resolvido pela Home como fallback se o enriquecimento público falhar.
-  const modalProduct: EsmeraObject = legacyItem ? item : {
-    id: item.id,
-    slug: item.slug,
-    code: item.code ?? "",
-    title: item.identity?.name ?? item.title,
-    image: item.image?.url ?? "",
-    alt: item.image?.alt ?? item.title,
-    availability: item.availability === "unique"
-      ? "unique"
-      : item.state ?? "available",
-    category: item.pieceType ?? undefined,
-    material: item.material ?? undefined,
-    subtitle: item.subtitle ?? undefined,
-    detailImage: item.hoverImage?.url ?? undefined,
-    gallery: [],
-    attributes: [],
-    priceMode: item.pricing?.mode ?? "inquiry",
-    priceCents: item.pricing?.priceCents ?? item.price ?? null,
-    formattedPrice: formatPriceCents(
-      item.pricing?.priceCents ?? item.price ?? null,
-    ) ?? "",
-    isInquiry: item.pricing?.mode !== "fixed",
-    variants: [],
-    seo: { title: "", description: "", noindex: false },
-  };
+  const modalProduct: EsmeraObject = legacyItem ? item : toModalProduct(item);
 
+  const focus = cardFocus(vm.slug);
+  // Card horizontal 3:2, no formato das capas: 1 coluna no celular, 2 no
+  // tablet, 3 no desktop.
+  const imageSizes = "(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw";
+
+  // O card inteiro abre o modal: o botão de mídia cobre o card todo (CSS);
+  // só o favorito fica por cima dele.
   return (
     <div
-      class={`esv-product-card${vm.hoverImage ? " has-detail" : ""}`}
+      class={`esv-product-card${vm.hoverImage ? " has-detail" : ""}${
+        focus.fit === "contain" ? " is-fit-contain" : ""
+      }`}
+      style={focus.position !== "50% 50%"
+        ? { "--card-focus": focus.position }
+        : undefined}
       role="listitem"
       data-product-id={vm.id}
       data-product-slug={vm.slug}
@@ -76,6 +67,7 @@ export default function ObjectCard(
         productTitle={vm.title}
         product={modalProduct}
         presentation="media"
+        href={`/produto/${encodeURIComponent(vm.slug)}`}
       />
 
       {/* WebP gerado pelo CMS; o original fica como reserva em data-original-src. */}
@@ -96,7 +88,7 @@ export default function ObjectCard(
             {...{ fetchPriority: priority ? "high" : "auto" }}
             width={1200}
             height={800}
-            sizes="(max-width: 639px) calc(100vw - 44px), (max-width: 1023px) 46vw, 31vw"
+            sizes={imageSizes}
           />
           {vm.hoverImage && (
             <img
@@ -110,7 +102,7 @@ export default function ObjectCard(
               {...{ fetchPriority: "low" }}
               width={1200}
               height={800}
-              sizes="(max-width: 639px) calc(100vw - 44px), (max-width: 1023px) 46vw, 31vw"
+              sizes={imageSizes}
             />
           )}
         </figure>
@@ -119,51 +111,28 @@ export default function ObjectCard(
           <span class="esv-card-status">Sob encomenda</span>
         )}
 
-        <WishlistButton productId={vm.id} productTitle={vm.title} />
+        <WishlistButton
+          productId={vm.id}
+          productTitle={vm.title}
+          productImage={vm.image || undefined}
+          productPrice={vm.price}
+        />
       </div>
 
       <div class="esv-product-card-copy">
-        <span
-          class="esv-card-eyebrow block mb-1.5 truncate text-[10px] font-light uppercase tracking-[0.15em] text-neutral-400"
-          title={vm.eyebrow || undefined}
-        >
-          {vm.eyebrow || <span aria-hidden="true">&nbsp;</span>}
-        </span>
-
-        <h3 class="esv-card-title">{vm.title}</h3>
-
-        <div class="esv-card-value-row">
-          {vm.price && <span class="esv-card-price">{vm.price}</span>}
-          {vm.installment && (
-            <span class="esv-card-installment">
-              {vm.installment.prefix}
-              <strong>{vm.installment.emphasis}</strong>
-              {vm.installment.suffix}
+        <h3 class="esv-card-title">
+          {vm.title}
+          {detail && (
+            <span class="esv-card-title-detail">
+              <span class="esv-sr-only">,</span> {detail}
             </span>
           )}
-        </div>
-
-        <div class="esv-card-action-slot">
-          {vm.isPurchasable
-            ? (
-              <BuyButton
-                productId={vm.id}
-                productSlug={vm.slug}
-                productTitle={vm.title}
-                product={modalProduct}
-              />
-            )
-            : (
-              <ProductActions
-                productId={vm.id}
-                productTitle={vm.title}
-                product={modalProduct}
-                compact
-                emphasized
-              />
-            )}
-        </div>
+        </h3>
+        {vm.price && <p class="esv-card-price">{vm.price}</p>}
+        {vm.material && <p class="esv-card-material">{vm.material}</p>}
       </div>
     </div>
   );
 }
+
+export { repeatedTitleDetails } from "../../lib/esmera/titleDetails.ts";

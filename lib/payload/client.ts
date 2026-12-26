@@ -6,7 +6,7 @@ import {
 import { PayloadAPIError } from "./errors.ts";
 import { buildPayloadQuery, type QueryOptions } from "./query.ts";
 
-const DEFAULT_PAYLOAD_API_URL = "https://esmeracms-green.vercel.app";
+const DEFAULT_PAYLOAD_API_URL = "https://esmera-cms-production.up.railway.app";
 const DEFAULT_TIMEOUT_MS = 8_000;
 const MAX_TRANSIENT_RETRIES = 1;
 
