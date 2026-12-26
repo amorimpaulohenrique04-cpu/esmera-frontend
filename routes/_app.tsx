@@ -18,7 +18,7 @@ export default defineApp(async (_req, ctx) => {
   const revision = await Context.active().release?.revision();
   // Folhas em static/css/ (redesign, Fase 0). A ordem dos <link> abaixo é a
   // cascata; troque a revisão quando o CSS mudar para furar o cache da CDN.
-  const styleRevision = "2026-12-26-publicacao-2";
+  const styleRevision = "2026-12-26-publicacao-7";
   const css = (path: string) => asset(`/css/${path}?v=${styleRevision}`);
   const pathname = ctx.url.pathname;
   const isHome = pathname === "/";
@@ -109,6 +109,7 @@ export default defineApp(async (_req, ctx) => {
         <link rel="stylesheet" href={css("mobile.css")} />
         <link rel="stylesheet" href={css("components/esm-drawers.css")} />
         <link rel="stylesheet" href={css("components/esm-favorites.css")} />
+        <link rel="stylesheet" href={css("components/esm-controls.css")} />
 
         <meta
           name="viewport"

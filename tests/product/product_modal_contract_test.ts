@@ -304,7 +304,10 @@ Deno.test("cards and Conhecer a peça share the adaptive modal and never navigat
   assertStringIncludes(css, "aspect-ratio: 3 / 2;");
   assertStringIncludes(css, "object-fit: cover;");
   // A coluna da peça mostra uma barra de rolagem própria.
-  assertStringIncludes(css, ".esv-product-modal-body::-webkit-scrollbar-thumb");
+  assertStringIncludes(
+    await Deno.readTextFile("static/css/components/esm-controls.css"),
+    "*::-webkit-scrollbar-thumb",
+  );
   assertStringIncludes(css, "scrollbar-gutter: stable;");
   assertStringIncludes(css, "@media (prefers-reduced-motion: reduce)");
   assertStringIncludes(css, ".esv-related-track");

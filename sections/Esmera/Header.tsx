@@ -2,6 +2,7 @@ import type { HeaderVariant } from "../../lib/esmera/shellData.ts";
 import type { NavigationNode } from "../../lib/payload/navigation.ts";
 import EsmeraHeader from "../../islands/EsmeraHeader.tsx";
 import EsmeraMotion from "../../islands/EsmeraMotion.tsx";
+import EsmeraSelects from "../../islands/EsmeraSelects.tsx";
 import FavoritesCenter from "../../islands/FavoritesCenter.tsx";
 import ProductPageNavigation from "../../islands/ProductPageNavigation.tsx";
 
@@ -38,6 +39,7 @@ export default function Header({
       <FavoritesCenter whatsappHref={whatsappHref} />
       <ProductPageNavigation />
       <EsmeraMotion />
+      <EsmeraSelects />
     </>
   );
 }

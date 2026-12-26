@@ -481,6 +481,36 @@ main .esh-feature .esv-product-actions button:focus-visible {
   flex-shrink: 0;
 }
 
+/* As abas trocam no mesmo espaço: todos os painéis dividem uma célula, que
+ * fica com a altura do maior. A troca é um fade curto com leve subida. */
+.esh-shelf-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Num grid as margens não se fundem: desconta a da barra de abas. */
+.esh-shelf-bar + .esh-shelf-stage {
+  margin-top: -32px;
+}
+
+.esh-shelf-stage > .esh-shelf-panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition: opacity 420ms var(--ease-esmera) 90ms, transform 520ms var(--ease-esmera) 90ms;
+}
+
+.esh-shelf-stage > .esh-shelf-panel[hidden] {
+  display: block;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 160ms ease-out, visibility 0s 160ms, transform 0s 160ms;
+}
+
+.esh-shelf-stage:not([data-awake]) > [hidden] .esv-product-media {
+  content-visibility: hidden;
+}
+
 /* ------------------------------------------------------------------ */
 /* Grade de produtos: colunas iguais, foto 4:5                         */
 /* ------------------------------------------------------------------ */
@@ -1070,14 +1100,28 @@ main .esh-feature .esv-product-actions button:focus-visible {
     font-size: 15px;
   }
 
-  /* Três peças viram duas colunas: a terceira fica para a coleção. */
+  /* Vitrine em carrossel: desliza com o dedo, de borda a borda, e a peça
+   * seguinte aparece cortada para mostrar que há mais. */
   .esh-grid.is-cols-3 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 16px;
+    display: flex;
+    gap: 14px;
+    margin-inline: calc(var(--page-x) * -1);
+    padding-inline: var(--page-x);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--page-x);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
 
-  .esh-grid.is-cols-3 > :nth-child(3) {
+  .esh-grid.is-cols-3::-webkit-scrollbar {
     display: none;
+  }
+
+  .esh-grid.is-cols-3 > .esv-product-card {
+    flex: 0 0 76%;
+    min-width: 0;
+    scroll-snap-align: start;
   }
 
   .esh-grid > .esv-product-card .esv-card-title {
@@ -1113,6 +1157,8 @@ main .esh-feature .esv-product-actions button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .esh-hero-media img,
   .esh-shelf-tabs button::after,
+  .esh-shelf-stage > .esh-shelf-panel,
+  .esh-shelf-stage > .esh-shelf-panel[hidden],
   .esh-grid > .esv-product-card .esv-product-media > img,
   .esh-split-media img,
   .esh-manifest-media img,

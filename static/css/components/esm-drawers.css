@@ -131,7 +131,6 @@
   overscroll-behavior: contain;
   background: var(--esm-sand);
   transition: transform .36s var(--esm-ease), opacity .28s ease, visibility .36s;
-  scrollbar-width: thin;
 }
 
 .esm-menu-pane.is-level-1.is-behind {
@@ -509,7 +508,6 @@
   padding: 0 28px 28px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
 }
 
 /* A lista antiga (base.css) somava 32px de recuo ao da gaveta: aqui o recuo

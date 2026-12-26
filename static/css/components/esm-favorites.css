@@ -57,7 +57,7 @@ html.esm-fav-lock {
 }
 
 .esm-fav-dialog.is-closing::backdrop {
-  animation: esm-fav-fade .2s ease reverse both;
+  animation: esm-fav-fade-out .2s ease both;
 }
 
 .esm-fav-dialog .tabular {
@@ -88,10 +88,13 @@ html.esm-fav-lock {
   animation: esm-fav-slide .36s var(--esm-ease) both;
 }
 
+/* A saída tem nome próprio: inverter a entrada já terminada não a reinicia. */
 .esm-fav-dialog.is-closing {
-  animation-duration: .2s;
-  animation-direction: reverse;
-  animation-timing-function: ease;
+  animation: esm-fav-rise-out .2s ease both;
+}
+
+.esm-fav-dialog.is-drawer.is-closing {
+  animation-name: esm-fav-slide-out;
 }
 
 @keyframes esm-fav-fade {
@@ -112,6 +115,22 @@ html.esm-fav-lock {
 @keyframes esm-fav-sheet {
   from { transform: translateY(100%); }
   to { transform: translateY(0); }
+}
+
+@keyframes esm-fav-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes esm-fav-rise-out {
+  to { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes esm-fav-slide-out {
+  to { transform: translateX(100%); }
+}
+
+@keyframes esm-fav-sheet-out {
+  to { transform: translateY(100%); }
 }
 
 .esm-fav-handle {
@@ -394,8 +413,6 @@ html.esm-fav-lock {
   padding: 0 var(--fav-px) 20px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(30, 30, 28, .16) transparent;
 }
 
 .esm-fav-list {
@@ -715,9 +732,8 @@ html.esm-fav-lock {
     animation: esm-fav-sheet .34s var(--esm-ease) both;
   }
 
-  .esm-fav-dialog.is-closing {
-    animation-duration: .2s;
-    animation-direction: reverse;
+  .esm-fav-dialog:is(.is-gate, .is-share, .is-drawer).is-closing {
+    animation: esm-fav-sheet-out .2s ease both;
   }
 
   .esm-fav-handle {
