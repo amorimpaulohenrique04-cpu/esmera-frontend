@@ -91,7 +91,7 @@ body.esv-product-modal-open {
   --pm-emerald: var(--color-accent);
   --pm-emerald-hover: var(--color-accent-hover);
   --pm-dot: #1E5A3E;
-  --pm-ease: cubic-bezier(.22, 1, .36, 1);
+  --pm-ease: var(--ease-esmera);
   position: fixed;
   z-index: 410;
   inset: 0;
@@ -804,7 +804,7 @@ body.esv-product-modal-open {
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  transition: transform .5s var(--pm-ease);
+  transition: transform var(--motion-image) var(--ease-esmera);
 }
 
 .esv-related-info {

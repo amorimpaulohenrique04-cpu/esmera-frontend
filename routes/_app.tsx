@@ -1,5 +1,6 @@
 import { asset, Head } from "$fresh/runtime.ts";
 import { defineApp } from "$fresh/server.ts";
+import { getPayloadBaseURL } from "../lib/payload/client.ts";
 import Theme from "../sections/Theme/Theme.tsx";
 import { Context } from "@deco/deco";
 
@@ -17,7 +18,7 @@ export default defineApp(async (_req, ctx) => {
   const revision = await Context.active().release?.revision();
   // Folhas em static/css/ (redesign, Fase 0). A ordem dos <link> abaixo é a
   // cascata; troque a revisão quando o CSS mudar para furar o cache da CDN.
-  const styleRevision = "2026-12-14-auditoria-6";
+  const styleRevision = "2026-12-26-publicacao-2";
   const css = (path: string) => asset(`/css/${path}?v=${styleRevision}`);
   const pathname = ctx.url.pathname;
   const isHome = pathname === "/";
@@ -56,7 +57,7 @@ export default defineApp(async (_req, ctx) => {
         />
         <link
           rel="preconnect"
-          href="https://esmeracms-green.vercel.app"
+          href={getPayloadBaseURL()}
           crossorigin=""
         />
         <link rel="stylesheet" href={css("tokens.css")} />

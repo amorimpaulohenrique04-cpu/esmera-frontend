@@ -48,7 +48,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      PAYLOAD_API_URL: https://esmeracms-green.vercel.app
+      PAYLOAD_API_URL: https://esmera-cms-production.up.railway.app
       PORT: "8000"
     steps:
       - uses: actions/checkout@v6

@@ -429,7 +429,7 @@ html.esm-fav-lock {
 }
 
 .esm-fav-thumb img {
-  transition: transform .6s var(--esm-ease);
+  transition: transform var(--motion-image) var(--ease-esmera);
 }
 
 .esm-fav-item-body {

@@ -16,7 +16,7 @@
   --esm-error: #8C3B2B;
   --esm-line: rgba(30, 30, 28, .10);
   --esm-line-strong: rgba(30, 30, 28, .22);
-  --esm-ease: cubic-bezier(.22, 1, .36, 1);
+  --esm-ease: var(--ease-esmera);
 }
 
 /* ========================================================================== */

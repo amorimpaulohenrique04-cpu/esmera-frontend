@@ -1,4 +1,4 @@
-import { assertStringIncludes } from "@std/assert";
+import { assertEquals, assertStringIncludes } from "@std/assert";
 import { renderToString } from "preact-render-to-string";
 import HomeAssurances from "../../components/esmera/HomeAssurances.tsx";
 
@@ -15,7 +15,12 @@ Deno.test("home assurances list what the shop already promises", () => {
       "A curadoria confirma disponibilidade e detalhes finais de cada pedido.",
     ]
   ) assertStringIncludes(html, text);
-  assertStringIncludes(html, 'aria-hidden="true"');
+});
+
+Deno.test("os três avisos entram com o mesmo movimento da home, sem numeração", () => {
+  const html = renderToString(<HomeAssurances />);
+  assertEquals(html.match(/data-motion="reveal"/g)?.length, 3);
+  assertEquals(html.includes("esh-assurance-num"), false);
 });
 
 Deno.test("home places the assurances after Seleção and styles them", async () => {

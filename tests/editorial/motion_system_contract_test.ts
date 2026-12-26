@@ -141,3 +141,42 @@ Deno.test("cross-document navigation uses one sequential root handoff", async ()
     false,
   );
 });
+
+async function readStylesheets() {
+  const sheets: { path: string; css: string }[] = [];
+  for (
+    const dir of ["static/css", "static/css/components", "static/css/pages"]
+  ) {
+    for await (const entry of Deno.readDir(dir)) {
+      if (!entry.isFile || !entry.name.endsWith(".css")) continue;
+      const path = `${dir}/${entry.name}`;
+      sheets.push({ path, css: await Deno.readTextFile(path) });
+    }
+  }
+  return sheets;
+}
+
+Deno.test("a curva da marca é definida só nos tokens", async () => {
+  const brandCurve = /cubic-bezier\(\s*0?\.22,\s*1,\s*0?\.36,\s*1\)/;
+  const offenders = (await readStylesheets())
+    .filter(({ path, css }) =>
+      path !== "static/css/tokens.css" &&
+      (brandCurve.test(css) || /--ease-esmera\s*:/.test(css))
+    )
+    .map(({ path }) => path);
+  assertEquals(offenders, []);
+});
+
+Deno.test("o zoom das fotos usa um único tempo", async () => {
+  const slow =
+    /transform\s+(?:[1-9]\d*(?:\.\d+)?s|0?\.[5-9]\d*s|[5-9]\d\dms|\d{4,}ms)/;
+  const offenders = (await readStylesheets())
+    .flatMap(({ path, css }) =>
+      [...css.matchAll(
+        /([^{}]*(?:img|svg|-primary|-hover)[^{}]*)\{([^{}]*)\}/g,
+      )]
+        .filter((rule) => slow.test(rule[2]))
+        .map((rule) => `${path}: ${rule[1].trim().slice(-60)}`)
+    );
+  assertEquals(offenders, []);
+});

@@ -22,7 +22,7 @@
       --line-on-dark: rgba(246, 244, 239, 0.14);
       --max-w: 1440px;
       --container-px: 40px;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease: var(--ease-esmera);
     }
 
 
@@ -354,7 +354,7 @@
     .chapter-section.reveal-ready {
       opacity: 0;
       transform: translateY(18px);
-      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+      transition: opacity 0.65s var(--ease), transform var(--motion-image) var(--ease-esmera);
     }
 
     .chapter-section.reveal-ready.is-visible {
@@ -424,7 +424,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      transition: opacity 0.48s var(--ease), transform 0.65s var(--ease);
+      transition: opacity 0.48s var(--ease), transform var(--motion-image) var(--ease-esmera);
     }
 
     .luz-layer svg {
@@ -603,7 +603,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      transition: opacity 0.48s var(--ease), transform 0.65s var(--ease);
+      transition: opacity 0.48s var(--ease), transform var(--motion-image) var(--ease-esmera);
     }
 
     .view-layer svg {

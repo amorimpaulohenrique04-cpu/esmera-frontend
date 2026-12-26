@@ -1,7 +1,7 @@
 import process from "node:process";
 import { writeFile } from "node:fs/promises";
 
-const CMS = process.env.PAYLOAD_API_URL || "https://esmeracms-green.vercel.app";
+const CMS = process.env.PAYLOAD_API_URL || "https://esmera-cms-production.up.railway.app";
 const REV = "original-fallback-v4-20261008";
 const LIMIT = 24;
 const TIMEOUT_MS = 14000;

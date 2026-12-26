@@ -1,4 +1,5 @@
 import type { StorefrontCategory } from "../payload/navigation.ts";
+import { getPayloadBaseURL } from "../payload/client.ts";
 import { categoryDisplayName } from "./displayName.ts";
 
 /**
@@ -21,7 +22,7 @@ export interface AmbientPhoto {
   position: string;
 }
 
-const CMS = "https://esmeracms-green.vercel.app/api/media/variant/1200";
+const CMS = `${getPayloadBaseURL()}/api/media/variant/1200`;
 
 const VASOS: AmbientPhoto = {
   url: `${CMS}/29ad265a-de27-425f-9fbe-d790f498b430.png`,

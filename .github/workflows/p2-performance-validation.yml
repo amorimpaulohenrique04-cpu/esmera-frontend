@@ -33,7 +33,7 @@ jobs:
     timeout-minutes: 18
     env:
       DECO_SITE_NAME: testeesmera
-      PAYLOAD_API_URL: https://esmeracms-green.vercel.app
+      PAYLOAD_API_URL: https://esmera-cms-production.up.railway.app
       PORT: "8000"
 
     steps:
@@ -157,7 +157,7 @@ jobs:
           done
 
           product_slug="$(
-            curl --silent --show-error --fail               'https://esmeracms-green.vercel.app/api/storefront/products?page=1&limit=1&sort=editorial' |
+            curl --silent --show-error --fail               'https://esmera-cms-production.up.railway.app/api/storefront/products?page=1&limit=1&sort=editorial' |
             python3 -c 'import json,sys; data=json.load(sys.stdin); print(data["items"][0]["slug"] if data.get("items") else "")'
           )"
 

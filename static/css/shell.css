@@ -7,7 +7,6 @@
 
 html:root {
   --ease-out: cubic-bezier(.16, 1, .3, 1);
-  --ease-esmera: var(--ease-out);
   --esv-layer-content: 1;
   --esv-layer-mega: 110;
   --esv-layer-header: 120;
@@ -405,7 +404,7 @@ html:root {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 620ms var(--ease-out);
+  transition: transform var(--motion-image) var(--ease-esmera);
 }
 
 .esv-mega-v2 .esv-mega-v2-feature-caption {

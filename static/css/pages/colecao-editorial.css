@@ -22,7 +22,7 @@
       --line-strong: rgba(30, 30, 28, 0.24);
       --max-w: 1440px;
       --container-px: 40px;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease: var(--ease-esmera);
     }
 
     *, *::before, *::after {

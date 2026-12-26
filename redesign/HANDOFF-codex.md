@@ -20,7 +20,7 @@ Atualizado em 08/12/2026.
   - deco.cx sobre Fresh 1.7.3, Deno e Preact;
   - páginas em `routes/`, seções em `sections/Esmera/`, componentes interativos em `islands/`, regras em `lib/esmera/`;
   - CSS próprio em `static/css/`, com tokens em `static/css/tokens.css`.
-- **Backend:** Payload CMS (projeto `esmeracms`) em https://esmeracms-green.vercel.app.
+- **Backend:** Payload CMS (projeto `esmeracms`) em https://esmera-cms-production.up.railway.app.
   - O catálogo, as categorias, o menu e os textos da home vêm de lá.
 - **Servidor de dev:**
   - `deno task dev` (http://localhost:8000);

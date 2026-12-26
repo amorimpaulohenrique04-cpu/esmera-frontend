@@ -24,7 +24,7 @@ Peças em pedra natural brasileira, muitas únicas, cada uma com a matéria nome
 
 ## Operating Context
 
-- Catálogo servido pelo Payload CMS (`esmeracms-green.vercel.app`), lido no servidor pelos loaders em `loaders/Esmera` e `lib/payload`. O CMS é a fonte de nome, preço, categoria, imagens e descrição.
+- Catálogo servido pelo Payload CMS (`esmera-cms-production.up.railway.app`), lido no servidor pelos loaders em `loaders/Esmera` e `lib/payload`. O CMS é a fonte de nome, preço, categoria, imagens e descrição.
 - Seleção (carrinho) guardada no navegador; a finalização monta a mensagem e abre o WhatsApp.
 - Ficha de produto em modal sobre a coleção (`/colecao…?produto=<slug>`).
 - Favoritos, personalização de moldura em algumas peças, formulário de contato no rodapé.

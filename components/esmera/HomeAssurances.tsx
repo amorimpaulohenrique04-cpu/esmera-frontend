@@ -22,10 +22,12 @@ export default function HomeAssurances() {
       <div class="esv-shell">
         <ul class="esh-assurances-list">
           {ASSURANCES.map((item, index) => (
-            <li class="esh-assurance" key={item.title}>
-              <span class="esh-assurance-num" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+            <li
+              class="esh-assurance"
+              key={item.title}
+              data-motion="reveal"
+              data-motion-order={String(index)}
+            >
               <h3 class="esh-assurance-title">{item.title}</h3>
               <p class="esh-assurance-text">{item.text}</p>
             </li>

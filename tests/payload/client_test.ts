@@ -38,7 +38,7 @@ Deno.test("uses the public Payload URL when the environment variable is absent",
     Deno.env.delete("PAYLOAD_API_URL");
     assertEquals(
       getPayloadBaseURL(),
-      "https://esmeracms-green.vercel.app",
+      "https://esmera-cms-production.up.railway.app",
     );
   } finally {
     if (previous === undefined) {

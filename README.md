@@ -28,7 +28,7 @@ The storefront reads the Payload origin only on the server through `Deno.env`.
 The value must contain only the HTTPS origin, without `/api` or a trailing path:
 
 ```env
-PAYLOAD_API_URL=https://esmeracms-green.vercel.app
+PAYLOAD_API_URL=https://esmera-cms-production.up.railway.app
 ```
 
 Local `.env` files are ignored by Git. The public fallback remains available in
