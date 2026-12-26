@@ -31,6 +31,14 @@ export default function HomeShelfTabs({ tabs, label = "Vitrine" }: Props) {
     });
   }, [active, tabs]);
 
+  // As fotos das outras abas só começam a baixar quando alguém se aproxima
+  // das abas (ver .esh-shelf-stage no CSS da home).
+  const wake = () =>
+    tabs.forEach((tab) =>
+      document.getElementById(tab.panelId)?.parentElement
+        ?.setAttribute("data-awake", "")
+    );
+
   if (tabs.length === 0) return null;
   const current = tabs[Math.min(active, tabs.length - 1)];
 
@@ -50,6 +58,9 @@ export default function HomeShelfTabs({ tabs, label = "Vitrine" }: Props) {
         role="tablist"
         aria-label={label}
         onKeyDown={onKeyDown}
+        onPointerEnter={wake}
+        onPointerDown={wake}
+        onFocusCapture={wake}
       >
         {tabs.map((tab, index) => (
           <button

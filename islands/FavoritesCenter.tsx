@@ -169,6 +169,8 @@ export default function FavoritesCenter({ whatsappHref = "" }: Props) {
     setClosing(true);
     globalThis.clearTimeout(exitTimer.current);
     exitTimer.current = globalThis.setTimeout(() => {
+      // Fecha antes do novo desenho: sem a vista, o fundo reapareceria.
+      dialogRef.current?.close();
       setView(null);
       setClosing(false);
       setRequest(null);

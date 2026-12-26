@@ -162,7 +162,6 @@
   flex-direction: column;
   overflow-y: auto;
   border-top: 1px solid var(--line);
-  scrollbar-width: thin;
 }
 
 .esv-frame-phrase-list.is-compact {

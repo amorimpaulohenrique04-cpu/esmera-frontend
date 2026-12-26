@@ -35,30 +35,32 @@ export default function HomeAmbients({ ambients }: Props) {
             linkLabel: `Explorar ${ambient.label}`,
           }))}
         />
-        {ambients.map((ambient, index) => {
-          const details = repeatedTitleDetails(ambient.items);
-          return (
-            <div
-              key={ambient.id}
-              id={`ambient-${ambient.id}`}
-              class="esh-shelf-panel"
-              role="tabpanel"
-              aria-labelledby={`ambient-${ambient.id}-tab`}
-              hidden={index !== 0}
-            >
-              <div class="esv-product-shelf esh-grid is-cols-4" role="list">
-                {ambient.items.map((item, order) => (
-                  <ObjectCard
-                    key={item.id}
-                    item={item}
-                    motionOrder={order}
-                    detail={details.get(item.id)}
-                  />
-                ))}
+        <div class="esh-shelf-stage">
+          {ambients.map((ambient, index) => {
+            const details = repeatedTitleDetails(ambient.items);
+            return (
+              <div
+                key={ambient.id}
+                id={`ambient-${ambient.id}`}
+                class="esh-shelf-panel"
+                role="tabpanel"
+                aria-labelledby={`ambient-${ambient.id}-tab`}
+                hidden={index !== 0}
+              >
+                <div class="esv-product-shelf esh-grid is-cols-4" role="list">
+                  {ambient.items.map((item, order) => (
+                    <ObjectCard
+                      key={item.id}
+                      item={item}
+                      motionOrder={order}
+                      detail={details.get(item.id)}
+                    />
+                  ))}
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </section>
   );

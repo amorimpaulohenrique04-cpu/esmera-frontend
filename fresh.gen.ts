@@ -35,6 +35,7 @@ import * as $DynamicMenu from "./islands/DynamicMenu.tsx";
 import * as $EditorialProduct from "./islands/EditorialProduct.tsx";
 import * as $EsmeraHeader from "./islands/EsmeraHeader.tsx";
 import * as $EsmeraMotion from "./islands/EsmeraMotion.tsx";
+import * as $EsmeraSelects from "./islands/EsmeraSelects.tsx";
 import * as $FavoritesCenter from "./islands/FavoritesCenter.tsx";
 import * as $FavoritesPage from "./islands/FavoritesPage.tsx";
 import * as $FooterColumns from "./islands/FooterColumns.tsx";
@@ -89,6 +90,7 @@ const manifest = {
     "./islands/EditorialProduct.tsx": $EditorialProduct,
     "./islands/EsmeraHeader.tsx": $EsmeraHeader,
     "./islands/EsmeraMotion.tsx": $EsmeraMotion,
+    "./islands/EsmeraSelects.tsx": $EsmeraSelects,
     "./islands/FavoritesCenter.tsx": $FavoritesCenter,
     "./islands/FavoritesPage.tsx": $FavoritesPage,
     "./islands/FooterColumns.tsx": $FooterColumns,

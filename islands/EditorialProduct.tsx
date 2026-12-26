@@ -275,7 +275,6 @@ export default function EditorialProduct({ product, related, markup }: Props) {
     const applyZoom = () => {
       const canvas = byId("stageCanvas");
       canvas.style.transform = `scale(${zoom})`;
-      if (zoom <= 1) canvas.style.transformOrigin = "";
       byId("zoomValue").textContent = `${Math.round(zoom * 100)}%`;
       byId<HTMLButtonElement>("zoomOutBtn").disabled = zoom <= 1;
       byId<HTMLButtonElement>("zoomInBtn").disabled = zoom >= MAX_ZOOM;
@@ -337,6 +336,7 @@ export default function EditorialProduct({ product, related, markup }: Props) {
     on("prevSlideBtn", () => show(slide - 1));
     on("nextSlideBtn", () => show(slide + 1));
     on("zoomInBtn", () => {
+      if (zoom <= 1) setOrigin(50, 50);
       zoom = Math.min(MAX_ZOOM, zoom + .25);
       applyZoom();
     });
@@ -369,6 +369,8 @@ export default function EditorialProduct({ product, related, markup }: Props) {
         const box = frame.getBoundingClientRect();
         const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
         if (Math.hypot(dx, dy) > 6) dragged = true;
+        // Sem a transição do zoom, a foto anda junto com o dedo.
+        frame.classList.add("is-dragging");
         setOrigin(
           drag.origin.x - (dx / box.width) * 100 / (zoom - 1),
           drag.origin.y - (dy / box.height) * 100 / (zoom - 1),
@@ -376,6 +378,7 @@ export default function EditorialProduct({ product, related, markup }: Props) {
       }, { signal: events.signal });
       const endDrag = () => {
         drag = null;
+        frame.classList.remove("is-dragging");
       };
       frame.addEventListener("pointerup", endDrag, { signal: events.signal });
       frame.addEventListener("pointercancel", endDrag, {

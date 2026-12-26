@@ -511,33 +511,6 @@ body.esv-product-modal-open {
   scrollbar-gutter: stable;
 }
 
-/* Barra de rolagem própria: trilho invisível, haste fina em grafite claro
- * que escurece ao passar o ponteiro. */
-.esv-product-modal-body::-webkit-scrollbar {
-  width: 10px;
-}
-
-.esv-product-modal-body::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.esv-product-modal-body::-webkit-scrollbar-thumb {
-  border: 3px solid var(--pm-panel);
-  border-radius: 6px;
-  background: rgba(17, 17, 17, .16);
-}
-
-.esv-product-modal-body::-webkit-scrollbar-thumb:hover {
-  background: rgba(17, 17, 17, .32);
-}
-
-@supports not selector(::-webkit-scrollbar) {
-  .esv-product-modal-body {
-    scrollbar-color: rgba(17, 17, 17, .2) transparent;
-    scrollbar-width: thin;
-  }
-}
-
 .esv-product-modal-title-row {
   display: flex;
   align-items: flex-start;

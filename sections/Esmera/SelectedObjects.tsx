@@ -115,48 +115,50 @@ export default function SelectedObjects(
             </div>
           )}
 
-        {curatedProducts.length > 0
-          ? (
-            <div
-              id="objects"
-              class="esh-shelf-panel"
-              role={tabbed ? "tabpanel" : undefined}
-              aria-labelledby={tabbed ? "objects-tab" : undefined}
-            >
+        <div class="esh-shelf-stage">
+          {curatedProducts.length > 0
+            ? (
               <div
-                class="esv-product-shelf esh-grid is-cols-3"
-                role="list"
+                id="objects"
+                class="esh-shelf-panel"
+                role={tabbed ? "tabpanel" : undefined}
+                aria-labelledby={tabbed ? "objects-tab" : undefined}
               >
-                {curatedProducts.map((item, index) => (
-                  <ObjectCard
-                    key={item.id}
-                    item={item}
-                    motionOrder={index}
-                  />
+                <div
+                  class="esv-product-shelf esh-grid is-cols-3"
+                  role="list"
+                >
+                  {curatedProducts.map((item, index) => (
+                    <ObjectCard
+                      key={item.id}
+                      item={item}
+                      motionOrder={index}
+                    />
+                  ))}
+                </div>
+              </div>
+            )
+            : (
+              <p class="esh-empty" role="status">
+                Objetos temporariamente indisponíveis.
+              </p>
+            )}
+          {tabbed && (
+            <div
+              id="arrivals"
+              class="esh-shelf-panel"
+              role="tabpanel"
+              aria-labelledby="arrivals-tab"
+              hidden
+            >
+              <div class="esv-product-shelf esh-grid is-cols-3" role="list">
+                {arrivals.map((item, index) => (
+                  <ObjectCard key={item.id} item={item} motionOrder={index} />
                 ))}
               </div>
             </div>
-          )
-          : (
-            <p class="esh-empty" role="status">
-              Objetos temporariamente indisponíveis.
-            </p>
           )}
-        {tabbed && (
-          <div
-            id="arrivals"
-            class="esh-shelf-panel"
-            role="tabpanel"
-            aria-labelledby="arrivals-tab"
-            hidden
-          >
-            <div class="esv-product-shelf esh-grid is-cols-3" role="list">
-              {arrivals.map((item, index) => (
-                <ObjectCard key={item.id} item={item} motionOrder={index} />
-              ))}
-            </div>
-          </div>
-        )}
+        </div>
       </div>
     </section>
   );
